@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T15:29:50+00:00",
+ "actualizado": "2026-12-02T15:32:07+00:00",
  "items": [
   {
    "id": "85d77126227337cd",
@@ -5666,6 +5666,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "a750375edf6dc007",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Cierran cuatro estaciones de la Línea 1 del Metro por emergencia médica - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVZXeXp1NERnTnlLdmdjQVFrLVMxbGdzTktuNWxPbGdQYm5TNjN4LUZ5WTN0YzZEQWtZTnBxSG1MNEV2Q1lqS1BITzVSNER4WDNVdXpQUm8xQ3NJRG96eXdxZUhzTWRrWDVBNWpMSVVsZXFrNmRSdFR1MjVfUzdRVUx4cXdvTHZuT3RCLU1hV2pEay1RQ1AybndpVWFCeXg5THRmM2M3R0o1WERnVVhCLTJyVlDSAboBQVVfeXFMUDBkNElCWEpvSFhNT21RV0p2QmJUS1c3MDJRRllTZXpvajFYOV9YSFY0dUw0czBUTVY3RUUzNjcyNkhtQWNYQkF6a1pSSldINGdpY2Z3UHFwaDVfcDRsUnZfV0tna3RWTjBaaTlVV2VfY19fZkZESjN1UlVISEhjUzZ4N3pFYzh1bF9oc1lNRmhfTXFlMnM4SURzMDVaTHlBLVUwZ2YyRHRoak5SN0MyeEhIalF6akpwTDRR?oc=5",
+   "resumen": "Cierran cuatro estaciones de la Línea 1 del Metro por emergencia médica 24horas",
+   "publicada": "2026-12-01T16:59:00+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "fed23edcfffe359c",
    "feed": "gn-cooperativa",
    "fuente": "Cooperativa",
@@ -5724,6 +5736,18 @@
    "resumen": "VIH en mayores de 60 años: diagnósticos aumentan 40% en Chile, con alza más pronunciada en mujeres El Mostrador",
    "publicada": "2026-12-01T17:02:13+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "679b079c07f6145e",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemJ1T0NkRlhqd2VxLWZCRW41UFB5SFZJUF8zWldmN0hQcDEwYjlJdEx5bkRRVV9Xc0Y4SUt0M2k2NVNFYmpXNHdobGlQWkRXay1BMWgxbk95MXVwZXBBXzJLdHFxYlE2eFlycHNtOXRvd1JJVzVnUUZ6UzY5TDlhLUtHeWowcWJaTWE3WUlFa1pMdnBoMEtyOXpuSEFCdHdjYTFiVnB1MW5LLU9WRzJadlpBQUp5bnZ5c1VaVlVEMGs?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T17:06:47+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "6295c14734bdc402",
@@ -5916,6 +5940,18 @@
    "resumen": "Los cuatro artículos de Stockli que parece vestir Kim Ju Ae valen unos 3.500 dólares, casi el triple del ingreso anual de un norcoreano.",
    "publicada": "2026-12-01T17:31:00+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "fbd3791eecb67801",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños - Emol Propiedades",
+   "enlace": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcHNwbGNwYVloRFdhY1BwMEhjczJYWEpiSkQ4aGxzUE4wSFJ0U1FvZDdCUFczbWNTWDk3Uk1ERi1wZS15ZUtBSkxRX0s5a3U2NmxnU2FIa3RnTmt1OXBsMGFFODlGaWZSWkQ1UjFaM0h2WGJPSGNtaFJQTE5tUkZTTFNtOTZzT25YUUxGNTVVSUp3RElCcnNWNGNLeEJaNnBqWGU4TlBfTDZrSkY0b1g0RXN3Q0tUN0dvZUFabmo3eVVFZ2JVRk83OEZwZjUtb18tQUZVUg?oc=5",
+   "resumen": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños Emol Propiedades",
+   "publicada": "2026-12-01T17:32:45+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "2b234e8c572cff5d",
@@ -8294,6 +8330,18 @@
    "detectada": "2026-12-02T03:55:58+00:00"
   },
   {
+   "id": "1183a56fefaa43e2",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Últimas noticias - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRYW5CdFZwY3NvSGNVYXg0SHhLQ3RCQTBheHZpZGFrTzd3V2lWRFhJU1daR0lkYWR4Ym1yMG1PT1lpdm8tNnpPWjJVOFZsM19sc09SQTRPVTFPSlpENGl5TjVnOXUwbmNDbVVzaHhaLTgwVnlFclJ1dHVLeVU?oc=5",
+   "resumen": "Últimas noticias Diario Financiero",
+   "publicada": "2026-12-01T20:56:11+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "d33a5f262c55f724",
    "feed": "gn-cooperativa",
    "fuente": "Cooperativa",
@@ -8546,6 +8594,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "4b9bc0061cc8ea9f",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5X192YjZkSDQ3RzNzcUpCQUZmbGlYQk9nTnN6WUlvMTdDMldIbVJKcFZzZjhjd2xxMUR2ZjJJbnZkR0R1Wl9CZldUZ3RrTS1EaHprOERKSDRiaXRheXAtczNXbVBiWEtQNkpwbA?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T21:13:53+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "2afdb7a9776d3fb3",
    "feed": "gn-cooperativa",
    "fuente": "Cooperativa",
@@ -8772,6 +8832,18 @@
    "resumen": "Fiscalizan transporte urbano en Talca 24horas",
    "publicada": "2026-12-01T21:38:13+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "e89ba3a156b9ec6b",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Aguinaldo, bonos y más: Todos los beneficios que son entregados en diciembre (y quiénes pueden recibirlos) - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNlcwZEE0MVRCbW0wQXZxMFpCMTNNVGQxVXhoTWVucUlsUzdQRFRyQkRUTjNmbm9FcnJxanhmR1pxeFRid1QtM1pSbGZ0bEwwbTYweW1Qbm9BMF96UHNNVWxKNEMtaWpKN3V4NzRiRXB3clZkelQtUHVlTGFqX0xRbkI4Wi11WUtUT1NTTGRVRGVZdnlDMzVqMGFqamhSYnpfc2dFS1c2RW5Dc3VjdXRrZHMwOHk?oc=5",
+   "resumen": "Aguinaldo, bonos y más: Todos los beneficios que son entregados en diciembre (y quiénes pueden recibirlos) Teletrece",
+   "publicada": "2026-12-01T21:39:50+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "603ce4f1b8fc3289",
@@ -9216,6 +9288,18 @@
    "resumen": "“No tiene por qué tener ninguna carga\": Luz Valdivieso confiesa silenciosa culpa con su hija menor 24horas",
    "publicada": "2026-12-01T22:34:00+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "22ecc461798df650",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Material de abuso sexual infantil - T13 - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aZC0zT1pJcE1qRjdzcnhGWW5rM2NmM3p6bDRvUm5FSEtFSGZ1UVYtV0NPdU5UODVKc3R5Z1paVVZQOFY3VGI4MWFraWZtaDYyVXUta3RmbWdkMXY2NEFhYXpRZlVJdlItb3dxNjFrZTZ5ZkE?oc=5",
+   "resumen": "Material de abuso sexual infantil - T13 Teletrece",
+   "publicada": "2026-12-01T22:35:01+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "b9694fd5ef9f5d46",
@@ -11018,6 +11102,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "a573f327e5cb88ae",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XVHY4OC1NOEI2SWw5X3VGRjJ5Mk9BYUJpQTh6enZERzgwY0dzS3hUWXUzRmFPU1pwT2FibUdRY3RnUkY1LW5RN0hzQXQ1QklrNFR1bjRCR25uVkxpYUZya2ItMnNuemRSay1lRV93?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T02:33:26+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "16b768abb86a7ae8",
    "feed": "gn-biobio",
    "fuente": "BioBioChile",
@@ -11618,6 +11714,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "3fe26b7b16641405",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Bodega Galpón en Venta en Pudahuel $3.316.293.600 - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMifkFVX3lxTE85bkhMMWdrdmpaSkJrT3hCUFdqak4yV184OF9SOUVDNnV3d2VHWjZ4M195NG04Q1J5YzBNeDByUmxfbVZ2MVotTmF1dFduRDJ5Um5qdWZ0ZFZVV2JuaTd2Z1JpcUZtajdQdThNUzhTTFRlY3dWN2RLZXE0ZDc5Zw?oc=5",
+   "resumen": "Bodega Galpón en Venta en Pudahuel $3.316.293.600 Emol",
+   "publicada": "2026-12-02T05:03:38+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "2bd2b4aacf5f79e9",
    "feed": "dw-es",
    "fuente": "DW Español",
@@ -11942,6 +12050,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "06cff448a26ae2e1",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "| - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPU0lvNFFuLW1FcjJoWHNCanAxRGFoOUZERS1xdWpuYWp2U3FTa3YtQWh3TkZIcTJqX0FWVmRLWGRQdEhTcTc0cDBPS2F2SEhIeC1YbGdybERCd2J5Z3VaMGNIYWxBTUZJMnlPTlFsZkNEaEJMSTRxbjJWcERpVjh5am5FNzM?oc=5",
+   "resumen": "| Diario Financiero",
+   "publicada": "2026-12-02T07:23:16+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "1b46c5bcd318149c",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -12026,6 +12146,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "57878c12a50a1bfe",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Casa en Venta en Maipú 2 dormitorios 1 baño - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTU9nX1FiMzBvQWsxa3A4OU1aRGNDSmQwTm5KUGdxNDA0NHZGV2ZWeE1CcTZfYWhzWU96a243NndTSE9BU2JUSnZqWm0tNWxqN1RONUZ0Rk4xM004SGxrME9HTzUtdVNfc2dHc3k2S3VIaXM0Sk1TN0FtUDMtT1FTSUJvSW5weHFoYXdLMU9YTHhuZHRPWWQ0YW9fRVlMelhFbHZnblBsTWktNUpMcFpkSVl3?oc=5",
+   "resumen": "Casa en Venta en Maipú 2 dormitorios 1 baño Emol",
+   "publicada": "2026-12-02T08:26:33+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "b5e72c8a6d433542",
    "feed": "gn-t13",
    "fuente": "T13",
@@ -12038,6 +12170,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "38e77b44a6996d69",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Boxeo - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKYlN0RVZuNU9GSWdPQVg5S0cyQ0VTOTZhbXBKZk1QSlVYdzFKMDZMQVhmcHR5dHp5dmVQY29wekptVlhkUUFmNGV1bTgzNk5jUFRCQS1OVjM1QlAtZU9FbDlGMDBicWd4UWFoYXVyS3MwcFZZbDQ4?oc=5",
+   "resumen": "Boxeo 24horas",
+   "publicada": "2026-12-02T08:32:21+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "faefda9cedf847a9",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -12048,6 +12192,18 @@
    "resumen": "24 Horas Central - Martes 1 de diciembre 2026 24horas",
    "publicada": "2026-12-02T08:54:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "49499049774f02d3",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "| - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNem1ZejJLQ1RmOGd0Q05felk0dFRUNnlUTjFXU3RWbzZPRlY1TUl2V19iRE85d3ZxOHF4RmFQQ05hLWRFTm51RzBfMGMzWVl6MFBXYkZrWjJlUEJ3N1M4eFdtazZyQzB2aktfTFRtQU9Gb0hqNVRUMEQyc3hWMDFsRG14NA?oc=5",
+   "resumen": "| Diario Financiero",
+   "publicada": "2026-12-02T08:55:55+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "7c5ee4a3f3a3d0be",
@@ -12216,6 +12372,18 @@
    "resumen": "2029: la fecha en que Chile puede devolverle el Congreso a los hombres El Mostrador",
    "publicada": "2026-12-02T09:41:53+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "5855821211bca819",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "| - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSDFybERGdnVQUmtObVBGbnhEOGdIc1BYbWlubnkycW5XY3huSTR2Q0FHTkotSlRKa1lvS3VHRjlOekhWRlJJa3NLczJ3YXBwTkV2TWxpV3RXZkdsemptR2g5SXZ6SThFMkpvSjhXS1ZJT0o1UzgyMHNTQ3NXSVNSb0JzN0g?oc=5",
+   "resumen": "| Diario Financiero",
+   "publicada": "2026-12-02T09:53:17+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "c674b407b0a92051",
@@ -13226,6 +13394,30 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "1353f5b34cce0759",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN2JIanFvQ0xHdFhfWXd3Z3RGaTJRV3lDV0NGUTFienBWM2FBU2hOMmlpNlYwb2J6MU8yWDhYMFZweTM1MGJfNzJ3WHQ5QkxqUzB1UDM0NUluLVBSQlU4Si15Mi1KUFNHTUZ3SWItSFo1T1pDb1B3My1BU2NvZFI2dk1tX2pnVXNMYXdYUkFacFFjS2xhMWdyTWZ3Q0dSOXFGWFB3SnE5MzdjU3JVZUN3?oc=5",
+   "resumen": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire Diario Financiero",
+   "publicada": "2026-12-02T12:13:00+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
+   "id": "dc7944ac646015b4",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZXJUNTZBd194eEtoSUFEYnMxcXdwWVVQLWxnbmZ5ZjZuZF9JRjNLQVdzWmZFaFVXZXk4OUJmVUNSdXlHbFRobzlOdV8wRnpjZVdEd3ZfR2xPaElFZlRyTjdmZWpoQUFhYVlwam13bVdxaldtbk5qSWJ6MXdMT2pBSXpoTEVqd3MyNGpjLXdXeHA?oc=5",
+   "resumen": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire Diario Financiero",
+   "publicada": "2026-12-02T12:13:00+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "29af8d98be2ce010",
    "feed": "france24-es",
    "fuente": "France 24 Español",
@@ -13802,6 +13994,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "d630c840cec32aac",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONEJLSS14dEF6ZGdEcWZkXzRpd1Jab01IT1BDbXY2QnEwd0FvcDZJMUcwaXEweXRSWnVtSTJxbFhhTHozbUM2ZmFaVmFaemR6OXpTRTdvY2Z3eG9UZ3RUZEVwVURtMG9rczdGRHJ4TUxuQlNsNDctQlFOaEMxaGNSNkpEQnRzV1RiZzNPTHprbU9PbUlQVE9KZkw3UlRKN2NTOXU1MXZZbWktWS1INEE?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T13:03:33+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "62d3523552f4516c",
    "feed": "latercera-pulso",
    "fuente": "La Tercera (Pulso)",
@@ -14186,6 +14390,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "27485d3ddc42d3d9",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Departamento en Arriendo en Santiago 1 dormitorio 1 baño - Emol Propiedades",
+   "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbVBQcjZicmdiaGJFZi1nWVBfd19EUFBPanRmTzhFai02WlNSZG8yZTR3UlVOYTJ6WTVPLWIwdkVEbmJBV1l3YkoxTlpjWUFhRmlFX0oyTHF3ODQzOVo4ZnlnYWtXM3J3RUlZeWRiXzdJTkF6WGFfVnQzQUF5X1BPQ1JyM001aGwxcDVYODVZOFRwNmNUV3M3WW45ZjF0OENkNUs5LThwZnliT0lvQnVIbWRoNHk2dE5zNnREU3YxNXFBeEtqVFNHeUJzX2Z4NGs?oc=5",
+   "resumen": "Departamento en Arriendo en Santiago 1 dormitorio 1 baño Emol Propiedades",
+   "publicada": "2026-12-02T13:35:54+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "2dc9608c03c3ae42",
    "feed": "gn-biobio",
    "fuente": "BioBioChile",
@@ -14208,6 +14424,18 @@
    "resumen": "Universidad de Chile vuelve al Estadio Nacional con show sinfónico gratuito Cooperativa",
    "publicada": "2026-12-02T13:40:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "97322a892cc2c06f",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Gobierno presenta proyecto de ley para que municipios puedan rematar vehículos abandonados en aparcaderos - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPazNvb25yU21iZk40SXd5TzlLNW5DN0xNUTZYdk9nN0RlNFpjWWRpaDctNGYzRXctVDdpMzRxY1czLUhudlpQQWhQSmhkRHhGTHBGaXVYX2NqX3ZzM2xhbkJFa0Z4NzNBb1RweG5TRTgwOGlfSjNOQ0NoY3BMUVMyblVheTBDYThyZTJMRjhuUUtKT1NTU3p2bWxncmtkU2hVd1kyV2RrWlZwUDNMd0hzWmRKOGpTVVBUeVVmOU1XM2dGQUpx?oc=5",
+   "resumen": "Gobierno presenta proyecto de ley para que municipios puedan rematar vehículos abandonados en aparcaderos Teletrece",
+   "publicada": "2026-12-02T13:40:00+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "9f3fc58fc33b5cb9",
@@ -14508,6 +14736,18 @@
    "resumen": "Inmigración irregular marcó récord en Canarias durante noviembre Cooperativa",
    "publicada": "2026-12-02T14:03:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "446e98ef39ee763b",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5SUFdMYnN3ZGVLYVk5WkVtdG9LdllQelRvaS13NjZxYVc1a01JbmxOankxZWFJdFpIUlBUR2FnVy1FM3ozVDNMSHU1ZnhWRlRQZVRwZ3doYnB2dThNSmlCNWloT3B4b1NwRllxVg?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T14:03:24+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "89d12560a7e09e58",
@@ -14834,6 +15074,18 @@
    "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
+   "id": "b1aef697aaad2737",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HTXZ0dzdEa0EzY1dBbE16VVItb0tfYzZrcld6eHN5Ykh3dU9pTzNQT0xRRldsYlVKRXdLSWpaaTRsRzZYRllwcm9BSVNPLXJnMHdpV3pxNzFzcjVfVF9HcE45NVZpNERPZElxZA?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T14:27:06+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
    "id": "3f2430870d1d7f32",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -14868,6 +15120,18 @@
    "resumen": "La batalla por el subsuelo de Penco y sus tierras raras El Mostrador",
    "publicada": "2026-12-02T14:30:32+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "4cb4f493cbaa85ef",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "ISP alertó riesgo de los tatuajes con henna negra: pueden producir horribles ampollas y sensibilidad crónica - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZ29wMFlRaG8xeDRrWDJuaEJFenh5OGFKWmRDOGx3VHIyTzdQN18za1ZUUlI1NkkyNXhWOXFaWXhyeVByUUFBMFBDSk5CcXJqczlDbDdFaHAwaUNKazJXeVhNVlJ1cm0zMXBiOHk1SjFIRWlJZXIxdjhVTGFlUjRERUZPTmxBeXBYYl9pUmw5WVFpV2RqVkNTUExRZGQ5dFBPY0xMU295MXhIVDA5dW5yaDF1RWdOZC1IdkhtSUFOVWIwN0x6cldCMEJmZFBmQnVS0gGMAUFVX3lxTFBIRldmZlQ0NzVMMWlubjdCS04wTERhdzFhV29rZWtjRlZDYmRDSC14YWlIMWtpV0pmaXhyM1hfTHlTOWxyR3FfXzJaYUNSNFFMb2NoQVhlNnNxMEw5bnJ2a0xuUzBGa1ZSMmlpbmZqU1FiX09ZVEk0QVFyRTBYTkZBQ3Z1NEQtSHhtVWJz?oc=5",
+   "resumen": "ISP alertó riesgo de los tatuajes con henna negra: pueden producir horribles ampollas y sensibilidad crónica Cooperativa",
+   "publicada": "2026-12-02T14:32:00+00:00",
+   "detectada": "2026-12-02T15:32:07+00:00"
   },
   {
    "id": "abae5f2b806afbe8",

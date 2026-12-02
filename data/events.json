@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T15:29:50+00:00",
+ "actualizado": "2026-12-02T15:32:07+00:00",
  "eventos": [
   {
    "evento_id": "5fd06f13ea8018c8",
@@ -834,6 +834,33 @@
      "titulo": "Muere a los 93 años el actor británico Michael Caine, ganador de dos premios Óscar",
      "enlace": "https://www.france24.com/es/cultura/20261201-muere-a-los-93-a%C3%B1os-el-actor-brit%C3%A1nico-michael-caine-ganador-de-dos-premios-%C3%B3scar",
      "publicada": "2026-12-01T17:30:26+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a750375edf6dc007",
+   "titulo": "Cierran cuatro estaciones de la Línea 1 del Metro por emergencia médica - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T16:59:00+00:00",
+   "ultima_publicacion": "2026-12-01T17:07:00+00:00",
+   "n_fuentes": 2,
+   "fuentes": [
+    "24 Horas",
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Cierran cuatro estaciones de la Línea 1 del Metro por emergencia médica - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVZXeXp1NERnTnlLdmdjQVFrLVMxbGdzTktuNWxPbGdQYm5TNjN4LUZ5WTN0YzZEQWtZTnBxSG1MNEV2Q1lqS1BITzVSNER4WDNVdXpQUm8xQ3NJRG96eXdxZUhzTWRrWDVBNWpMSVVsZXFrNmRSdFR1MjVfUzdRVUx4cXdvTHZuT3RCLU1hV2pEay1RQ1AybndpVWFCeXg5THRmM2M3R0o1WERnVVhCLTJyVlDSAboBQVVfeXFMUDBkNElCWEpvSFhNT21RV0p2QmJUS1c3MDJRRllTZXpvajFYOV9YSFY0dUw0czBUTVY3RUUzNjcyNkhtQWNYQkF6a1pSSldINGdpY2Z3UHFwaDVfcDRsUnZfV0tna3RWTjBaaTlVV2VfY19fZkZESjN1UlVISEhjUzZ4N3pFYzh1bF9oc1lNRmhfTXFlMnM4SURzMDVaTHlBLVUwZ2YyRHRoak5SN0MyeEhIalF6akpwTDRR?oc=5",
+     "publicada": "2026-12-01T16:59:00+00:00"
+    },
+    {
+     "fuente": "T13",
+     "titulo": "Metro cierra cuatro estaciones de Línea 1 por emergencia médica: revisa el estado de la red - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObERYV0t3SFFLTXVwVE5pa1JYSzRIY0FJRDBpaHIxdjZzNGNyMDdLNzIwTUZnMDQySlQ5NVFFUWtKaHFxa3M5VXczSmFxX3VtWWxwUmhMS0FiMllKNnBhSjhWUEIxcWdYMHU1M2NsR3FzTzhrQXFTVDFmOHJXYzE0bDVIQjk0Vy1wSkhHaGdfTG45MWtUZzZSZEI4NzY4OEFhLTJLeHB4dWtqanp1QkZKbnpCdHpmWHlYLU1CNlhnSk5pdw?oc=5",
+     "publicada": "2026-12-01T17:07:00+00:00"
     }
    ]
   },
@@ -2014,6 +2041,26 @@
    ]
   },
   {
+   "evento_id": "4cb4f493cbaa85ef",
+   "titulo": "ISP alertó riesgo de los tatuajes con henna negra: pueden producir horribles ampollas y sensibilidad crónica - Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:32:00+00:00",
+   "ultima_publicacion": "2026-12-02T14:32:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Cooperativa"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Cooperativa",
+     "titulo": "ISP alertó riesgo de los tatuajes con henna negra: pueden producir horribles ampollas y sensibilidad crónica - Cooperativa",
+     "enlace": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZ29wMFlRaG8xeDRrWDJuaEJFenh5OGFKWmRDOGx3VHIyTzdQN18za1ZUUlI1NkkyNXhWOXFaWXhyeVByUUFBMFBDSk5CcXJqczlDbDdFaHAwaUNKazJXeVhNVlJ1cm0zMXBiOHk1SjFIRWlJZXIxdjhVTGFlUjRERUZPTmxBeXBYYl9pUmw5WVFpV2RqVkNTUExRZGQ5dFBPY0xMU295MXhIVDA5dW5yaDF1RWdOZC1IdkhtSUFOVWIwN0x6cldCMEJmZFBmQnVS0gGMAUFVX3lxTFBIRldmZlQ0NzVMMWlubjdCS04wTERhdzFhV29rZWtjRlZDYmRDSC14YWlIMWtpV0pmaXhyM1hfTHlTOWxyR3FfXzJaYUNSNFFMb2NoQVhlNnNxMEw5bnJ2a0xuUzBGa1ZSMmlpbmZqU1FiX09ZVEk0QVFyRTBYTkZBQ3Z1NEQtSHhtVWJz?oc=5",
+     "publicada": "2026-12-02T14:32:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "f3ff415df0d10d06",
    "titulo": "La batalla por el subsuelo de Penco y sus tierras raras - El Mostrador",
    "ambito": "chile",
@@ -2070,6 +2117,146 @@
      "titulo": "Transformación Energética 2026 - Diego Pérez, Krelo - Emol TV",
      "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTRkdEZRa0F5b2tENE9LUjNOSnN5eTNRcTl1S0tPeXJPcUFPZHFEXzRTcmZ2U0s4R1k1bEhURGJCbHpzcmY2RC1mLXpRdkZhS09YUmRoNmdWV0F3OXNuTElmdDBvYzkxOG9IYzJiSElrenNzTElFcEhpRjRMSXpnRVQtMFk2cTlsTnd4Xy1aUjVzV2VKMlNDNA?oc=5",
      "publicada": "2026-12-02T14:27:57+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "aa299f60c7d55fec",
+   "titulo": "El Mostrador - El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "primera_publicacion": "2026-12-01T15:40:29+00:00",
+   "ultima_publicacion": "2026-12-02T14:27:06+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "El Mostrador"
+   ],
+   "enlaces": [
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VZ3NSaEJVdHlwWng0SzAzRVN6eUJFV090WlNmdGtOV0dkYkJaallkTFBlcmJUSmtiSko2TC02amhjV0RGLWtqLUxFZDdmQ2ZMeEw0bUdPMmNVYmVtMnZIRkJyNGtVQkVMZ1ZaY04yYXY?oc=5",
+     "publicada": "2026-12-01T15:40:29+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemJ1T0NkRlhqd2VxLWZCRW41UFB5SFZJUF8zWldmN0hQcDEwYjlJdEx5bkRRVV9Xc0Y4SUt0M2k2NVNFYmpXNHdobGlQWkRXay1BMWgxbk95MXVwZXBBXzJLdHFxYlE2eFlycHNtOXRvd1JJVzVnUUZ6UzY5TDlhLUtHeWowcWJaTWE3WUlFa1pMdnBoMEtyOXpuSEFCdHdjYTFiVnB1MW5LLU9WRzJadlpBQUp5bnZ5c1VaVlVEMGs?oc=5",
+     "publicada": "2026-12-01T17:06:47+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zRk5rdi1JeFBsYlpxTXFjVHhVN3FJcm1aV3ZodUx2cHdCczN6azNXbHI1MkQxWTZfeHdWS3NBcE5OTGI1ZUE1NVd0U0FmVzJZUjE4aExyRFJDZHRJY2twRGpEVnhzOTBiWHpfTFpfMEs?oc=5",
+     "publicada": "2026-12-01T18:35:25+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yVzRvZjRqVmQ1SzdHeEtVNWRrRDZkejZ1cXBIREx1SlgtRFozamhSRi15blZkUzN0Umd1OEVEXzZRazh6N0JYcFFkcmlqMFpZd0libDg0c0laX0prYVYxZzB2M0RsV0FlSi1Dbl91dHVaZHFVRndrbQ?oc=5",
+     "publicada": "2026-12-01T18:51:46+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yV2lfY19JUXRQMEV5dzBEZ2ZjUkNKYVdMOGJCREwyWjFnNXF3T1Q4ZldWMkRsY2RHb1NVZUZvVmkwWTdiWWRFbTVPZW8yV3Azdk9VWnhkc2VJa19iOFJlVkVZamFYNllYTHc?oc=5",
+     "publicada": "2026-12-01T19:29:00+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0lSTFFaeWIwY1lMNHE4Wk1WdnBKLVZ1eHhiMEFOVTZQVzIyTVZoN1J0S3ljbjUxS2ZyNG1WRFBWN1Bvdi1zWEc3Q1VIb1ZxeEV2T2d6N05CazlVUkVkaEVYcGRpdkhPOGh2QjEtazU3T1liQk0wM0NYQUE1NmpXdWRsMF9NbERNS2VPRDNqaG1kSG10V0JtT0REc3ZNTDhQYzNnYUk5cUlKSmQ2YUJZ?oc=5",
+     "publicada": "2026-12-01T21:06:50+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5X192YjZkSDQ3RzNzcUpCQUZmbGlYQk9nTnN6WUlvMTdDMldIbVJKcFZzZjhjd2xxMUR2ZjJJbnZkR0R1Wl9CZldUZ3RrTS1EaHprOERKSDRiaXRheXAtczNXbVBiWEtQNkpwbA?oc=5",
+     "publicada": "2026-12-01T21:13:53+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLdFp3YXJZYS13X1ZFeWtNSjVVWkpXQ215YVQ4bDh0bTB4b0VEdUdwUjVnUEhFdVBMbXNsX3RWanh4VDNDNUE5Sk1OdkEzSURIZFZ0TzV1YU9DU1dzYUdDODV6NA?oc=5",
+     "publicada": "2026-12-01T23:15:11+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90SE5rSi1oN0dvbzNlZDdNQUdkeXZKQnVwc3NYRmNzSjN0S2gxTHBRZ21VSlAySUJKLXVzVkJVMTN5TU5UcmJKdnVUMWRrdFNnMFdYUXlrSXRDWnhWUXcxOVUzZDRiMVgw?oc=5",
+     "publicada": "2026-12-01T23:59:29+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFSlZ4VkxDUVlCY1g0V29SYllfY3ZsNzc5N0JSRFZyX3B3QW5kWXgwaUx0d2F2QVRlelBWOXdtbndnX3dwbTRheDR1YWlEV0toVVI2ZERyZEJ3bS1UOF9fM0xLOC0tTENadVpJLWIzNTk?oc=5",
+     "publicada": "2026-12-02T01:23:58+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XVHY4OC1NOEI2SWw5X3VGRjJ5Mk9BYUJpQTh6enZERzgwY0dzS3hUWXUzRmFPU1pwT2FibUdRY3RnUkY1LW5RN0hzQXQ1QklrNFR1bjRCR25uVkxpYUZya2ItMnNuemRSay1lRV93?oc=5",
+     "publicada": "2026-12-02T02:33:26+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ONWxhSW5FZ3VTMlRMVDNHcmM4Q2ZLUmo1N3NpWTN4aWhrcndDdmhpdUVCSEV0endDUHpxOE1XTU13T19xRG1jbWpxbUYtM3hheU9FeGFjOU1KWUVyMlBv?oc=5",
+     "publicada": "2026-12-02T02:46:30+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAtNFdCbzFIcUllaUpmWVhvVWY5UlVUVEFCdlF0amVwSEViR2RXVFh5cVRNanZ1dTJrWGVGVHlmNXpycXFDbHV5YTF0TDZjRHl2UnpDNVNWczFFankxSHFvTXJ3aUFqLTg?oc=5",
+     "publicada": "2026-12-02T04:05:48+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "Ana Palacio - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wcUdXbkx2NnN1ZXl5YnZKTEs1cDJ3cS00a0VTdmluZnEyVzFENHdxYmU5ZGlsbG14Q0ZzSWRMdUdqdV85eVNLZzFWeWZfLUo4ZFRjRjVFR2g?oc=5",
+     "publicada": "2026-12-02T04:15:18+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4VVdXQS0tLTZIRGJOYVVSNnFrVnBMSzRsZUwyelB2SFVpaE54NmhQWU0waTU5dzJmNlVyS0tKTk1hR0p0dURlVHNaUHVuZW9rMWJjTjNaWmRjb2xmZ08wX09wOFo1dw?oc=5",
+     "publicada": "2026-12-02T05:30:06+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zZFRybFZ3c2pLX3lpbUFFOUdoN2lNc0syQTRzVGY2a2FVdm1DdE1fT3UxTEhzMU5PajNUNEZ1Rlo1UXczLVJVdlBsTV9GUl9EZlBLQTg4MGpleFBnamJBWEp2OFpuZldVWVo2T1dLUFkyaGo3ckE?oc=5",
+     "publicada": "2026-12-02T06:00:15+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONEJLSS14dEF6ZGdEcWZkXzRpd1Jab01IT1BDbXY2QnEwd0FvcDZJMUcwaXEweXRSWnVtSTJxbFhhTHozbUM2ZmFaVmFaemR6OXpTRTdvY2Z3eG9UZ3RUZEVwVURtMG9rczdGRHJ4TUxuQlNsNDctQlFOaEMxaGNSNkpEQnRzV1RiZzNPTHprbU9PbUlQVE9KZkw3UlRKN2NTOXU1MXZZbWktWS1INEE?oc=5",
+     "publicada": "2026-12-02T13:03:33+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NZHJoaDhrdTBGalpfNXltX3E5SFE3bkpDcjNIYzRid2Y0S1VnVUc1bVozUmNmX3lOcXB6Zkh6V1FsZkdWakM2MWdWaFBNM0tmUGhrRGpLOF9Bbm5JUTFDSmdUeU9LTjRzM0pWcnVkMUJLUQ?oc=5",
+     "publicada": "2026-12-02T13:47:41+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE11cHJkYnc2b2lnZzl6RVd1WERmTDd1V001N1dmWWhNcFNPbVpMWHg0QzIyQWlFd2FObzF3VE1YdW1DbWRPVXJfeTI0QjJyM0VUb0I0QXNPcW14Qnc1NlU3cERSVHFIci1XVlh5eG9xZW4xUQ?oc=5",
+     "publicada": "2026-12-02T13:59:33+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5SUFdMYnN3ZGVLYVk5WkVtdG9LdllQelRvaS13NjZxYVc1a01JbmxOankxZWFJdFpIUlBUR2FnVy1FM3ozVDNMSHU1ZnhWRlRQZVRwZ3doYnB2dThNSmlCNWloT3B4b1NwRllxVg?oc=5",
+     "publicada": "2026-12-02T14:03:24+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HTXZ0dzdEa0EzY1dBbE16VVItb0tfYzZrcld6eHN5Ykh3dU9pTzNQT0xRRldsYlVKRXdLSWpaaTRsRzZYRllwcm9BSVNPLXJnMHdpV3pxNzFzcjVfVF9HcE45NVZpNERPZElxZA?oc=5",
+     "publicada": "2026-12-02T14:27:06+00:00"
     }
    ]
   },
@@ -2674,110 +2861,6 @@
    ]
   },
   {
-   "evento_id": "aa299f60c7d55fec",
-   "titulo": "El Mostrador - El Mostrador",
-   "ambito": "chile",
-   "tema": "politica",
-   "primera_publicacion": "2026-12-01T15:40:29+00:00",
-   "ultima_publicacion": "2026-12-02T13:59:33+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "El Mostrador"
-   ],
-   "enlaces": [
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VZ3NSaEJVdHlwWng0SzAzRVN6eUJFV090WlNmdGtOV0dkYkJaallkTFBlcmJUSmtiSko2TC02amhjV0RGLWtqLUxFZDdmQ2ZMeEw0bUdPMmNVYmVtMnZIRkJyNGtVQkVMZ1ZaY04yYXY?oc=5",
-     "publicada": "2026-12-01T15:40:29+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zRk5rdi1JeFBsYlpxTXFjVHhVN3FJcm1aV3ZodUx2cHdCczN6azNXbHI1MkQxWTZfeHdWS3NBcE5OTGI1ZUE1NVd0U0FmVzJZUjE4aExyRFJDZHRJY2twRGpEVnhzOTBiWHpfTFpfMEs?oc=5",
-     "publicada": "2026-12-01T18:35:25+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yVzRvZjRqVmQ1SzdHeEtVNWRrRDZkejZ1cXBIREx1SlgtRFozamhSRi15blZkUzN0Umd1OEVEXzZRazh6N0JYcFFkcmlqMFpZd0libDg0c0laX0prYVYxZzB2M0RsV0FlSi1Dbl91dHVaZHFVRndrbQ?oc=5",
-     "publicada": "2026-12-01T18:51:46+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yV2lfY19JUXRQMEV5dzBEZ2ZjUkNKYVdMOGJCREwyWjFnNXF3T1Q4ZldWMkRsY2RHb1NVZUZvVmkwWTdiWWRFbTVPZW8yV3Azdk9VWnhkc2VJa19iOFJlVkVZamFYNllYTHc?oc=5",
-     "publicada": "2026-12-01T19:29:00+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0lSTFFaeWIwY1lMNHE4Wk1WdnBKLVZ1eHhiMEFOVTZQVzIyTVZoN1J0S3ljbjUxS2ZyNG1WRFBWN1Bvdi1zWEc3Q1VIb1ZxeEV2T2d6N05CazlVUkVkaEVYcGRpdkhPOGh2QjEtazU3T1liQk0wM0NYQUE1NmpXdWRsMF9NbERNS2VPRDNqaG1kSG10V0JtT0REc3ZNTDhQYzNnYUk5cUlKSmQ2YUJZ?oc=5",
-     "publicada": "2026-12-01T21:06:50+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLdFp3YXJZYS13X1ZFeWtNSjVVWkpXQ215YVQ4bDh0bTB4b0VEdUdwUjVnUEhFdVBMbXNsX3RWanh4VDNDNUE5Sk1OdkEzSURIZFZ0TzV1YU9DU1dzYUdDODV6NA?oc=5",
-     "publicada": "2026-12-01T23:15:11+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90SE5rSi1oN0dvbzNlZDdNQUdkeXZKQnVwc3NYRmNzSjN0S2gxTHBRZ21VSlAySUJKLXVzVkJVMTN5TU5UcmJKdnVUMWRrdFNnMFdYUXlrSXRDWnhWUXcxOVUzZDRiMVgw?oc=5",
-     "publicada": "2026-12-01T23:59:29+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFSlZ4VkxDUVlCY1g0V29SYllfY3ZsNzc5N0JSRFZyX3B3QW5kWXgwaUx0d2F2QVRlelBWOXdtbndnX3dwbTRheDR1YWlEV0toVVI2ZERyZEJ3bS1UOF9fM0xLOC0tTENadVpJLWIzNTk?oc=5",
-     "publicada": "2026-12-02T01:23:58+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ONWxhSW5FZ3VTMlRMVDNHcmM4Q2ZLUmo1N3NpWTN4aWhrcndDdmhpdUVCSEV0endDUHpxOE1XTU13T19xRG1jbWpxbUYtM3hheU9FeGFjOU1KWUVyMlBv?oc=5",
-     "publicada": "2026-12-02T02:46:30+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAtNFdCbzFIcUllaUpmWVhvVWY5UlVUVEFCdlF0amVwSEViR2RXVFh5cVRNanZ1dTJrWGVGVHlmNXpycXFDbHV5YTF0TDZjRHl2UnpDNVNWczFFankxSHFvTXJ3aUFqLTg?oc=5",
-     "publicada": "2026-12-02T04:05:48+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "Ana Palacio - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wcUdXbkx2NnN1ZXl5YnZKTEs1cDJ3cS00a0VTdmluZnEyVzFENHdxYmU5ZGlsbG14Q0ZzSWRMdUdqdV85eVNLZzFWeWZfLUo4ZFRjRjVFR2g?oc=5",
-     "publicada": "2026-12-02T04:15:18+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4VVdXQS0tLTZIRGJOYVVSNnFrVnBMSzRsZUwyelB2SFVpaE54NmhQWU0waTU5dzJmNlVyS0tKTk1hR0p0dURlVHNaUHVuZW9rMWJjTjNaWmRjb2xmZ08wX09wOFo1dw?oc=5",
-     "publicada": "2026-12-02T05:30:06+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zZFRybFZ3c2pLX3lpbUFFOUdoN2lNc0syQTRzVGY2a2FVdm1DdE1fT3UxTEhzMU5PajNUNEZ1Rlo1UXczLVJVdlBsTV9GUl9EZlBLQTg4MGpleFBnamJBWEp2OFpuZldVWVo2T1dLUFkyaGo3ckE?oc=5",
-     "publicada": "2026-12-02T06:00:15+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NZHJoaDhrdTBGalpfNXltX3E5SFE3bkpDcjNIYzRid2Y0S1VnVUc1bVozUmNmX3lOcXB6Zkh6V1FsZkdWakM2MWdWaFBNM0tmUGhrRGpLOF9Bbm5JUTFDSmdUeU9LTjRzM0pWcnVkMUJLUQ?oc=5",
-     "publicada": "2026-12-02T13:47:41+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE11cHJkYnc2b2lnZzl6RVd1WERmTDd1V001N1dmWWhNcFNPbVpMWHg0QzIyQWlFd2FObzF3VE1YdW1DbWRPVXJfeTI0QjJyM0VUb0I0QXNPcW14Qnc1NlU3cERSVHFIci1XVlh5eG9xZW4xUQ?oc=5",
-     "publicada": "2026-12-02T13:59:33+00:00"
-    }
-   ]
-  },
-  {
    "evento_id": "2a6b2fe2adf4fddf",
    "titulo": "Chile no puede reactivar su economía endeudando más a las familias - BioBioChile",
    "ambito": "chile",
@@ -3170,6 +3253,26 @@
    ]
   },
   {
+   "evento_id": "97322a892cc2c06f",
+   "titulo": "Gobierno presenta proyecto de ley para que municipios puedan rematar vehículos abandonados en aparcaderos - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T13:40:00+00:00",
+   "ultima_publicacion": "2026-12-02T13:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Gobierno presenta proyecto de ley para que municipios puedan rematar vehículos abandonados en aparcaderos - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPazNvb25yU21iZk40SXd5TzlLNW5DN0xNUTZYdk9nN0RlNFpjWWRpaDctNGYzRXctVDdpMzRxY1czLUhudlpQQWhQSmhkRHhGTHBGaXVYX2NqX3ZzM2xhbkJFa0Z4NzNBb1RweG5TRTgwOGlfSjNOQ0NoY3BMUVMyblVheTBDYThyZTJMRjhuUUtKT1NTU3p2bWxncmtkU2hVd1kyV2RrWlZwUDNMd0hzWmRKOGpTVVBUeVVmOU1XM2dGQUpx?oc=5",
+     "publicada": "2026-12-02T13:40:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "2dc9608c03c3ae42",
    "titulo": "Kast arremete contra senador Mirosevic y sugiere que es responsable de obstruir proyectos de ley - BioBioChile",
    "ambito": "chile",
@@ -3186,6 +3289,44 @@
      "titulo": "Kast arremete contra senador Mirosevic y sugiere que es responsable de obstruir proyectos de ley - BioBioChile",
      "enlace": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOUGg1QkVQLXRFVEFCY0dkZ25GaXJsWVJXdllEWHhSdHJyaWx3di1pZkdEU1lmV3VBRV9DT29USDgyMVV1R3Ixd2FwN3JZNGtsNlFGU0FscmRZVGx3N2Y4WHlGWXVPUjNXLWxtdDl4X1lvVmRQM3R3aV9QTVUtZmk4ekh3TmVOYk9yZ0paN2hjOXpHWjVDLVlGUFZtWm1sUnFiY08xZXJEeVhFVkUyeE4yTkdKV3dwWkdORGpGdzNEMGM0aUg1dlNSMkhUMENYRlNLTFNlUlptUU9PS0lRRGRXZS1YMHR1YmZGRUVoUTlqZEkyZmlXREs2OWtB?oc=5",
      "publicada": "2026-12-02T13:36:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "24155398b19ab69e",
+   "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T14:03:35+00:00",
+   "ultima_publicacion": "2026-12-02T13:35:54+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNlJMU3ZtZ1RERzNMcUlYT3YyMktBdTZUNmZMSzY3amlwaHlqWGMxcV9Md1hsTzhuWW16NXZ2ZXJwRFZGTTB0ZEgxdXRBdzBCZG9Ra2hVSDdud2NwYWllZ3VocmdZdEtvSGxqRGhLTlhfMUxpeVBBM1Y2TF9ZSXBiS0NvSG0xNzA4Y25pZGFlcWVPakt4dUZnTV9GMTZlLVVwcXRiclV3QS1TeWZ4ZWNUZmZqLVZNVkpLanNxVzI4NWJ5emxMcG9mQzhpTEdCVUVUWWd4TTln?oc=5",
+     "publicada": "2026-12-01T14:03:35+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Arriendo en Ñuñoa 1 dormitorio 1 baño - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTTZYb0FwSFA3d2NiVjlBMktPSEJ2bXk0b25KM0xtaVJBTmhiT3VkeE9wV0JlQ1VxeFJsckRqX1AyRGdyRThETy10VWx5dWtvV2tFeGFsZ3hDdGVIU1ZoYm5aSVQzY1g0NGl1UnJibGhEdGNVNU5ITjZKWHVwT0Z1czFnalhoQ2hHYVJHTklrcEhFOE9DUll1dVVhWUVicm5nQ0hhbGdMWWlfQkZOQ19BQ2E1S2t6cmhrTDFBOVQwTkFSLWExdF9CMGN0dw?oc=5",
+     "publicada": "2026-12-01T15:23:22+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNzN2VU9jQTZXaVJVQnhiczdlVnVHVEtJek12Mm9uMmluS21sYVl5WjlXMWdjcXZvYm53YlJEdjJOb0p4blpzWmo5SVJDZ1RNZ0llTGl3bnh1Y0Nrcy1rNnRDN2xnNnd2YUpRSnJ6ZHJBRlNuYUJVMXJ2cGIzSVdtcTBQUkdOTmc4YVJNT2FRQXowZWxsUVhFM0pCbzhhNl9pa3lFaUFjbkNDVUU0RGpTN0VJSmFWVGxrSEhmTUY3NlE1a2ZLamwzYjhwd1doY0NDNGdXZTd3?oc=5",
+     "publicada": "2026-12-01T18:58:43+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Arriendo en Santiago 1 dormitorio 1 baño - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbVBQcjZicmdiaGJFZi1nWVBfd19EUFBPanRmTzhFai02WlNSZG8yZTR3UlVOYTJ6WTVPLWIwdkVEbmJBV1l3YkoxTlpjWUFhRmlFX0oyTHF3ODQzOVo4ZnlnYWtXM3J3RUlZeWRiXzdJTkF6WGFfVnQzQUF5X1BPQ1JyM001aGwxcDVYODVZOFRwNmNUV3M3WW45ZjF0OENkNUs5LThwZnliT0lvQnVIbWRoNHk2dE5zNnREU3YxNXFBeEtqVFNHeUJzX2Z4NGs?oc=5",
+     "publicada": "2026-12-02T13:35:54+00:00"
     }
    ]
   },
@@ -4514,17 +4655,29 @@
    ]
   },
   {
-   "evento_id": "0299381e39eb72f9",
-   "titulo": "Radiografía a la herencia de Warren Buffett: quién se quedará con su fortuna y qué pasará con Berkshire - Diario Financiero",
+   "evento_id": "1353f5b34cce0759",
+   "titulo": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire - Diario Financiero",
    "ambito": "chile",
    "tema": "economia",
-   "primera_publicacion": "2026-12-02T12:20:00+00:00",
+   "primera_publicacion": "2026-12-02T12:13:00+00:00",
    "ultima_publicacion": "2026-12-02T12:20:00+00:00",
    "n_fuentes": 1,
    "fuentes": [
     "Diario Financiero"
    ],
    "enlaces": [
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQN2JIanFvQ0xHdFhfWXd3Z3RGaTJRV3lDV0NGUTFienBWM2FBU2hOMmlpNlYwb2J6MU8yWDhYMFZweTM1MGJfNzJ3WHQ5QkxqUzB1UDM0NUluLVBSQlU4Si15Mi1KUFNHTUZ3SWItSFo1T1pDb1B3My1BU2NvZFI2dk1tX2pnVXNMYXdYUkFacFFjS2xhMWdyTWZ3Q0dSOXFGWFB3SnE5MzdjU3JVZUN3?oc=5",
+     "publicada": "2026-12-02T12:13:00+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "La herencia de Warren Buffett: quién se quedará con su fortuna tras su muerte y qué pasará con Berkshire - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZXJUNTZBd194eEtoSUFEYnMxcXdwWVVQLWxnbmZ5ZjZuZF9JRjNLQVdzWmZFaFVXZXk4OUJmVUNSdXlHbFRobzlOdV8wRnpjZVdEd3ZfR2xPaElFZlRyTjdmZWpoQUFhYVlwam13bVdxaldtbk5qSWJ6MXdMT2pBSXpoTEVqd3MyNGpjLXdXeHA?oc=5",
+     "publicada": "2026-12-02T12:13:00+00:00"
+    },
     {
      "fuente": "Diario Financiero",
      "titulo": "Radiografía a la herencia de Warren Buffett: quién se quedará con su fortuna y qué pasará con Berkshire - Diario Financiero",
@@ -5393,6 +5546,12 @@
     },
     {
      "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcHNwbGNwYVloRFdhY1BwMEhjczJYWEpiSkQ4aGxzUE4wSFJ0U1FvZDdCUFczbWNTWDk3Uk1ERi1wZS15ZUtBSkxRX0s5a3U2NmxnU2FIa3RnTmt1OXBsMGFFODlGaWZSWkQ1UjFaM0h2WGJPSGNtaFJQTE5tUkZTTFNtOTZzT25YUUxGNTVVSUp3RElCcnNWNGNLeEJaNnBqWGU4TlBfTDZrSkY0b1g0RXN3Q0tUN0dvZUFabmo3eVVFZ2JVRk83OEZwZjUtb18tQUZVUg?oc=5",
+     "publicada": "2026-12-01T17:32:45+00:00"
+    },
+    {
+     "fuente": "Emol",
      "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
      "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQmYwZm4wM3ZBbTRMZmlYRlNWY180aUktWmFpUXk2OVJreDdZaHR1YkVaLWMtbzY1M3kxTEQyVENiNjlfV3VDdmhiazY4NlNaTi1WWXBwdDhGRnladVJoUGpUYThib3V6VTJramZVcFFVQURXTjNyTWg3Tl9NWG9vT3U2RnN4VnYzdmZLQjJhUnh5WUNSQ0FmVHJsN3VZdmtFZmtGa1pZbHBMWHZrRVl1d0txd09HcDhHNzBOcllyV0xsdW13dmZPZVpYeEYySzBOWEdr?oc=5",
      "publicada": "2026-12-02T11:13:41+00:00"
@@ -6210,6 +6369,68 @@
    ]
   },
   {
+   "evento_id": "a66630b09e15676e",
+   "titulo": "Últimas noticias - Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T07:24:21+00:00",
+   "ultima_publicacion": "2026-12-02T09:53:17+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Diario Financiero"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Últimas noticias - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9vYmRtbTdiYXE4dVRHTnVsUFpOUmppSWgtTUl2eGpDLW9XLUxBbmI5Wm1JMkhDNkdSaktXSGJlMVlrQ3BybXFBU1l3UjM4ekJIUVRweUFPUjJMcmlWQV9KLV9hblZlcXpvMURnMWJjRTdYZEZzN0lxWGdROU9sVE0?oc=5",
+     "publicada": "2026-12-01T07:24:21+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Últimas noticias - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5oUWJiUEtnY1hMck5kaFpqQWRSa0RQTlBUV0t3aVdvdk85MmRxdFB1TDhwdkJYbjVIWXRUSmlORjJMLXU3a1dkRDdxMm1xNV9KcUw5X2h4blRUcklvT2swdVltaWdQSEFBT3JEQXdMVkdaR0dFTEZFMHZtYWo?oc=5",
+     "publicada": "2026-12-01T07:39:08+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Últimas noticias - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40Y2o0a3d0UF9HLWlONlU1T0MtRU9OV0VDUEF5WlZRNUdjbTRtY1lGaXIwc0Q2QTh1N1N1U25UR29BbmpJbm9BVHpHNWlHQlhKX0VQZ3h1Y1YyOHMtSm1BOTlBV3FhSFpsY1BOLVllZW00UnRfdDRNeWVRQnc?oc=5",
+     "publicada": "2026-12-01T15:18:50+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Últimas noticias - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRYW5CdFZwY3NvSGNVYXg0SHhLQ3RCQTBheHZpZGFrTzd3V2lWRFhJU1daR0lkYWR4Ym1yMG1PT1lpdm8tNnpPWjJVOFZsM19sc09SQTRPVTFPSlpENGl5TjVnOXUwbmNDbVVzaHhaLTgwVnlFclJ1dHVLeVU?oc=5",
+     "publicada": "2026-12-01T20:56:11+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Últimas noticias - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aRHBTa0Zvc2VCRlZmU3lBZ1JVeGE3Z3R0WHo3RFhEbjRjMnFab3lySU05ZW52dV9mT3lZcDBfbFFXOG54b1FCMUJvOTY1M29RaUJOZ3JqLUxlX2pFVWJlc2EzNlJ6NElsWWFuNDUyQ3gwXzk1eGZZcFlleE8?oc=5",
+     "publicada": "2026-12-02T05:08:20+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "| - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPU0lvNFFuLW1FcjJoWHNCanAxRGFoOUZERS1xdWpuYWp2U3FTa3YtQWh3TkZIcTJqX0FWVmRLWGRQdEhTcTc0cDBPS2F2SEhIeC1YbGdybERCd2J5Z3VaMGNIYWxBTUZJMnlPTlFsZkNEaEJMSTRxbjJWcERpVjh5am5FNzM?oc=5",
+     "publicada": "2026-12-02T07:23:16+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "| - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNem1ZejJLQ1RmOGd0Q05felk0dFRUNnlUTjFXU3RWbzZPRlY1TUl2V19iRE85d3ZxOHF4RmFQQ05hLWRFTm51RzBfMGMzWVl6MFBXYkZrWjJlUEJ3N1M4eFdtazZyQzB2aktfTFRtQU9Gb0hqNVRUMEQyc3hWMDFsRG14NA?oc=5",
+     "publicada": "2026-12-02T08:55:55+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "| - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSDFybERGdnVQUmtObVBGbnhEOGdIc1BYbWlubnkycW5XY3huSTR2Q0FHTkotSlRKa1lvS3VHRjlOekhWRlJJa3NLczJ3YXBwTkV2TWxpV3RXZkdsemptR2g5SXZ6SThFMkpvSjhXS1ZJT0o1UzgyMHNTQ3NXSVNSb0JzN0g?oc=5",
+     "publicada": "2026-12-02T09:53:17+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "7612232f7e73a1f0",
    "titulo": "2029: la fecha en que Chile puede devolverle el Congreso a los hombres - El Mostrador",
    "ambito": "chile",
@@ -6466,6 +6687,26 @@
    ]
   },
   {
+   "evento_id": "38e77b44a6996d69",
+   "titulo": "Boxeo - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T08:32:21+00:00",
+   "ultima_publicacion": "2026-12-02T08:32:21+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Boxeo - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBKYlN0RVZuNU9GSWdPQVg5S0cyQ0VTOTZhbXBKZk1QSlVYdzFKMDZMQVhmcHR5dHp5dmVQY29wekptVlhkUUFmNGV1bTgzNk5jUFRCQS1OVjM1QlAtZU9FbDlGMDBicWd4UWFoYXVyS3MwcFZZbDQ4?oc=5",
+     "publicada": "2026-12-02T08:32:21+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "b5e72c8a6d433542",
    "titulo": "La broma sexual de Ryan Reynolds que terminó con Netflix condenado a pagar multa en Italia - Teletrece",
    "ambito": "chile",
@@ -6482,6 +6723,26 @@
      "titulo": "La broma sexual de Ryan Reynolds que terminó con Netflix condenado a pagar multa en Italia - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPblJqVlo4TFl1czdORmtOXzhzN1lnNmVJbUFXMXZHWVQwZ3F6Q1hiMWNBcjA3TkpvbFl6dFJkbmU1dnIxa1NtLUxBUnZ2Y2hCcm10ZVBSclFZYWcwT0Jxd2hBZ0xoX1Q5ODF4UkxlUGJrek14aUtXaGlZNnVPWTJQbVRtWnBxVG9PYWp1V0d0RmJ1RElVbnBMTFh5WDdXYWhHcUFNajY1STJCUGsxUFVjaE4xWTN3Y25RZVFMYUNhN3ctWE1pT3RYcg?oc=5",
      "publicada": "2026-12-02T08:31:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "57878c12a50a1bfe",
+   "titulo": "Casa en Venta en Maipú 2 dormitorios 1 baño - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T08:26:33+00:00",
+   "ultima_publicacion": "2026-12-02T08:26:33+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Casa en Venta en Maipú 2 dormitorios 1 baño - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTU9nX1FiMzBvQWsxa3A4OU1aRGNDSmQwTm5KUGdxNDA0NHZGV2ZWeE1CcTZfYWhzWU96a243NndTSE9BU2JUSnZqWm0tNWxqN1RONUZ0Rk4xM004SGxrME9HTzUtdVNfc2dHc3k2S3VIaXM0Sk1TN0FtUDMtT1FTSUJvSW5weHFoYXdLMU9YTHhuZHRPWWQ0YW9fRVlMelhFbHZnblBsTWktNUpMcFpkSVl3?oc=5",
+     "publicada": "2026-12-02T08:26:33+00:00"
     }
    ]
   },
@@ -7134,44 +7395,6 @@
    ]
   },
   {
-   "evento_id": "a66630b09e15676e",
-   "titulo": "Últimas noticias - Diario Financiero",
-   "ambito": "chile",
-   "tema": "economia",
-   "primera_publicacion": "2026-12-01T07:24:21+00:00",
-   "ultima_publicacion": "2026-12-02T05:08:20+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "Diario Financiero"
-   ],
-   "enlaces": [
-    {
-     "fuente": "Diario Financiero",
-     "titulo": "Últimas noticias - Diario Financiero",
-     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9vYmRtbTdiYXE4dVRHTnVsUFpOUmppSWgtTUl2eGpDLW9XLUxBbmI5Wm1JMkhDNkdSaktXSGJlMVlrQ3BybXFBU1l3UjM4ekJIUVRweUFPUjJMcmlWQV9KLV9hblZlcXpvMURnMWJjRTdYZEZzN0lxWGdROU9sVE0?oc=5",
-     "publicada": "2026-12-01T07:24:21+00:00"
-    },
-    {
-     "fuente": "Diario Financiero",
-     "titulo": "Últimas noticias - Diario Financiero",
-     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5oUWJiUEtnY1hMck5kaFpqQWRSa0RQTlBUV0t3aVdvdk85MmRxdFB1TDhwdkJYbjVIWXRUSmlORjJMLXU3a1dkRDdxMm1xNV9KcUw5X2h4blRUcklvT2swdVltaWdQSEFBT3JEQXdMVkdaR0dFTEZFMHZtYWo?oc=5",
-     "publicada": "2026-12-01T07:39:08+00:00"
-    },
-    {
-     "fuente": "Diario Financiero",
-     "titulo": "Últimas noticias - Diario Financiero",
-     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE40Y2o0a3d0UF9HLWlONlU1T0MtRU9OV0VDUEF5WlZRNUdjbTRtY1lGaXIwc0Q2QTh1N1N1U25UR29BbmpJbm9BVHpHNWlHQlhKX0VQZ3h1Y1YyOHMtSm1BOTlBV3FhSFpsY1BOLVllZW00UnRfdDRNeWVRQnc?oc=5",
-     "publicada": "2026-12-01T15:18:50+00:00"
-    },
-    {
-     "fuente": "Diario Financiero",
-     "titulo": "Últimas noticias - Diario Financiero",
-     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aRHBTa0Zvc2VCRlZmU3lBZ1JVeGE3Z3R0WHo3RFhEbjRjMnFab3lySU05ZW52dV9mT3lZcDBfbFFXOG54b1FCMUJvOTY1M29RaUJOZ3JqLUxlX2pFVWJlc2EzNlJ6NElsWWFuNDUyQ3gwXzk1eGZZcFlleE8?oc=5",
-     "publicada": "2026-12-02T05:08:20+00:00"
-    }
-   ]
-  },
-  {
    "evento_id": "2bd2b4aacf5f79e9",
    "titulo": "Una tormenta deja inundaciones, avisos de evacuación y operaciones de rescate en el sur de California",
    "ambito": "internacional",
@@ -7188,6 +7411,26 @@
      "titulo": "Una tormenta deja inundaciones, avisos de evacuación y operaciones de rescate en el sur de California",
      "enlace": "https://www.dw.com/es/una-tormenta-deja-inundaciones-avisos-de-evacuación-y-operaciones-de-rescate-en-el-sur-de-california/a-80112983?maca=spa-rss-sp-all-1122-rdf",
      "publicada": "2026-12-02T05:06:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3fe26b7b16641405",
+   "titulo": "Bodega Galpón en Venta en Pudahuel $3.316.293.600 - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T05:03:38+00:00",
+   "ultima_publicacion": "2026-12-02T05:03:38+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Bodega Galpón en Venta en Pudahuel $3.316.293.600 - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMifkFVX3lxTE85bkhMMWdrdmpaSkJrT3hCUFdqak4yV184OF9SOUVDNnV3d2VHWjZ4M195NG04Q1J5YzBNeDByUmxfbVZ2MVotTmF1dFduRDJ5Um5qdWZ0ZFZVV2JuaTd2Z1JpcUZtajdQdThNUzhTTFRlY3dWN2RLZXE0ZDc5Zw?oc=5",
+     "publicada": "2026-12-02T05:03:38+00:00"
     }
    ]
   },
@@ -10638,6 +10881,26 @@
    ]
   },
   {
+   "evento_id": "22ecc461798df650",
+   "titulo": "Material de abuso sexual infantil - T13 - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T22:35:01+00:00",
+   "ultima_publicacion": "2026-12-01T22:35:01+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Material de abuso sexual infantil - T13 - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aZC0zT1pJcE1qRjdzcnhGWW5rM2NmM3p6bDRvUm5FSEtFSGZ1UVYtV0NPdU5UODVKc3R5Z1paVVZQOFY3VGI4MWFraWZtaDYyVXUta3RmbWdkMXY2NEFhYXpRZlVJdlItb3dxNjFrZTZ5ZkE?oc=5",
+     "publicada": "2026-12-01T22:35:01+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "1e738b2fb82cc6c9",
    "titulo": "“No tiene por qué tener ninguna carga\": Luz Valdivieso confiesa silenciosa culpa con su hija menor - 24horas",
    "ambito": "chile",
@@ -11354,6 +11617,26 @@
      "titulo": "\"Un gigante dormido\": Microsoft evalúa invertir en el sector energético de México para abastecer sus centros de datos - Diario Financiero",
      "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSXBIT00yU0dLNmU3ODIzMVc2QklBdDZGbWVlMks0dV8waXNDSTBaNUhURWlRc2ZnVV9tS3YtNmZkVGpWaXJVbzJBVDMwME1XMlhVRS1HUUVkZGhGV0F3THk3d3ltalhMMVBBeEpRWHhxQ2VhY2VqWFpFQXN6bGhFNEdKWG9sU3Q0UVBfX1BVcUJISk1qZGpmbjIyQVNob1BfcWRoSVlvOU15M2txN0gwU2ZJa1NGekVZTlplYk5taw?oc=5",
      "publicada": "2026-12-01T21:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "e89ba3a156b9ec6b",
+   "titulo": "Aguinaldo, bonos y más: Todos los beneficios que son entregados en diciembre (y quiénes pueden recibirlos) - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:39:50+00:00",
+   "ultima_publicacion": "2026-12-01T21:39:50+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Aguinaldo, bonos y más: Todos los beneficios que son entregados en diciembre (y quiénes pueden recibirlos) - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNlcwZEE0MVRCbW0wQXZxMFpCMTNNVGQxVXhoTWVucUlsUzdQRFRyQkRUTjNmbm9FcnJxanhmR1pxeFRid1QtM1pSbGZ0bEwwbTYweW1Qbm9BMF96UHNNVWxKNEMtaWpKN3V4NzRiRXB3clZkelQtUHVlTGFqX0xRbkI4Wi11WUtUT1NTTGRVRGVZdnlDMzVqMGFqamhSYnpfc2dFS1c2RW5Dc3VjdXRrZHMwOHk?oc=5",
+     "publicada": "2026-12-01T21:39:50+00:00"
     }
    ]
   },
@@ -14180,38 +14463,6 @@
    ]
   },
   {
-   "evento_id": "24155398b19ab69e",
-   "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T14:03:35+00:00",
-   "ultima_publicacion": "2026-12-01T18:58:43+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "Emol"
-   ],
-   "enlaces": [
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNlJMU3ZtZ1RERzNMcUlYT3YyMktBdTZUNmZMSzY3amlwaHlqWGMxcV9Md1hsTzhuWW16NXZ2ZXJwRFZGTTB0ZEgxdXRBdzBCZG9Ra2hVSDdud2NwYWllZ3VocmdZdEtvSGxqRGhLTlhfMUxpeVBBM1Y2TF9ZSXBiS0NvSG0xNzA4Y25pZGFlcWVPakt4dUZnTV9GMTZlLVVwcXRiclV3QS1TeWZ4ZWNUZmZqLVZNVkpLanNxVzI4NWJ5emxMcG9mQzhpTEdCVUVUWWd4TTln?oc=5",
-     "publicada": "2026-12-01T14:03:35+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Arriendo en Ñuñoa 1 dormitorio 1 baño - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTTZYb0FwSFA3d2NiVjlBMktPSEJ2bXk0b25KM0xtaVJBTmhiT3VkeE9wV0JlQ1VxeFJsckRqX1AyRGdyRThETy10VWx5dWtvV2tFeGFsZ3hDdGVIU1ZoYm5aSVQzY1g0NGl1UnJibGhEdGNVNU5ITjZKWHVwT0Z1czFnalhoQ2hHYVJHTklrcEhFOE9DUll1dVVhWUVicm5nQ0hhbGdMWWlfQkZOQ19BQ2E1S2t6cmhrTDFBOVQwTkFSLWExdF9CMGN0dw?oc=5",
-     "publicada": "2026-12-01T15:23:22+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Arriendo en Concepción 1 dormitorio 1 baño - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNzN2VU9jQTZXaVJVQnhiczdlVnVHVEtJek12Mm9uMmluS21sYVl5WjlXMWdjcXZvYm53YlJEdjJOb0p4blpzWmo5SVJDZ1RNZ0llTGl3bnh1Y0Nrcy1rNnRDN2xnNnd2YUpRSnJ6ZHJBRlNuYUJVMXJ2cGIzSVdtcTBQUkdOTmc4YVJNT2FRQXowZWxsUVhFM0pCbzhhNl9pa3lFaUFjbkNDVUU0RGpTN0VJSmFWVGxrSEhmTUY3NlE1a2ZLamwzYjhwd1doY0NDNGdXZTd3?oc=5",
-     "publicada": "2026-12-01T18:58:43+00:00"
-    }
-   ]
-  },
-  {
    "evento_id": "ecb956b5dc8d0e40",
    "titulo": "Todo sobre Cabo Camilo Jara - Teletrece",
    "ambito": "chile",
@@ -15651,26 +15902,6 @@
      "fuente": "Cooperativa",
      "titulo": "Michael Caine, leyenda del cine, ha muerto a los 93 años - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYzJ3OTBYTjFDMkd0ZmZIbi1pYUFINXZrcEptVm01U040d1RKRTBJNXBpZ1JTUmJUQ3VPQUt0LTFpWFd3QXBtakM4N3J6UG9jeDhtMzd2SkwxWVNBck90bjhQYW03ekZFZm4zTkR0LVE2NUxyVV9IMV9xMkhZN1ZkaXVzZDBSZ0VKTjQ4WDQtNER3aGcwbWdvemxYLWo4LUtCQTBCSW1UWjFIOE9jTlVMb0VRUGx1X1NyVXEtaFU0THM0ZW1PcnfSAYwBQVVfeXFMUHpjYmlscm9oZFBfTHZtazVTTVB2SHlaX0x3RkNsNlpxenFONm4ycDVoS29pVFlOVld2cVpORldEb3RGZkwzX0dIMDhUNURSNWptbTlRLWVCOU9TVE1ibk94SnlOaW1jZm5va0dadnB0cUVEZHUzMlczdndDeGlURy1RVU9QZjhPZkt5Rlc?oc=5",
-     "publicada": "2026-12-01T17:07:00+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "77f1c30df5efdcb3",
-   "titulo": "Metro cierra cuatro estaciones de Línea 1 por emergencia médica: revisa el estado de la red - Teletrece",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T17:07:00+00:00",
-   "ultima_publicacion": "2026-12-01T17:07:00+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "T13"
-   ],
-   "enlaces": [
-    {
-     "fuente": "T13",
-     "titulo": "Metro cierra cuatro estaciones de Línea 1 por emergencia médica: revisa el estado de la red - Teletrece",
-     "enlace": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObERYV0t3SFFLTXVwVE5pa1JYSzRIY0FJRDBpaHIxdjZzNGNyMDdLNzIwTUZnMDQySlQ5NVFFUWtKaHFxa3M5VXczSmFxX3VtWWxwUmhMS0FiMllKNnBhSjhWUEIxcWdYMHU1M2NsR3FzTzhrQXFTVDFmOHJXYzE0bDVIQjk0Vy1wSkhHaGdfTG45MWtUZzZSZEI4NzY4OEFhLTJLeHB4dWtqanp1QkZKbnpCdHpmWHlYLU1CNlhnSk5pdw?oc=5",
      "publicada": "2026-12-01T17:07:00+00:00"
     }
    ]
