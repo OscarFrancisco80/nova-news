@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:51:01+00:00",
+ "actualizado": "2026-12-02T16:54:16+00:00",
  "eventos": [
   {
    "evento_id": "8d68297e71becd3d",
@@ -344,6 +344,33 @@
      "titulo": "Dan por muertos a 224 migrantes desaparecidos tras naufragio de embarcación que salió de Senegal a las Canarias - Emol",
      "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNmU5UHB6eHQ4ZFFYc3lOX0tpNXBvaEpxYV91Yk9GUFZFbDY3UHUxTnprbHNicWVWeUc0LUVOSUpXcEliR2RFRjgwZDRYV0toLV9GUjlxOWowcURvVXI1WE9pQlpJdWxfcXl2ZG0xZlJjcHZFUDB5ZnlJSE9Ud3pNVGVJSGt2X0JIZldkcHlvbmk1R0NXS3hrTjFIdVhsekRzWTQ1eUJmamZSN09mX3g5bjh3?oc=5",
      "publicada": "2026-12-02T15:07:17+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f862baa484c38ee4",
+   "titulo": "Volvía caminando a su alojamiento: Turista rusa muere tras ser atacada por un hipopótamo en Sudáfrica - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:48:00+00:00",
+   "ultima_publicacion": "2026-12-02T14:40:54+00:00",
+   "n_fuentes": 2,
+   "fuentes": [
+    "Emol",
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Volvía caminando a su alojamiento: Turista rusa muere tras ser atacada por un hipopótamo en Sudáfrica - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSV9FbmZ6UHkwbWVtcTJHMVc0aEJrNUxaNDBLTlJWbk9ma3QtS2dHYm4zWXlSelI3emJJRGdvVUhOVTBEaGpfeTYzRWxpYWNhTUlNNWM1OXJfcnBlTGdpSFdJX25EM1Noa19hT3JhTU1DZTFnNVpaV2RxcnY3XzJCakpXWlZSR2lleU5WbzN2cG54X01qY08yeEVvMUpYNHVqTzdOSno0UQ?oc=5",
+     "publicada": "2026-12-01T20:48:00+00:00"
+    },
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Turista rusa muere tras ser atacada por un hipopótamo en una reserva natural de Sudáfrica",
+     "enlace": "https://www.lanacion.cl/turista-rusa-muere-tras-ser-atacada-por-un-hipopotamo-en-una-reserva-natural-de-sudafrica",
+     "publicada": "2026-12-02T14:40:54+00:00"
     }
    ]
   },
@@ -1434,6 +1461,26 @@
    ]
   },
   {
+   "evento_id": "9d30a3f0282a0cb4",
+   "titulo": "Se celebra en Punta del Este, Uruguay, el primer foro empresarial del Mercosur y la Unión Europea",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-02T16:43:00+00:00",
+   "ultima_publicacion": "2026-12-02T16:43:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "DW Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "DW Español",
+     "titulo": "Se celebra en Punta del Este, Uruguay, el primer foro empresarial del Mercosur y la Unión Europea",
+     "enlace": "https://www.dw.com/es/se-celebra-en-punta-del-este-uruguay-el-primer-foro-empresarial-del-mercosur-y-la-unión-europea/a-80121904?maca=spa-rss-sp-all-1122-rdf",
+     "publicada": "2026-12-02T16:43:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "ef9c98e7b8596201",
    "titulo": "Muerte de cabo Camilo Jara: revelan video del choque y antecedentes del imputado - El Mostrador",
    "ambito": "chile",
@@ -1454,6 +1501,26 @@
    ]
   },
   {
+   "evento_id": "9fcfd3b946a3c3aa",
+   "titulo": "¿Se acaba el VAR tradicional?: En Inglaterra probarán nuevo sistema con técnicos pidiendo las revisiones - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:40:00+00:00",
+   "ultima_publicacion": "2026-12-02T16:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "¿Se acaba el VAR tradicional?: En Inglaterra probarán nuevo sistema con técnicos pidiendo las revisiones - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQN21wSjE3bzNmSkdRNU1yNUZMYWs1dUgwVVBBTU4xcU5aeE00MHlseUE1Wk5fWmtoVHUtQVlVNmF0LUx3dlhtODU0LXczdHNwWlNDcndEVER0VXhvdV9LSF94X2x3RTd4RWZYN3BhMV9sdkdaOUJ3TWhPcjJEWWQzZUtxYVBnMVlsMnV0RnpINk9hNlh0OG5WcElLOVJBN0w0X0hPdG1ub1lESUVSMVE?oc=5",
+     "publicada": "2026-12-02T16:40:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "404d2b687342d0f0",
    "titulo": "Alvarado respalda emplazamiento de Kast a Mirosevic y pide cumplir plazos de urgencias legislativas - El Mostrador",
    "ambito": "chile",
@@ -1470,6 +1537,26 @@
      "titulo": "Alvarado respalda emplazamiento de Kast a Mirosevic y pide cumplir plazos de urgencias legislativas - El Mostrador",
      "enlace": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPOXJfakZGZHdUcXJMMG01X3NzRG5ZQ1Zpbkh4OU9jcnlHZHIybERvaU1JQTFCWTlydXJ4N3JVQVZfVWEwNkRXMXB3MklpT2VZMzZXU1VTZjctTVZOMVVCVUt3MXJtNjJRSTRtM1hMWmYxQ0F1OWp0cHhHNjMtY0pQd1FjcTZuNEhxTzVJem53OWtwOE90eWt3bkJaeHp3a3dzV05sZ1hPNkQzUVhvdnRNbjhyLWpqc3FfZ3VsbjFvcEZHQlRJZmVZVk1Sb2dKMkhVTDgzcU1QS2Z0UXBRM0k5MVFBWjJVVE0?oc=5",
      "publicada": "2026-12-02T16:39:45+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "da6313a6a4efd7f0",
+   "titulo": "Balance de economistas a la gestión Costa: Las huellas que deja la primera mujer al mando del Banco Central - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:39:39+00:00",
+   "ultima_publicacion": "2026-12-02T16:39:39+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Balance de economistas a la gestión Costa: Las huellas que deja la primera mujer al mando del Banco Central - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVkwzYzNHVWdJY01mYmlYUUV1NjhKUWlya0ZMR05ucUt1ZF9vMjRCZFhXZ1JtVmY4TFRvcGgyNVNUaGFXUWt0Z3NqMmVVYkJOLW9LeFNEdEYyWHhnYkozY0xObHkxaG1IUGpTaVBZS1JXdXVOSGQwZzZrOHN0SEdPdEhYNmZBSFNRZ0ZZd0M5Z0VMZER6?oc=5",
+     "publicada": "2026-12-02T16:39:39+00:00"
     }
    ]
   },
@@ -1654,6 +1741,26 @@
    ]
   },
   {
+   "evento_id": "51baf72e5d39109b",
+   "titulo": "Informe policial apunta a Pedro Sánchez por presunta red para frenar causas judiciales contra el PSOE - BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:27:54+00:00",
+   "ultima_publicacion": "2026-12-02T16:27:54+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BioBioChile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BioBioChile",
+     "titulo": "Informe policial apunta a Pedro Sánchez por presunta red para frenar causas judiciales contra el PSOE - BioBioChile",
+     "enlace": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOd09rczJOM0lZSkpaT0JzR2xGc1FWTUJCVjhXVHAzdEozSjZWQWNtaDl3SEl6T3kybGZWOEc1bEY0bG42N0c1clliNDRKNnZkNHRackNmaU82SkVtcTJNY1dnMXNrMDF2NEN5UW5oQmJjN0t3OTRDOU5EcndVYS1zMTZhemQtM2lnQTh4cnFhQmlHNGhwVk5oSktEclg3TEQ3ODZ2ekw3Z281V1BJc3pod2luY2JmMGdGR19seEtJODVMc01iN0llZUg2OF9BdDJfeHRvRzJBT0VIU1cwRTNlbDhSSG9nbWhJa1hQSTRZZWxGOWZQajN5bkVWYWZydmVnc1RvdkZR?oc=5",
+     "publicada": "2026-12-02T16:27:54+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "d04b383094991ae4",
    "titulo": "Mayo desechó opción de Gago en Vélez: \"Estamos planificando el 2027\" - Cooperativa",
    "ambito": "chile",
@@ -1734,6 +1841,26 @@
    ]
   },
   {
+   "evento_id": "c6e6b6fc0726d179",
+   "titulo": "Solo ha sido identificada la esposa: A casi dos semanas de fatal accidente cuerpos de empresarios rusos siguen en SML - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:18:45+00:00",
+   "ultima_publicacion": "2026-12-02T16:18:45+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Solo ha sido identificada la esposa: A casi dos semanas de fatal accidente cuerpos de empresarios rusos siguen en SML - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSGFIdU9TaDFkQVhfVUhFTGgycFc5d1lOM1hKZ2ZUa2VmNzBpSEtVeDNHTjUyNmpXbklhMnI0UUYwN1JTMkZvSWo1X0hvd1ppcHdfaUs5MEhlc1UxM3Nhd1RKS0U0SU05cDZ0TVZUaFQ1X2k4b0tlS0xuOGllUGhmUzVtZnpkRDZuZ2dqWE5GYmtJUGV5c2JtQUNHVUNScWtiMTNJREtR?oc=5",
+     "publicada": "2026-12-02T16:18:45+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "4df844d64b46adb3",
    "titulo": "Ataques de perros, pumas y visones: el nuevo seguro gratuito que cubrirá a más de 189 mil productores pecuarios - Diario Financiero",
    "ambito": "chile",
@@ -1790,6 +1917,26 @@
      "titulo": "Prensa española criticó al árbitro tras \"desastre\" de Elche en Copa del Rey - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNWUFHWHVLdW92WG9ENEIzOTV0MW5WYnRMUnRnRlEwYXlEZG9rQTFiSGMwSTVEdzRnbVJBdTlJNVUwZFJjN0tXRUdHOEJUcWhnOUc4a0VFRUpEc1hvbFBQdXV4ZFVKZ05sS3E5eV8xSjlMQ2NEMFkzUkxyel9LZXdhbF9sWFluRkZiU25DcHdlRmFjNGw2TFl3ZW93MXRISHVNalJzZnRLY3JmZ3VSay02OElyZVBpNDhpb3BENS1fZC1ZOGh0R3Y1QklYUGlfVnVfcXV1U2trSk9zYU14SlBTYV9EUm5Fay1vbVlyeklR0gGMAUFVX3lxTE9nRllESnRfZm93eFZGNWZiSnA5eFRRRkF2c1c5R1BXTkd0SW53SG1leFYxODg2VDJLOEtLamV3aGI0VDYtei1JUW1qclJ4cmxpblRWWDVhQVo3bVRqRkdzVldEdjk5ZFRVY09GSnRkcmg2Sm9kMEJwR3NUQXdMV19ZMlJQOFlqd2VLZGtO?oc=5",
      "publicada": "2026-12-02T16:14:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2bca44f6fa42b3f4",
+   "titulo": "Fiscalía de Antofagasta apela a libertad de Karen Rojo y pide que vuelva a prisión - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:13:00+00:00",
+   "ultima_publicacion": "2026-12-02T16:13:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Fiscalía de Antofagasta apela a libertad de Karen Rojo y pide que vuelva a prisión - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaGJDS2NpWGxLdllJZm5qSkk3ck93c0RfMnE0NHlzcjVNOXFZRDEtVE1kZGtHTDdFbXp4VDBCTXNUMEZyR25nLWlkRE5PLTZHbk1Kb0xzTUNpLTR6ZnByZDk1cDhsdFBlaTJkaW9OYWhERThpTTQtOWk5b0htQ2VQWXkwajlFTjdIZUJNMHpyQkcwS03SAZgBQVVfeXFMTnhVWmJLc3BQQnpTZ2prLWlHSVhiVW9CX3hIc3VFRWI1MmRkQzN3SW85ZjJqQzdWRlc1c3dvRF92SUdtbGRNZWxEb3JpM1BmXzhsQk1HeEZRRzBFalJMVVdlMUVCTDYzU09tNzBCbHlGV0k3akh1VnVoUHlZZnBxamZYRjY4blRESHgxbFFyNkQ3ZzdwRl9GelA?oc=5",
+     "publicada": "2026-12-02T16:13:00+00:00"
     }
    ]
   },
@@ -2010,6 +2157,46 @@
      "titulo": "Lamentan el fallecimiento de Carla Cordua, Premio Nacional de Humanidades y Ciencias Sociales 2011 - El Mostrador",
      "enlace": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZlM3SmdNV1NQLUNadERkOWZWU1ZxazAzRmRyOFlNeGR4QUU0Q0h0UDhPU0RNSU5yRnhvZXpzT1JLUlVxbDdzM2lENVl6QjA5TkU4S1VuakswQ29aMXBoMXlNcTlRYjRmdjBKRHJiMGFFbTdONjBnbTFYS2JIVnBkVTdXSGZpYXFINElRSF8yRDRSNThERGVEdWZROEZBY2poRVptTDVTdlBOWDB5cjU3ZTJaVVhuOWdSbnhnLUFyQ2s5UWNtcVp3SVBhR3ktM2ZYbkpfcXFnWjF3cW1x?oc=5",
      "publicada": "2026-12-02T15:58:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "385f96eaf28750f8",
+   "titulo": "Juez rechaza endurecer cautelar a dueño de Talcamo, pero advierte que su \"paciencia no es infinita\" - BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:57:28+00:00",
+   "ultima_publicacion": "2026-12-02T15:57:28+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BioBioChile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BioBioChile",
+     "titulo": "Juez rechaza endurecer cautelar a dueño de Talcamo, pero advierte que su \"paciencia no es infinita\" - BioBioChile",
+     "enlace": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPeUZrdUg3ZklBUzU5YktkUi1YS1U5NUFHbG5YdGZDNkN1aDBIWWdvMXgwUFNVOXFtSjVVZ0tFUkd0Sm5KX3NEZ0xic0VDUGo3NTczcXhIS0w4VjM1WHUxbGZFZlh1bXRsTkhiS0JJYkx4aERKSWpNSGp4Y3p2UF9HVXFieWFLUzNYUmZrMHpuNTZYOVBTaGRHWnIzTC1nNkhFVlV5bFMtN21VT2MxWC04U2lpcXJpRXd5blZJTUFrV1lhcWJ6cWcxdWJ6QjBzbUs0eGJQRVlZQl84cnItbHNuQzZoZjJ6d2xpTG1RUU1ib2dhXzRiaHZiRjg4WWViZS1HazNMRDNMdkc?oc=5",
+     "publicada": "2026-12-02T15:57:28+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "7f3bc1166fa8ca66",
+   "titulo": "\"No tengo problema\": Valenzuela (PDG) abre la puerta a conformar dos bancadas tras división por AC a Rabat - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:57:18+00:00",
+   "ultima_publicacion": "2026-12-02T15:57:18+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "\"No tengo problema\": Valenzuela (PDG) abre la puerta a conformar dos bancadas tras división por AC a Rabat - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOXdwczVSazd0OFB3Z3VPUkNzUnlKN0pHYUVHd2ROS2ZVUUpITEE4RHMyODA5OWVObVB6anlMUlhuMXN1bFowQnNlNU9mOGE1MmMxMlgybkFzcDRvTmhEOGpQTktZRzV4U093Z3VXcUQ1SWJLRU1JWXQ5NnBSVkpINHIzRG5PRXFrWUxTMlByTXVQMDVuVk9rQnBHVkRsWjJf?oc=5",
+     "publicada": "2026-12-02T15:57:18+00:00"
     }
    ]
   },
@@ -2310,6 +2497,26 @@
      "titulo": "Cuáles fueron los cinco artistas más escuchados en 2026, según Spotify - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeThyWFBpLTVIMjRRTVpiRlFtTmhKb1EtX2pKYm5wQkM4R3djeWlEWnV1c0c4Q2IzdFdkZF8tLW5KOXhPcEN1bjM0MF9WNXVaT2ZvUVZTZGt5TmZvaHNmRTVpTEpXajFodWFRbUFTd3ozVVMtdEdHTlNlMUdCbGxxR1FldDFVVnJUNmNpTnhBR1I5clQzS2xRdHE1cEdzckZHTUZ0QUlUT05VYklvQjVR?oc=5",
      "publicada": "2026-12-02T15:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "09d010a5ffdbd2c6",
+   "titulo": "Arenas endurece tono contra Mirosevic: \"Trata de retrasar los logros del Gobierno en seguridad\" - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:38:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:38:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Arenas endurece tono contra Mirosevic: \"Trata de retrasar los logros del Gobierno en seguridad\" - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONFMtcldzTmptUXk2X2JfNlBYR2Z5d3BMSEFqcUp0bTBpZ2hNczRFQjV4NDluVHBNajFWS0xfOXM2QmtjUFlKUE5TMEQ2YWdXNTEyQWNWaGhiUWZ4cUxUZUxkTGhqSW80cWRTZ09uWWFDdXlrZ3FPeVllaVAwWVNGY0pxQXNLSWPSAYwBQVVfeXFMUGZlMlJPMWg2R0ZscjYxZ0wyWmtRNVBaRkV6NXZLeXZWcmd5dFd1YmZUQWhvV1B6YmpJS0Y2aFNZUm1rUUlTSTZWRUxoWjFpc2JMRmw4UFRlZUU5eDJsbk04M1lxalI1VTQzdjZKNEVFMDRTWjBUQkFHai1jUXhpUXBxNnpyN1JhOG15cVM?oc=5",
+     "publicada": "2026-12-02T15:38:00+00:00"
     }
    ]
   },
@@ -3536,26 +3743,6 @@
    ]
   },
   {
-   "evento_id": "9f4373a9a100819c",
-   "titulo": "Turista rusa muere tras ser atacada por un hipopótamo en una reserva natural de Sudáfrica",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-02T14:40:54+00:00",
-   "ultima_publicacion": "2026-12-02T14:40:54+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "La Nación (Chile)"
-   ],
-   "enlaces": [
-    {
-     "fuente": "La Nación (Chile)",
-     "titulo": "Turista rusa muere tras ser atacada por un hipopótamo en una reserva natural de Sudáfrica",
-     "enlace": "https://www.lanacion.cl/turista-rusa-muere-tras-ser-atacada-por-un-hipopotamo-en-una-reserva-natural-de-sudafrica",
-     "publicada": "2026-12-02T14:40:54+00:00"
-    }
-   ]
-  },
-  {
    "evento_id": "fe5893dc0e17b21a",
    "titulo": "Mirosevic responde a críticas del Presidente Kast contra la comisión de Constitución - Teletrece",
    "ambito": "chile",
@@ -4178,6 +4365,26 @@
      "titulo": "Polémicos dichos del \"Bambino\" Pons sobre relatoras desataron dura respuesta - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOT29kX1pIZEN3cWhYcmFYR2ZQa3pNczJ1WEJSWkROWWk4NExtTnh0M1FQTm9XLXFwRlBiMUlkUHI0cVJ4LVRVVkM2ZkwybFNrNWh2YlZGVjBva1o0ZmRNUk9FQkFMUGZaV2YyalF2N3JVLWczMlpETTdCemtOMmlyeWJzaVBvNDFjOTZaeElRVTRQSTNjbnNmRW9kN05UTWNnYTZmUnd3M1hEMlRwMVdPalJGYnFpZm5ZSG00YU1YQnVJNDdXRVZYQ3laS3psTXlVWE0xc1hJa0xtVkZ4VG5uOWF2MER4QkgwWVHSAYwBQVVfeXFMTU1rUzZ3YWJ4TkQ2VHFtcUxIcHpLQlpwVVU2QnBxdkZwS0lWZm0xVy1Lem1FTm5LT1JkZC1FMUFfNmVaRjQ2STV6NjFTSlJEZ0tQdnVpTk0wUjA4QUNCVjh3TC1vX3diZF8wc0tlbDVvZ1F6M0sxTVBUSEpFRUNBR0FHTkluSHN6Vkkxem4?oc=5",
      "publicada": "2026-12-02T14:18:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2f5019a9dd6be631",
+   "titulo": "\"Se acerca\": Alerta total en la U por posible salida de Fernando Gago... Hasta cuándo tiene contrato y el importante \"detalle\" - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:16:37+00:00",
+   "ultima_publicacion": "2026-12-02T14:16:37+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "\"Se acerca\": Alerta total en la U por posible salida de Fernando Gago... Hasta cuándo tiene contrato y el importante \"detalle\" - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWm8xM1ZRQTg1RmRZOUhSOWdlUk5CNzk4MWJfVnl4ZF9xckN1TXBwNTFsVTNMSE4yVlVNVkxYc2tQZlpyVDVLLWVVc2I0QTZNR1B5UWk5QVhKdmhTTTNlMFlUeW1RYmh0cTRzdlYyQUhjaVhJQlBkSWVRYkl4X3hVQldRR092OHpIYVFLVg?oc=5",
+     "publicada": "2026-12-02T14:16:37+00:00"
     }
    ]
   },
@@ -5958,6 +6165,26 @@
    ]
   },
   {
+   "evento_id": "0474feb5907aa9f8",
+   "titulo": "Sigue entrampada: Elección del nuevo secretario general de la ONU entre vetos y renuncias - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T12:45:41+00:00",
+   "ultima_publicacion": "2026-12-02T12:45:41+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Sigue entrampada: Elección del nuevo secretario general de la ONU entre vetos y renuncias - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQk10V0NYOGw0RlUxSmV1U1o4Vmk2MXo5NHdPSHd3QXFNdmIxblk5LXBLWTV0cTBybjdzbE9SZDFWZHVMWXNTUWgxZzVscW04bmJfbUdkcjNtNWVBeENIc0FZRkItOVNRVmc1TFRqam10YnlGV0lkMUhoeDVnektROWgzQnB6OGdrZWxROXBJeDRLUE9YUkxROVFWdk0zelp1Y3N6RHNaUElmR1R4dWJZ?oc=5",
+     "publicada": "2026-12-02T12:45:41+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "964ab375871f7be8",
    "titulo": "ASUS Zenbook 14 a prueba: poco peso, mucha autonomía y algunos sacrificios",
    "ambito": "chile",
@@ -5994,6 +6221,26 @@
      "titulo": "Guarello acusa que plantel de Santiago City apostó a sí mismos: Pdte. fija \"balas\" tras desafiliación - BioBioChile",
      "enlace": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNbjRHcGR3cFB3bjNlZ3RqNno3QURIYUl6VEJZc2ptaWpzM3J5SlZTQkJuVWlRVHk1bUUtLUNHX2N5M3ZYT0VjejBLeUxuQmo2Z1ZyMkFiczVOQjFMa1lhcHhtQzNPQlktb0RxZWl5b3VlTFQwaHlwRE5mUndIZjNGOTUtdjUyYnJzdEtiWTVnWG9HazJQb0pzUWpoTWF2eWZQTFVMOHZoTy1iT2h5UDRzRXFOUURtVTFfVHZ4aE54MmNET3c2YzFoc0k3eHI4MEc4bWV3aWdMWjFJSlJzazhEM0U4dG5maFRWSE5CNTBUeGtodWRFbDRUSG4zbHQzemQ3M3AzWlFINmllOXpzM0s4?oc=5",
      "publicada": "2026-12-02T12:43:33+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "ed5d1906e31a7e52",
+   "titulo": "Dólar abre a la baja y se acerca a los $1.020 por el repunte del cobre - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T12:42:17+00:00",
+   "ultima_publicacion": "2026-12-02T12:42:17+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Dólar abre a la baja y se acerca a los $1.020 por el repunte del cobre - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRVBJdDhpcnZBRFBXWGZwdVRLTmtaYTRNRXA5akZSSGN1LVVlRUlxS0R1WkxkVjJ5c0l5OTRrM1EtUlA4OVN2NGhlWVh2SWozdnZSaU93TmROS1Z5cFlKaGRHVTV4WHpKbzlxNFBYYkZ6UXFsZGxyMmsxcnlyY1FGT0NvbmhsX1lELUQ5eFI4NFhHWlNsbFE?oc=5",
+     "publicada": "2026-12-02T12:42:17+00:00"
     }
    ]
   },
@@ -6074,6 +6321,26 @@
      "titulo": "La economía de Brasil cae 0,4% en el tercer trimestre y registra su primera contracción desde 2021 - Diario Financiero",
      "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSDQwZmNzbFhUNTFRN0didUk1d211SlVKSTdodzBJdmpQQWZwb3VLU013WWRrVTBtRDBTVXg5YjhGd1dzWVZ4bGhweVVRaW8yT2xwNXNZWXBxWTFRWDBsWXN6WlEyTTdTNU95UDNNRVZTQ19iQmFJM0xVNUs4NGFSOEh6N1h2LVNLZE9GalJFV29WclMyWU9SMG5nR0d3ckV6NVRqbmFURU1JajNZMWdsWkhOdXBndw?oc=5",
      "publicada": "2026-12-02T12:38:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "717bf15202d0ad09",
+   "titulo": "Peruano gana, uno chileno en el top 10 y otros tres en la lista: Estos son los 50 mejores restaurantes de América Latina 2026 - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T12:37:18+00:00",
+   "ultima_publicacion": "2026-12-02T12:37:18+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Peruano gana, uno chileno en el top 10 y otros tres en la lista: Estos son los 50 mejores restaurantes de América Latina 2026 - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVlpNbXhnRjdTLUdCQS1xWENlSnNIdjFGTk8wQ1QxaHJqZGN5YmVqWEdLRG9pODhsUnhQUXVXYkpvUlBXZnYzYVlEZ1NkVG4zNnF4VUNqT1JPcVNGRHgzTG5QWkdLZjNibmpEUkZMQ2tHRDdyOHY5RVFYTldIUW1GQm1UcTNFYUMwWmxjamV6NDVrMnZ4aVJfMHJGSjJyenJRbHJzSWcyMWg?oc=5",
+     "publicada": "2026-12-02T12:37:18+00:00"
     }
    ]
   },
@@ -6326,6 +6593,26 @@
      "titulo": "JetSmart apuesta por crecer en Colombia: “Vamos a invertir US$ 1.500 millones para alcanzar las 30 aeronaves en 2030” - Diario Financiero",
      "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQc3FTQW1PWTdsOHRhbFJjWTFsaUFycE9LUEp5cjZSdU03Y2UzMlNuR241NmdodUViWmRvSHRadzB0Z1pUUVVDcno0al9MMEl5YTdySXFmUllxWGw3UWlhUTFpN3Zfd0hhc3hnSXpVS3lOZktiSlJfOUdrYkRyUVhLTVRTcVplM0plVk1mdHhrWlRTQXl2ZVlDSlJuU2hIaENKNkNGaWpzYXd1UkpNVlA5eURB?oc=5",
      "publicada": "2026-12-02T12:20:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d9c90483eb823513",
+   "titulo": "\"Cerrarle la boca\": Frase de Milad arma polémica y enciende las semifinales de la Copa Chile - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T12:19:11+00:00",
+   "ultima_publicacion": "2026-12-02T12:19:11+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "\"Cerrarle la boca\": Frase de Milad arma polémica y enciende las semifinales de la Copa Chile - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWUJnVDUtdDJtdm9aZlhJUEk3Tmd5bHVtcWlrTDhFdnFMWWdoRGxtak1vNk9NTjZSc2MzU0s1OHFpT09WRzgtQ1JDLUlISXlXbkprZUJ6TUlfVE5ROWpJczRpTzFSUEtSVHd4Z1BXWDByWTZOQzV4Y2NoMHZ4TnR0MUpjR2U5SGZ5ejlUSWhKekg?oc=5",
+     "publicada": "2026-12-02T12:19:11+00:00"
     }
    ]
   },
@@ -9532,6 +9819,26 @@
      "titulo": "Gadi Eisenkot promete que pronto será el primer ministro de Israel tras llamada de Trump",
      "enlace": "https://www.dw.com/es/gadi-eisenkot-promete-que-pronto-será-el-primer-ministro-de-israel-tras-llamada-de-trump/a-80112950?maca=spa-rss-sp-all-1122-rdf",
      "publicada": "2026-12-02T04:03:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f79cb5bcedb28ddd",
+   "titulo": "Walker y Donoso inscriben candidatura a la CPC: \"Vamos a ser un puente entre el mundo privado y público\" - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T03:57:52+00:00",
+   "ultima_publicacion": "2026-12-02T03:57:52+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Walker y Donoso inscriben candidatura a la CPC: \"Vamos a ser un puente entre el mundo privado y público\" - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeTBGRnYwemlJTW4wSnpTZ3NXQ0RlQ0d4eWthT3RCWjhxVGIxLXlUNmZVVmZIZDBXN3E3b2xDcVNmd1NTSFZ5akNVSmw4bVBWVWZnMG1SVko3OEtNOWtoemNDLU04ME1fSTRTdGx2Tmktb2dldVRycl9lalA2RU5xdEs3VmxtWi1YUlFiQ1Jqb3h5aVVJb3hvZGRaSWJKVG14Y1RadQ?oc=5",
+     "publicada": "2026-12-02T03:57:52+00:00"
     }
    ]
   },
@@ -15198,6 +15505,26 @@
    ]
   },
   {
+   "evento_id": "c6e04b98753090f7",
+   "titulo": "Chofer, militar, hippie, mayordomo: Diez películas esenciales en la trayectoria de Michael Caine, actor fallecido a los 93 años - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:02:20+00:00",
+   "ultima_publicacion": "2026-12-01T20:02:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Chofer, militar, hippie, mayordomo: Diez películas esenciales en la trayectoria de Michael Caine, actor fallecido a los 93 años - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTjJQanZIWHlqNXRQRVpOaVZjV0gyWTU3YWhXYU5maExJRFZseVlkcFh6ZXlUMVExRVRLZC1uMHhud0RseXVkMkdYZXdMbEJGR3A1VmQzXy1oWkE1N2pUcFhUc2FOMTFMcW5MNmZYN19VaTQ1RklUb3pvZnFrVTAxeFl3ZGRqTDByQVRGQVltTzcycGVSRjJUYzNqR3BHOFZQV01j?oc=5",
+     "publicada": "2026-12-01T20:02:20+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "39d77e76e8e29329",
    "titulo": "¿Está vivo Valparaíso?: Pérdida de turistas extranjeros, optimismo local y el debate entre defensores y críticos - Emol",
    "ambito": "chile",
@@ -15814,6 +16141,26 @@
      "titulo": "Bolivia vuelve a las calles por la crisis de combustible en el país",
      "enlace": "https://www.france24.com/es/video/20261201-bolivia-vuelve-a-las-calles-por-la-crisis-de-combustible-en-el-pa%C3%ADs-1",
      "publicada": "2026-12-01T19:33:59+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "ab116d4efef1a97b",
+   "titulo": "Líder de \"Los Pulpos\" estaría en Chile y Valencia cuestiona difusión de video que lo confirmaría - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T19:32:11+00:00",
+   "ultima_publicacion": "2026-12-01T19:32:11+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Líder de \"Los Pulpos\" estaría en Chile y Valencia cuestiona difusión de video que lo confirmaría - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZUstV0lkNGRqbnpzbS11YlVFTkxBMWxEbTMxYVJBSkh3aXVWeHNiTE0xeS12YzhrWkQtTGk1cGRmdXNMcjc4YlVteVhvTFFIaVV0Rk1YNVNlQWVGZTJPQkRiZTJBT0gxdFJlRzU1anJCeUlQS2dROGdTaUFXMjRpNE1DcWMyeG96U1BSUHl2U2h5Y0JwcXlyLUhYT0w?oc=5",
+     "publicada": "2026-12-01T19:32:11+00:00"
     }
    ]
   },
@@ -16722,6 +17069,26 @@
    ]
   },
   {
+   "evento_id": "a70d4b0c5f2e55c0",
+   "titulo": "\"No involucra al Estado de Chile\": Canciller dice que el vuelo cumplió con la normativa nacional vigente - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T18:37:00+00:00",
+   "ultima_publicacion": "2026-12-01T18:37:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "\"No involucra al Estado de Chile\": Canciller dice que el vuelo cumplió con la normativa nacional vigente - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNTNab096MkdiVXpKQnNrRmlnck9ISEVFeG9QR1lfTndvSWcxTXU0bmQtRjlwcFVfZUNKLUxOUzA1X1BjOFNuSkFTZmV1Vk5FUUVwbUVIM2IzRXdQNWp6S1Z5V2trZFBncGJpdTgzMWUyT29XNGNDMkFFY3RlS0NHSU8zSHZkekQ0WjlmemNOX1p3R2xEVmdqOQ?oc=5",
+     "publicada": "2026-12-01T18:37:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "f5b7f15e1c3ca861",
    "titulo": "Daniel Garnero está en la órbita de Independiente de Avellaneda y Cerro Porteño - Cooperativa",
    "ambito": "chile",
@@ -17448,6 +17815,26 @@
    ]
   },
   {
+   "evento_id": "55d22facb66a9e59",
+   "titulo": "Pese a caída del Imacec: Dólar baja y pierde los $1.030 apoyado por el alza del cobre - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T17:48:00+00:00",
+   "ultima_publicacion": "2026-12-01T17:48:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Pese a caída del Imacec: Dólar baja y pierde los $1.030 apoyado por el alza del cobre - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQzJvRXBwTkdGNFB3NzVnaGlyei1jWGZGMnJSRDBoNjExeVhPNXpLMXcySmREWWJ3STk3TWVoYjRoUnBlQndXT2JvNU1nNzVIWm5Rc0JZcFQ4MVQybzRMSU9mZ0FhR2s0c1d1OUJZMi1MN2ZYdzdNdHJsa1cwN1F1VHE3dUhqMkVmSldPbnFLcmRQN0tHZU5z?oc=5",
+     "publicada": "2026-12-01T17:48:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "8737405ee86b4f8a",
    "titulo": "Captan inusual avistamiento de ballena en provincia de Osorno: un chorro en el mar alertó a vecino - BioBioChile",
    "ambito": "chile",
@@ -17804,6 +18191,26 @@
      "titulo": "Fanáticos reclamaron por precios \"premium\" para Cobresal vs. Colo Colo - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTFo4LVFzMGloanIxWTUtbGttU2MtOEFOdkhHcGpTekhVWm5Ec0dOMVVsUjFQcEp4SkZ2YkFxekUtdU5NUk5ic1R5eC01VDhwdGQ0WTFZZE9Wd2dEdnJpYjUxWUFlbGhoSTZwaGV5M2pLQ3JwN1ZxYUhZQUNVMjZVOHZQTkxRRWFJWFRzV01EcmxZa3BvTjZQMFZnWmFzUFBSSk8yZnJBX0I5U0h0QmZsUUZuOVNvUGRyc2tidG5Kd1ZQRE9FU243cGtVeVNOM0lQaXVqOXZnMzhCbUpkaXk3V0JUYUJQd9IBjAFBVV95cUxOWUhTYzhXSnpSbU5qa1h5eXBUVFdMM1RBMUdQM1I5Wmw1N0NCTjNjNjY0cEh3V0dYYmdlQTRaUFVmblBVb3NLaHpBX1Ata0JyWUZVV0NkRlpsMkZMMWxSdVFxN2FCcnhTX2hicEVRNDR1STVQX01EcFBlUkJrSEwzcVd0SEhHT00xUDdsTw?oc=5",
      "publicada": "2026-12-01T17:25:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f2171f661e74a4ee",
+   "titulo": "Michael Caine, actor de \"Hannah y sus hermanas\" y la trilogía de \"Batman\" de Christopher Nolan, muere a los 93 años - Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T17:22:00+00:00",
+   "ultima_publicacion": "2026-12-01T17:22:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Michael Caine, actor de \"Hannah y sus hermanas\" y la trilogía de \"Batman\" de Christopher Nolan, muere a los 93 años - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYWh0MG9mbXFSMlpGNUxtQVBmamxIRV9sMkQwTmJNdGw1QXJYNTBqdFluVnI2MDhaZ283UmdGSzFaMFdaWkw3ank2VEdwb0lTbHlCOXRVWXNKSk5fN2hoZzRxRW1FbVhiOVFKZnZkdmFHenpjZkpNbkFuZlBZOGg1UFoycElhZG1ZYzBjU0ItWnR2Z19reFdZ?oc=5",
+     "publicada": "2026-12-01T17:22:00+00:00"
     }
    ]
   },
