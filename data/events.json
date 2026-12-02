@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:45:56+00:00",
+ "actualizado": "2026-12-02T16:49:14+00:00",
  "eventos": [
   {
    "evento_id": "8d68297e71becd3d",
@@ -1230,6 +1230,190 @@
    ]
   },
   {
+   "evento_id": "aa299f60c7d55fec",
+   "titulo": "El Mostrador - El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "primera_publicacion": "2026-12-01T15:40:29+00:00",
+   "ultima_publicacion": "2026-12-02T16:48:21+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "El Mostrador"
+   ],
+   "enlaces": [
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VZ3NSaEJVdHlwWng0SzAzRVN6eUJFV090WlNmdGtOV0dkYkJaallkTFBlcmJUSmtiSko2TC02amhjV0RGLWtqLUxFZDdmQ2ZMeEw0bUdPMmNVYmVtMnZIRkJyNGtVQkVMZ1ZaY04yYXY?oc=5",
+     "publicada": "2026-12-01T15:40:29+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemJ1T0NkRlhqd2VxLWZCRW41UFB5SFZJUF8zWldmN0hQcDEwYjlJdEx5bkRRVV9Xc0Y4SUt0M2k2NVNFYmpXNHdobGlQWkRXay1BMWgxbk95MXVwZXBBXzJLdHFxYlE2eFlycHNtOXRvd1JJVzVnUUZ6UzY5TDlhLUtHeWowcWJaTWE3WUlFa1pMdnBoMEtyOXpuSEFCdHdjYTFiVnB1MW5LLU9WRzJadlpBQUp5bnZ5c1VaVlVEMGs?oc=5",
+     "publicada": "2026-12-01T17:06:47+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zRk5rdi1JeFBsYlpxTXFjVHhVN3FJcm1aV3ZodUx2cHdCczN6azNXbHI1MkQxWTZfeHdWS3NBcE5OTGI1ZUE1NVd0U0FmVzJZUjE4aExyRFJDZHRJY2twRGpEVnhzOTBiWHpfTFpfMEs?oc=5",
+     "publicada": "2026-12-01T18:35:25+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yVzRvZjRqVmQ1SzdHeEtVNWRrRDZkejZ1cXBIREx1SlgtRFozamhSRi15blZkUzN0Umd1OEVEXzZRazh6N0JYcFFkcmlqMFpZd0libDg0c0laX0prYVYxZzB2M0RsV0FlSi1Dbl91dHVaZHFVRndrbQ?oc=5",
+     "publicada": "2026-12-01T18:51:46+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yV2lfY19JUXRQMEV5dzBEZ2ZjUkNKYVdMOGJCREwyWjFnNXF3T1Q4ZldWMkRsY2RHb1NVZUZvVmkwWTdiWWRFbTVPZW8yV3Azdk9VWnhkc2VJa19iOFJlVkVZamFYNllYTHc?oc=5",
+     "publicada": "2026-12-01T19:29:00+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0lSTFFaeWIwY1lMNHE4Wk1WdnBKLVZ1eHhiMEFOVTZQVzIyTVZoN1J0S3ljbjUxS2ZyNG1WRFBWN1Bvdi1zWEc3Q1VIb1ZxeEV2T2d6N05CazlVUkVkaEVYcGRpdkhPOGh2QjEtazU3T1liQk0wM0NYQUE1NmpXdWRsMF9NbERNS2VPRDNqaG1kSG10V0JtT0REc3ZNTDhQYzNnYUk5cUlKSmQ2YUJZ?oc=5",
+     "publicada": "2026-12-01T21:06:50+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5X192YjZkSDQ3RzNzcUpCQUZmbGlYQk9nTnN6WUlvMTdDMldIbVJKcFZzZjhjd2xxMUR2ZjJJbnZkR0R1Wl9CZldUZ3RrTS1EaHprOERKSDRiaXRheXAtczNXbVBiWEtQNkpwbA?oc=5",
+     "publicada": "2026-12-01T21:13:53+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLdFp3YXJZYS13X1ZFeWtNSjVVWkpXQ215YVQ4bDh0bTB4b0VEdUdwUjVnUEhFdVBMbXNsX3RWanh4VDNDNUE5Sk1OdkEzSURIZFZ0TzV1YU9DU1dzYUdDODV6NA?oc=5",
+     "publicada": "2026-12-01T23:15:11+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90SE5rSi1oN0dvbzNlZDdNQUdkeXZKQnVwc3NYRmNzSjN0S2gxTHBRZ21VSlAySUJKLXVzVkJVMTN5TU5UcmJKdnVUMWRrdFNnMFdYUXlrSXRDWnhWUXcxOVUzZDRiMVgw?oc=5",
+     "publicada": "2026-12-01T23:59:29+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUNUFWNHc0cFhEaGdWR3ZqZ1RWYldrRVhGOTJmQUxZRHUtOFBxc3lVYm5tR0s5MWZNYVM2aEdaTnA2SENFRk9xYVRPTkUyWWpTZ0NDRXZybGVhUjhjanNTZXpIRG1McHZManRJczRWQXVlNDFERkFZUw?oc=5",
+     "publicada": "2026-12-02T01:11:47+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFSlZ4VkxDUVlCY1g0V29SYllfY3ZsNzc5N0JSRFZyX3B3QW5kWXgwaUx0d2F2QVRlelBWOXdtbndnX3dwbTRheDR1YWlEV0toVVI2ZERyZEJ3bS1UOF9fM0xLOC0tTENadVpJLWIzNTk?oc=5",
+     "publicada": "2026-12-02T01:23:58+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XVHY4OC1NOEI2SWw5X3VGRjJ5Mk9BYUJpQTh6enZERzgwY0dzS3hUWXUzRmFPU1pwT2FibUdRY3RnUkY1LW5RN0hzQXQ1QklrNFR1bjRCR25uVkxpYUZya2ItMnNuemRSay1lRV93?oc=5",
+     "publicada": "2026-12-02T02:33:26+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ONWxhSW5FZ3VTMlRMVDNHcmM4Q2ZLUmo1N3NpWTN4aWhrcndDdmhpdUVCSEV0endDUHpxOE1XTU13T19xRG1jbWpxbUYtM3hheU9FeGFjOU1KWUVyMlBv?oc=5",
+     "publicada": "2026-12-02T02:46:30+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAtNFdCbzFIcUllaUpmWVhvVWY5UlVUVEFCdlF0amVwSEViR2RXVFh5cVRNanZ1dTJrWGVGVHlmNXpycXFDbHV5YTF0TDZjRHl2UnpDNVNWczFFankxSHFvTXJ3aUFqLTg?oc=5",
+     "publicada": "2026-12-02T04:05:48+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "Ana Palacio - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wcUdXbkx2NnN1ZXl5YnZKTEs1cDJ3cS00a0VTdmluZnEyVzFENHdxYmU5ZGlsbG14Q0ZzSWRMdUdqdV85eVNLZzFWeWZfLUo4ZFRjRjVFR2g?oc=5",
+     "publicada": "2026-12-02T04:15:18+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1yd1dRMEdzWWhlZ2RPek9aSTZOYTg4b2NmUERqZ3FsMFdJTGNjbWR6VDljQVVOcEUzaTdaOVc4WmlsTVJoTkxoWXlTeFRLYkJtWjZiYXc5WUc4dkFPblhKX0YyYw?oc=5",
+     "publicada": "2026-12-02T05:19:23+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4VVdXQS0tLTZIRGJOYVVSNnFrVnBMSzRsZUwyelB2SFVpaE54NmhQWU0waTU5dzJmNlVyS0tKTk1hR0p0dURlVHNaUHVuZW9rMWJjTjNaWmRjb2xmZ08wX09wOFo1dw?oc=5",
+     "publicada": "2026-12-02T05:30:06+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zZFRybFZ3c2pLX3lpbUFFOUdoN2lNc0syQTRzVGY2a2FVdm1DdE1fT3UxTEhzMU5PajNUNEZ1Rlo1UXczLVJVdlBsTV9GUl9EZlBLQTg4MGpleFBnamJBWEp2OFpuZldVWVo2T1dLUFkyaGo3ckE?oc=5",
+     "publicada": "2026-12-02T06:00:15+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONEJLSS14dEF6ZGdEcWZkXzRpd1Jab01IT1BDbXY2QnEwd0FvcDZJMUcwaXEweXRSWnVtSTJxbFhhTHozbUM2ZmFaVmFaemR6OXpTRTdvY2Z3eG9UZ3RUZEVwVURtMG9rczdGRHJ4TUxuQlNsNDctQlFOaEMxaGNSNkpEQnRzV1RiZzNPTHprbU9PbUlQVE9KZkw3UlRKN2NTOXU1MXZZbWktWS1INEE?oc=5",
+     "publicada": "2026-12-02T13:03:33+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NZHJoaDhrdTBGalpfNXltX3E5SFE3bkpDcjNIYzRid2Y0S1VnVUc1bVozUmNmX3lOcXB6Zkh6V1FsZkdWakM2MWdWaFBNM0tmUGhrRGpLOF9Bbm5JUTFDSmdUeU9LTjRzM0pWcnVkMUJLUQ?oc=5",
+     "publicada": "2026-12-02T13:47:41+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTFA4aXhZd01EQnBxOEZSUlVhbVIzYWw0VkQ4LU4wRDFmWHdCemNRdlVJcVU0TlloWE4zUmFlblNCbXFXczhueVhhWFY4QnVEZ1VCRjQyTDNZcHU0aFBrbnQ3bGdPd1hjMkpKS3UzbVA4amhfQQ?oc=5",
+     "publicada": "2026-12-02T13:52:19+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE11cHJkYnc2b2lnZzl6RVd1WERmTDd1V001N1dmWWhNcFNPbVpMWHg0QzIyQWlFd2FObzF3VE1YdW1DbWRPVXJfeTI0QjJyM0VUb0I0QXNPcW14Qnc1NlU3cERSVHFIci1XVlh5eG9xZW4xUQ?oc=5",
+     "publicada": "2026-12-02T13:59:33+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5SUFdMYnN3ZGVLYVk5WkVtdG9LdllQelRvaS13NjZxYVc1a01JbmxOankxZWFJdFpIUlBUR2FnVy1FM3ozVDNMSHU1ZnhWRlRQZVRwZ3doYnB2dThNSmlCNWloT3B4b1NwRllxVg?oc=5",
+     "publicada": "2026-12-02T14:03:24+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HTXZ0dzdEa0EzY1dBbE16VVItb0tfYzZrcld6eHN5Ykh3dU9pTzNQT0xRRldsYlVKRXdLSWpaaTRsRzZYRllwcm9BSVNPLXJnMHdpV3pxNzFzcjVfVF9HcE45NVZpNERPZElxZA?oc=5",
+     "publicada": "2026-12-02T14:27:06+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13SHh2SHVVYnRRVUpEb3N1cWdfOXZKRkJoWm1fQUg2bWtCbXlLbTM2TTBjdXUtMW1lLXVLWTZGMU9TaTJEa3RsSzVwMmZhQXdpUzdUR3JrOU1mdTJBWl9BMDhiZDhYUFdDVElTQ054azlQcGQzUExkUQ?oc=5",
+     "publicada": "2026-12-02T16:48:21+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "22c02f0801993d33",
+   "titulo": "El Acuerdo de La Meca cobra forma militar: Pakistán envía tropas a Arabia Saudita en plena guerra contra los hutíes - Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-02T16:45:00+00:00",
+   "ultima_publicacion": "2026-12-02T16:45:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Diario Financiero"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "El Acuerdo de La Meca cobra forma militar: Pakistán envía tropas a Arabia Saudita en plena guerra contra los hutíes - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeExtVlppNVh6VU81YUNPRlJaSHo1TGpvcnVoTkNuNGRpRWNHd014dTdRd1JMVGM0U3lRS2NVZlprbXZUdDJuU3dxVWRnTkhyVkRObDhzTERyVFlHbmRxMXZJTTU2YlphYWo4UzFjUnlXWllIbXoyTHR5VDdycGJHVzNYRWN6NjJHTlNoaHU5cExzQmk0eEI2RzZ3YzRUdWF3WFIwbGVQUHUybFhlX2F0cWsyWQ?oc=5",
+     "publicada": "2026-12-02T16:45:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "d32458e04e8ae3f7",
    "titulo": "Pablo Herrera relató fuerte discusión con Karoll Román: terminó manejando hasta Valle Nevado y Viña del Mar",
    "ambito": "chile",
@@ -1486,6 +1670,26 @@
      "titulo": "Mayo desechó opción de Gago en Vélez: \"Estamos planificando el 2027\" - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNd01CNjY2a0xOQjM2LWJGLUttckN3cGIyV2pKbE9nQmtYXzhGajhMcmRNSHBrV3pXT3BrZVVMZ3pkQ3NmV2NBaFJPU1FkdGlXSDVrUVZTVmQ5allOWnFpMHhnaW9ZZG5ta29MQkNuamtUMUJJdkhQRjF0RGFqTmgxakhyWHNHSU42a3JUU0xGd2dhTFkyMEx3YVZsaFB3Rllsd3RXVWtkTEIwZWNJdDRVYWVGMTlZTXF4R0Y4enhuT2JuTDhUWjNZaURKY0hxbkw0UGx2ZlJ3MUZmLTVZdVZGQVMtNzRqYkhjSFpiS0J2d2xtcUHSAYwBQVVfeXFMTkEzemRDM0dGWDdWS3N3Qk11Q0pGYjZPUzVzMV9HaGZGeGdpRGtvOGR5SldBSkM5M3VQa01NZXBPaWlzQUhyeThnUVllOUpmZzdHX05kb1FJQjd4amF6c0xYZWVyeEFSQm0wb1ZqUU0yX1g1S2d4bjZZR1R0Q2lPYUFEeWZFbWlCVC1NcHA?oc=5",
      "publicada": "2026-12-02T16:27:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9b53a567431bf0c9",
+   "titulo": "Levantan prohibición de baño en Cucao y Changue tras descartar fragata portuguesa - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T16:26:00+00:00",
+   "ultima_publicacion": "2026-12-02T16:26:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Levantan prohibición de baño en Cucao y Changue tras descartar fragata portuguesa - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbGMtN2F4UnpYejF1MWJpLWxSbUhkRkk5WXZpNDRzRUN6OWMzeVlkRE5NeHh0Ym5WODMxSURCRUdzZUFlMlhKN2hOLW9sN05fNEdaZ0ZFMklRVXpWSHBEUjBrNVdvS1pscnNaT2hlUHVwZmxaemFwYXNpaVhORlNHSmc5Y1FObWo0MnZfdjNoOTMtR1psanZURw?oc=5",
+     "publicada": "2026-12-02T16:26:00+00:00"
     }
    ]
   },
@@ -3568,164 +3772,6 @@
      "titulo": "Transformación Energética 2026 - Diego Pérez, Krelo - Emol TV",
      "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTRkdEZRa0F5b2tENE9LUjNOSnN5eTNRcTl1S0tPeXJPcUFPZHFEXzRTcmZ2U0s4R1k1bEhURGJCbHpzcmY2RC1mLXpRdkZhS09YUmRoNmdWV0F3OXNuTElmdDBvYzkxOG9IYzJiSElrenNzTElFcEhpRjRMSXpnRVQtMFk2cTlsTnd4Xy1aUjVzV2VKMlNDNA?oc=5",
      "publicada": "2026-12-02T14:27:57+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "aa299f60c7d55fec",
-   "titulo": "El Mostrador - El Mostrador",
-   "ambito": "chile",
-   "tema": "politica",
-   "primera_publicacion": "2026-12-01T15:40:29+00:00",
-   "ultima_publicacion": "2026-12-02T14:27:06+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "El Mostrador"
-   ],
-   "enlaces": [
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VZ3NSaEJVdHlwWng0SzAzRVN6eUJFV090WlNmdGtOV0dkYkJaallkTFBlcmJUSmtiSko2TC02amhjV0RGLWtqLUxFZDdmQ2ZMeEw0bUdPMmNVYmVtMnZIRkJyNGtVQkVMZ1ZaY04yYXY?oc=5",
-     "publicada": "2026-12-01T15:40:29+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemJ1T0NkRlhqd2VxLWZCRW41UFB5SFZJUF8zWldmN0hQcDEwYjlJdEx5bkRRVV9Xc0Y4SUt0M2k2NVNFYmpXNHdobGlQWkRXay1BMWgxbk95MXVwZXBBXzJLdHFxYlE2eFlycHNtOXRvd1JJVzVnUUZ6UzY5TDlhLUtHeWowcWJaTWE3WUlFa1pMdnBoMEtyOXpuSEFCdHdjYTFiVnB1MW5LLU9WRzJadlpBQUp5bnZ5c1VaVlVEMGs?oc=5",
-     "publicada": "2026-12-01T17:06:47+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zRk5rdi1JeFBsYlpxTXFjVHhVN3FJcm1aV3ZodUx2cHdCczN6azNXbHI1MkQxWTZfeHdWS3NBcE5OTGI1ZUE1NVd0U0FmVzJZUjE4aExyRFJDZHRJY2twRGpEVnhzOTBiWHpfTFpfMEs?oc=5",
-     "publicada": "2026-12-01T18:35:25+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yVzRvZjRqVmQ1SzdHeEtVNWRrRDZkejZ1cXBIREx1SlgtRFozamhSRi15blZkUzN0Umd1OEVEXzZRazh6N0JYcFFkcmlqMFpZd0libDg0c0laX0prYVYxZzB2M0RsV0FlSi1Dbl91dHVaZHFVRndrbQ?oc=5",
-     "publicada": "2026-12-01T18:51:46+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yV2lfY19JUXRQMEV5dzBEZ2ZjUkNKYVdMOGJCREwyWjFnNXF3T1Q4ZldWMkRsY2RHb1NVZUZvVmkwWTdiWWRFbTVPZW8yV3Azdk9VWnhkc2VJa19iOFJlVkVZamFYNllYTHc?oc=5",
-     "publicada": "2026-12-01T19:29:00+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0lSTFFaeWIwY1lMNHE4Wk1WdnBKLVZ1eHhiMEFOVTZQVzIyTVZoN1J0S3ljbjUxS2ZyNG1WRFBWN1Bvdi1zWEc3Q1VIb1ZxeEV2T2d6N05CazlVUkVkaEVYcGRpdkhPOGh2QjEtazU3T1liQk0wM0NYQUE1NmpXdWRsMF9NbERNS2VPRDNqaG1kSG10V0JtT0REc3ZNTDhQYzNnYUk5cUlKSmQ2YUJZ?oc=5",
-     "publicada": "2026-12-01T21:06:50+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5X192YjZkSDQ3RzNzcUpCQUZmbGlYQk9nTnN6WUlvMTdDMldIbVJKcFZzZjhjd2xxMUR2ZjJJbnZkR0R1Wl9CZldUZ3RrTS1EaHprOERKSDRiaXRheXAtczNXbVBiWEtQNkpwbA?oc=5",
-     "publicada": "2026-12-01T21:13:53+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLdFp3YXJZYS13X1ZFeWtNSjVVWkpXQ215YVQ4bDh0bTB4b0VEdUdwUjVnUEhFdVBMbXNsX3RWanh4VDNDNUE5Sk1OdkEzSURIZFZ0TzV1YU9DU1dzYUdDODV6NA?oc=5",
-     "publicada": "2026-12-01T23:15:11+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90SE5rSi1oN0dvbzNlZDdNQUdkeXZKQnVwc3NYRmNzSjN0S2gxTHBRZ21VSlAySUJKLXVzVkJVMTN5TU5UcmJKdnVUMWRrdFNnMFdYUXlrSXRDWnhWUXcxOVUzZDRiMVgw?oc=5",
-     "publicada": "2026-12-01T23:59:29+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUNUFWNHc0cFhEaGdWR3ZqZ1RWYldrRVhGOTJmQUxZRHUtOFBxc3lVYm5tR0s5MWZNYVM2aEdaTnA2SENFRk9xYVRPTkUyWWpTZ0NDRXZybGVhUjhjanNTZXpIRG1McHZManRJczRWQXVlNDFERkFZUw?oc=5",
-     "publicada": "2026-12-02T01:11:47+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFSlZ4VkxDUVlCY1g0V29SYllfY3ZsNzc5N0JSRFZyX3B3QW5kWXgwaUx0d2F2QVRlelBWOXdtbndnX3dwbTRheDR1YWlEV0toVVI2ZERyZEJ3bS1UOF9fM0xLOC0tTENadVpJLWIzNTk?oc=5",
-     "publicada": "2026-12-02T01:23:58+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9XVHY4OC1NOEI2SWw5X3VGRjJ5Mk9BYUJpQTh6enZERzgwY0dzS3hUWXUzRmFPU1pwT2FibUdRY3RnUkY1LW5RN0hzQXQ1QklrNFR1bjRCR25uVkxpYUZya2ItMnNuemRSay1lRV93?oc=5",
-     "publicada": "2026-12-02T02:33:26+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ONWxhSW5FZ3VTMlRMVDNHcmM4Q2ZLUmo1N3NpWTN4aWhrcndDdmhpdUVCSEV0endDUHpxOE1XTU13T19xRG1jbWpxbUYtM3hheU9FeGFjOU1KWUVyMlBv?oc=5",
-     "publicada": "2026-12-02T02:46:30+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAtNFdCbzFIcUllaUpmWVhvVWY5UlVUVEFCdlF0amVwSEViR2RXVFh5cVRNanZ1dTJrWGVGVHlmNXpycXFDbHV5YTF0TDZjRHl2UnpDNVNWczFFankxSHFvTXJ3aUFqLTg?oc=5",
-     "publicada": "2026-12-02T04:05:48+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "Ana Palacio - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wcUdXbkx2NnN1ZXl5YnZKTEs1cDJ3cS00a0VTdmluZnEyVzFENHdxYmU5ZGlsbG14Q0ZzSWRMdUdqdV85eVNLZzFWeWZfLUo4ZFRjRjVFR2g?oc=5",
-     "publicada": "2026-12-02T04:15:18+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1yd1dRMEdzWWhlZ2RPek9aSTZOYTg4b2NmUERqZ3FsMFdJTGNjbWR6VDljQVVOcEUzaTdaOVc4WmlsTVJoTkxoWXlTeFRLYkJtWjZiYXc5WUc4dkFPblhKX0YyYw?oc=5",
-     "publicada": "2026-12-02T05:19:23+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4VVdXQS0tLTZIRGJOYVVSNnFrVnBMSzRsZUwyelB2SFVpaE54NmhQWU0waTU5dzJmNlVyS0tKTk1hR0p0dURlVHNaUHVuZW9rMWJjTjNaWmRjb2xmZ08wX09wOFo1dw?oc=5",
-     "publicada": "2026-12-02T05:30:06+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zZFRybFZ3c2pLX3lpbUFFOUdoN2lNc0syQTRzVGY2a2FVdm1DdE1fT3UxTEhzMU5PajNUNEZ1Rlo1UXczLVJVdlBsTV9GUl9EZlBLQTg4MGpleFBnamJBWEp2OFpuZldVWVo2T1dLUFkyaGo3ckE?oc=5",
-     "publicada": "2026-12-02T06:00:15+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONEJLSS14dEF6ZGdEcWZkXzRpd1Jab01IT1BDbXY2QnEwd0FvcDZJMUcwaXEweXRSWnVtSTJxbFhhTHozbUM2ZmFaVmFaemR6OXpTRTdvY2Z3eG9UZ3RUZEVwVURtMG9rczdGRHJ4TUxuQlNsNDctQlFOaEMxaGNSNkpEQnRzV1RiZzNPTHprbU9PbUlQVE9KZkw3UlRKN2NTOXU1MXZZbWktWS1INEE?oc=5",
-     "publicada": "2026-12-02T13:03:33+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NZHJoaDhrdTBGalpfNXltX3E5SFE3bkpDcjNIYzRid2Y0S1VnVUc1bVozUmNmX3lOcXB6Zkh6V1FsZkdWakM2MWdWaFBNM0tmUGhrRGpLOF9Bbm5JUTFDSmdUeU9LTjRzM0pWcnVkMUJLUQ?oc=5",
-     "publicada": "2026-12-02T13:47:41+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTFA4aXhZd01EQnBxOEZSUlVhbVIzYWw0VkQ4LU4wRDFmWHdCemNRdlVJcVU0TlloWE4zUmFlblNCbXFXczhueVhhWFY4QnVEZ1VCRjQyTDNZcHU0aFBrbnQ3bGdPd1hjMkpKS3UzbVA4amhfQQ?oc=5",
-     "publicada": "2026-12-02T13:52:19+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE11cHJkYnc2b2lnZzl6RVd1WERmTDd1V001N1dmWWhNcFNPbVpMWHg0QzIyQWlFd2FObzF3VE1YdW1DbWRPVXJfeTI0QjJyM0VUb0I0QXNPcW14Qnc1NlU3cERSVHFIci1XVlh5eG9xZW4xUQ?oc=5",
-     "publicada": "2026-12-02T13:59:33+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5SUFdMYnN3ZGVLYVk5WkVtdG9LdllQelRvaS13NjZxYVc1a01JbmxOankxZWFJdFpIUlBUR2FnVy1FM3ozVDNMSHU1ZnhWRlRQZVRwZ3doYnB2dThNSmlCNWloT3B4b1NwRllxVg?oc=5",
-     "publicada": "2026-12-02T14:03:24+00:00"
-    },
-    {
-     "fuente": "El Mostrador",
-     "titulo": "El Mostrador - El Mostrador",
-     "enlace": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HTXZ0dzdEa0EzY1dBbE16VVItb0tfYzZrcld6eHN5Ykh3dU9pTzNQT0xRRldsYlVKRXdLSWpaaTRsRzZYRllwcm9BSVNPLXJnMHdpV3pxNzFzcjVfVF9HcE45NVZpNERPZElxZA?oc=5",
-     "publicada": "2026-12-02T14:27:06+00:00"
     }
    ]
   },
@@ -7826,6 +7872,26 @@
    ]
   },
   {
+   "evento_id": "a979c33a96797c20",
+   "titulo": "Niñas - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T10:17:00+00:00",
+   "ultima_publicacion": "2026-12-02T10:17:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Niñas - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xX1RxdW81VnhyLWhWYlhBYkhVeDdkbndSUVVBZU1PekFBQjdVOFhYc0RsbWxIOHFJdEx4TzZLcml2ZkRLMkhaM2FUc3Z0blM4YkZWWTAyckJUd3dMTkhQY3ZORXprMENGUTd3NV9nNXRtX3RMYjlB?oc=5",
+     "publicada": "2026-12-02T10:17:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "5f9db51339898880",
    "titulo": "Carlos Caszely hace brutal análisis de la \"Roja\": Critica a Nicolás Córdova y lanza contundentes frases por Manuel Pellegrini - Emol",
    "ambito": "chile",
@@ -8176,6 +8242,26 @@
      "titulo": "Así se reordena la lista de los hombres más ricos del mundo tras la muerte del magnate Warren Buffett - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY3lKWl92Q2xyVVpVWEFBOEtjNkFSd25GbkNhU213bXl3QnpZUzlPMzNJUUpvWnNvZDNVbW1TV3FHOUVUcXVXTUFrS3BnYlgyc0F0bkpzdGdQXy1wbVc1ZkZNb0tlOXZpYzlyX2xKLWJGMnFNUGphVXRfYUtnYlBRTk5PX0c0eG5iV25YLV82V1VCMkFtUUJueXJUSVFBTnV1VkoxdDRzVGdqbzFMSkg5TUZiallKQ2hzdWRwaDNkOA?oc=5",
      "publicada": "2026-12-02T09:22:32+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2c5a2856d7837d74",
+   "titulo": "Asia - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T09:13:21+00:00",
+   "ultima_publicacion": "2026-12-02T09:13:21+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Asia - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1NTEg4UzhTUnE1RzA4Mjh1VkZtT3ZXUGczeGpfNnV6SVNRZ0VfVk15cHY1TElPMW5JbGtNZkJ3RHZMZjJHVkhfb0xOUnRvb0p3ZElYVUFEaEFpYVhBMlNxd0ZzakE2cUZUdUZzUVM2NVEtalNKSWc?oc=5",
+     "publicada": "2026-12-02T09:13:21+00:00"
     }
    ]
   },
@@ -14416,17 +14502,23 @@
    ]
   },
   {
-   "evento_id": "1011fdda7f581a08",
-   "titulo": "Metro vuelve a operar en toda la Línea 1 tras corte por emergencia médica - Cooperativa",
+   "evento_id": "263b79bf22374f88",
+   "titulo": "Corte en Línea 1 del Metro: cuatro estaciones cerradas por emergencia médica - Cooperativa",
    "ambito": "chile",
    "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T20:32:15+00:00",
+   "primera_publicacion": "2026-12-01T17:33:00+00:00",
    "ultima_publicacion": "2026-12-01T20:32:15+00:00",
    "n_fuentes": 1,
    "fuentes": [
     "Cooperativa"
    ],
    "enlaces": [
+    {
+     "fuente": "Cooperativa",
+     "titulo": "Corte en Línea 1 del Metro: cuatro estaciones cerradas por emergencia médica - Cooperativa",
+     "enlace": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOWUxKTDJtczB0Vy1WQ05RZ3RuaWd6Nnh2QUtnQ2cwZ3YybE1ET2NRWGswNkdJcjNQb2Vldk9jZFcteU41ZWI3TUt2andENnFXQjV6M2RSc2lKT19hdVF6aHNDM1ZyWlEzQ29qQ0xORzNlaFFmbENTazZ1bGZNQWo5QlZDanlUeXpNejFUMWtJbmVuUmF3cXFvVVpfTUNmY2pib3liTGVZUUpQN0VBZWc1OEpoZHdqWXZoS0VYa2Q1OTN3ZHB5MkgxMEp1bXhlbzAyc1FSOWVvdUtjYkF5QXNNendWcU3SAYwBQVVfeXFMTmlUSHhnOXdVTVF3R21YSmNOb3hyOTIwTTBCLUVYR0RMTE9aeUp1Tl9BdElpbEpZYXJyWlJIZmdvZFpINWl2dGhKUUxVZVBXMC1peHBaeTh0TC14Q0xfWWFqaWpfbzV4V3pzQVV3anc5YXNXTlQ0bUozbWNha2NCZ2huS2tXbHZ0Uk5nTks?oc=5",
+     "publicada": "2026-12-01T17:33:00+00:00"
+    },
     {
      "fuente": "Cooperativa",
      "titulo": "Metro vuelve a operar en toda la Línea 1 tras corte por emergencia médica - Cooperativa",

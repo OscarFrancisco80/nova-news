@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:45:56+00:00",
+ "actualizado": "2026-12-02T16:49:14+00:00",
  "items": [
   {
    "id": "85d77126227337cd",
@@ -5976,6 +5976,18 @@
    "resumen": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños Emol Propiedades",
    "publicada": "2026-12-01T17:32:45+00:00",
    "detectada": "2026-12-02T15:32:07+00:00"
+  },
+  {
+   "id": "263b79bf22374f88",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Corte en Línea 1 del Metro: cuatro estaciones cerradas por emergencia médica - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOWUxKTDJtczB0Vy1WQ05RZ3RuaWd6Nnh2QUtnQ2cwZ3YybE1ET2NRWGswNkdJcjNQb2Vldk9jZFcteU41ZWI3TUt2andENnFXQjV6M2RSc2lKT19hdVF6aHNDM1ZyWlEzQ29qQ0xORzNlaFFmbENTazZ1bGZNQWo5QlZDanlUeXpNejFUMWtJbmVuUmF3cXFvVVpfTUNmY2pib3liTGVZUUpQN0VBZWc1OEpoZHdqWXZoS0VYa2Q1OTN3ZHB5MkgxMEp1bXhlbzAyc1FSOWVvdUtjYkF5QXNNendWcU3SAYwBQVVfeXFMTmlUSHhnOXdVTVF3R21YSmNOb3hyOTIwTTBCLUVYR0RMTE9aeUp1Tl9BdElpbEpZYXJyWlJIZmdvZFpINWl2dGhKUUxVZVBXMC1peHBaeTh0TC14Q0xfWWFqaWpfbzV4V3pzQVV3anc5YXNXTlQ0bUozbWNha2NCZ2huS2tXbHZ0Uk5nTks?oc=5",
+   "resumen": "Corte en Línea 1 del Metro: cuatro estaciones cerradas por emergencia médica Cooperativa",
+   "publicada": "2026-12-01T17:33:00+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
   },
   {
    "id": "2b234e8c572cff5d",
@@ -12602,6 +12614,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "2c5a2856d7837d74",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Asia - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1NTEg4UzhTUnE1RzA4Mjh1VkZtT3ZXUGczeGpfNnV6SVNRZ0VfVk15cHY1TElPMW5JbGtNZkJ3RHZMZjJHVkhfb0xOUnRvb0p3ZElYVUFEaEFpYVhBMlNxd0ZzakE2cUZUdUZzUVM2NVEtalNKSWc?oc=5",
+   "resumen": "Asia 24horas",
+   "publicada": "2026-12-02T09:13:21+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
+  },
+  {
    "id": "ce32490d1531a883",
    "feed": "gn-t13",
    "fuente": "T13",
@@ -12840,6 +12864,18 @@
    "resumen": "Detectan misteriosa seguidilla de temblores en la misma zona del terremoto de 1958 24horas",
    "publicada": "2026-12-02T10:17:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "a979c33a96797c20",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Niñas - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE8xX1RxdW81VnhyLWhWYlhBYkhVeDdkbndSUVVBZU1PekFBQjdVOFhYc0RsbWxIOHFJdEx4TzZLcml2ZkRLMkhaM2FUc3Z0blM4YkZWWTAyckJUd3dMTkhQY3ZORXprMENGUTd3NV9nNXRtX3RMYjlB?oc=5",
+   "resumen": "Niñas 24horas",
+   "publicada": "2026-12-02T10:17:00+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
   },
   {
    "id": "e8b10eb5d61585e6",
@@ -16874,6 +16910,18 @@
    "detectada": "2026-12-02T16:45:03+00:00"
   },
   {
+   "id": "9b53a567431bf0c9",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Levantan prohibición de baño en Cucao y Changue tras descartar fragata portuguesa - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbGMtN2F4UnpYejF1MWJpLWxSbUhkRkk5WXZpNDRzRUN6OWMzeVlkRE5NeHh0Ym5WODMxSURCRUdzZUFlMlhKN2hOLW9sN05fNEdaZ0ZFMklRVXpWSHBEUjBrNVdvS1pscnNaT2hlUHVwZmxaemFwYXNpaVhORlNHSmc5Y1FObWo0MnZfdjNoOTMtR1psanZURw?oc=5",
+   "resumen": "Levantan prohibición de baño en Cucao y Changue tras descartar fragata portuguesa 24horas",
+   "publicada": "2026-12-02T16:26:00+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
+  },
+  {
    "id": "d04b383094991ae4",
    "feed": "gn-cooperativa",
    "fuente": "Cooperativa",
@@ -17052,6 +17100,30 @@
    "resumen": "El cantante Pablo Herrera contó que protagonizó una fuerte discusión con su pareja, la comunicadora Karoll Román, con quien mantiene una relación de siete años. Según relató en televisión, el enojo lo llevó a realizar un extenso recorrido en automóvil por distintos puntos de la z",
    "publicada": "2026-12-02T16:44:14+00:00",
    "detectada": "2026-12-02T16:45:03+00:00"
+  },
+  {
+   "id": "22c02f0801993d33",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "El Acuerdo de La Meca cobra forma militar: Pakistán envía tropas a Arabia Saudita en plena guerra contra los hutíes - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeExtVlppNVh6VU81YUNPRlJaSHo1TGpvcnVoTkNuNGRpRWNHd014dTdRd1JMVGM0U3lRS2NVZlprbXZUdDJuU3dxVWRnTkhyVkRObDhzTERyVFlHbmRxMXZJTTU2YlphYWo4UzFjUnlXWllIbXoyTHR5VDdycGJHVzNYRWN6NjJHTlNoaHU5cExzQmk0eEI2RzZ3YzRUdWF3WFIwbGVQUHUybFhlX2F0cWsyWQ?oc=5",
+   "resumen": "El Acuerdo de La Meca cobra forma militar: Pakistán envía tropas a Arabia Saudita en plena guerra contra los hutíes Diario Financiero",
+   "publicada": "2026-12-02T16:45:00+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
+  },
+  {
+   "id": "f76d29bd96bd55c8",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13SHh2SHVVYnRRVUpEb3N1cWdfOXZKRkJoWm1fQUg2bWtCbXlLbTM2TTBjdXUtMW1lLXVLWTZGMU9TaTJEa3RsSzVwMmZhQXdpUzdUR3JrOU1mdTJBWl9BMDhiZDhYUFdDVElTQ054azlQcGQzUExkUQ?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T16:48:21+00:00",
+   "detectada": "2026-12-02T16:49:14+00:00"
   }
  ]
 }
