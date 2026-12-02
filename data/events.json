@@ -1,0 +1,3004 @@
+{
+ "actualizado": "2026-12-02T03:55:58+00:00",
+ "eventos": [
+  {
+   "evento_id": "1ff8899b69e2a98c",
+   "titulo": "Detienen en Paraguay a la esposa del expresidente Santiago Peña por el caso Ueno Bank",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:00:00+00:00",
+   "ultima_publicacion": "2026-12-02T01:45:35+00:00",
+   "n_fuentes": 2,
+   "fuentes": [
+    "BBC Mundo",
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Detienen en Paraguay a la esposa del expresidente Santiago Peña por el caso Ueno Bank",
+     "enlace": "https://www.lanacion.cl/detienen-en-paraguay-a-la-esposa-del-expresidente-santiago-pena-por-el-caso-ueno-bank",
+     "publicada": "2026-12-01T20:00:00+00:00"
+    },
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Detienen a la esposa del expresidente de Paraguay Santiago Peña, investigada por presunta corrupción",
+     "enlace": "https://www.bbc.com/mundo/articles/c6y4jx8m4mj0o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-02T01:45:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d91fed0d9fe7d470",
+   "titulo": "Muere a los 93 años el actor británico Michael Caine, ganador de dos premios Óscar",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T17:30:26+00:00",
+   "ultima_publicacion": "2026-12-01T20:13:33+00:00",
+   "n_fuentes": 2,
+   "fuentes": [
+    "BBC Mundo",
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Muere a los 93 años el actor británico Michael Caine, ganador de dos premios Óscar",
+     "enlace": "https://www.france24.com/es/cultura/20261201-muere-a-los-93-a%C3%B1os-el-actor-brit%C3%A1nico-michael-caine-ganador-de-dos-premios-%C3%B3scar",
+     "publicada": "2026-12-01T17:30:26+00:00"
+    },
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Muere el legendario actor Michael Caine a los 93 años",
+     "enlace": "https://www.bbc.com/mundo/articles/c6kgvzxddj7zo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T20:13:33+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "34b3a397e6c3aeef",
+   "titulo": "Jensen Huang sostiene ante el Congreso de EE. UU. que no creía que Alice Huang fuera espía china",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T16:25:56+00:00",
+   "ultima_publicacion": "2026-12-01T18:07:33+00:00",
+   "n_fuentes": 2,
+   "fuentes": [
+    "BBC Mundo",
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Jensen Huang sostiene ante el Congreso de EE. UU. que no creía que Alice Huang fuera espía china",
+     "enlace": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261201-jensen-huang-sostiene-ante-el-congreso-de-ee-uu-que-no-cre%C3%ADa-que-alice-huang-fuera-esp%C3%ADa-china-durante",
+     "publicada": "2026-12-01T16:25:56+00:00"
+    },
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Jensen Huang dice en el Congreso de EE.UU. que no creía que su amante china fuera una espía y que no le proporcionó información \"sensible\"",
+     "enlace": "https://www.bbc.com/mundo/articles/ckx28d4ex248o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T18:07:33+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "21d87104a5d8cb06",
+   "titulo": "Era buscado en Bélgica por asaltar casas: El prontuario de Hans González, líder de los ‘lanzas internacionales’ acusados de robar tiendas de Santiago",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T01:39:27+00:00",
+   "ultima_publicacion": "2026-12-02T01:39:27+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "Era buscado en Bélgica por asaltar casas: El prontuario de Hans González, líder de los ‘lanzas internacionales’ acusados de robar tiendas de Santiago",
+     "enlace": "https://www.theclinic.cl/2026/12/01/era-buscado-en-belgica-por-asaltar-casas-el-prontuario-de-hans-gonzalez-lider-de-los-lanzas-internacionales-acusados-de-robar-tiendas-de-santiago",
+     "publicada": "2026-12-02T01:39:27+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f929577e5a70728e",
+   "titulo": "Paralizan seis plantas de producción de agua potable en Santiago por anomalías en la cuenca del Mapocho: Lo atribuyen a “problema en la mina Los Bronces”",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T00:35:51+00:00",
+   "ultima_publicacion": "2026-12-02T00:35:51+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "Paralizan seis plantas de producción de agua potable en Santiago por anomalías en la cuenca del Mapocho: Lo atribuyen a “problema en la mina Los Bronces”",
+     "enlace": "https://www.theclinic.cl/2026/12/01/paralizan-seis-plantas-de-produccion-de-agua-potable-en-santiago-por-anomalias-en-la-cuenca-del-mapocho-lo-atribuyen-a-problema-en-la-mina-los-bronces",
+     "publicada": "2026-12-02T00:35:51+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "5ad203056bd79e4a",
+   "titulo": "Rosanna Costa renuncia al Banco Central y gobierno sondea como primera opción a Juan Andrés Fontaine para su reemplazo",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-02T00:28:44+00:00",
+   "ultima_publicacion": "2026-12-02T00:28:44+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Rosanna Costa renuncia al Banco Central y gobierno sondea como primera opción a Juan Andrés Fontaine para su reemplazo",
+     "enlace": "https://www.latercera.com/pulso/noticia/rosanna-costa-renuncia-al-banco-central-y-gobierno-sondea-como-primera-opcion-a-juan-andres-fontaine-para-su-reemplazo",
+     "publicada": "2026-12-02T00:28:44+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "907094171fd802c1",
+   "titulo": "Muere a los 96 años Warren Buffet, conocido como “Oráculo de Omaha”, destacado inversor y el hombre más rico del mundo en 2008",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T00:10:19+00:00",
+   "ultima_publicacion": "2026-12-02T00:10:19+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "Muere a los 96 años Warren Buffet, conocido como “Oráculo de Omaha”, destacado inversor y el hombre más rico del mundo en 2008",
+     "enlace": "https://www.theclinic.cl/2026/12/01/muere-a-los-96-anos-warren-buffet-conocido-como-oraculo-de-omaha-destacado-inversor-y-el-hombre-mas-rico-del-mundo-en-2008",
+     "publicada": "2026-12-02T00:10:19+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9db8b6bfe100bdf6",
+   "titulo": "Comisión de Hacienda del Senado aprueba en general proyecto de reforma al mercado de capitales",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T19:38:38+00:00",
+   "ultima_publicacion": "2026-12-02T00:05:54+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Comisión de Hacienda del Senado aprueba en general proyecto de reforma al mercado de capitales",
+     "enlace": "https://www.latercera.com/pulso/noticia/comision-de-hacienda-del-senado-aprueba-en-general-proyecto-de-reforma-al-mercado-de-capitales",
+     "publicada": "2026-12-01T19:38:38+00:00"
+    },
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "MK4: Hacienda ingresa indicaciones y Comisión de Hacienda del Senado aprueba el proyecto en general",
+     "enlace": "https://www.latercera.com/pulso/noticia/mk4-hacienda-ingresa-indicaciones-y-comision-de-hacienda-del-senado-aprueba-el-proyecto-en-general",
+     "publicada": "2026-12-02T00:05:54+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "475451fd00f584ba",
+   "titulo": "Un imperio cripto y financiero que se resquebraja: ¿el fin de los buenos negocios para Trump?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T23:56:41+00:00",
+   "ultima_publicacion": "2026-12-01T23:56:41+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Un imperio cripto y financiero que se resquebraja: ¿el fin de los buenos negocios para Trump?",
+     "enlace": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261201-un-imperio-cripto-y-financiero-que-se-resquebraja-el-fin-de-los-buenos-negocios-para-trump",
+     "publicada": "2026-12-01T23:56:41+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2c7d7fa125fa1584",
+   "titulo": "Gobierno incluye en proyecto de reajuste modificaciones a la megarreforma y fija tope del copago a sala cuna",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:52:53+00:00",
+   "ultima_publicacion": "2026-12-01T23:52:53+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Gobierno incluye en proyecto de reajuste modificaciones a la megarreforma y fija tope del copago a sala cuna",
+     "enlace": "https://www.latercera.com/pulso/noticia/gobierno-incluye-en-proyecto-de-reajuste-modificaciones-a-la-megarreforma-y-fija-tope-del-copago-a-sala-cuna",
+     "publicada": "2026-12-01T23:52:53+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d2823f35ab0662e5",
+   "titulo": "Muere el legendario inversionista Warren Buffett",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:40:19+00:00",
+   "ultima_publicacion": "2026-12-01T23:40:19+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Muere el legendario inversionista Warren Buffett",
+     "enlace": "https://www.latercera.com/pulso/noticia/muere-el-legendario-inversionista-warren-buffett",
+     "publicada": "2026-12-01T23:40:19+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "eefeed9ee1a52263",
+   "titulo": "Índice de Desarrollo Humano: Chile anota su mayor puntaje histórico y lidera en América Latina",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:40:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Índice de Desarrollo Humano: Chile anota su mayor puntaje histórico y lidera en América Latina",
+     "enlace": "https://www.latercera.com/pulso/noticia/indice-de-desarrollo-humano-chile-anota-su-mayor-puntaje-historico-y-lidera-en-america-latina",
+     "publicada": "2026-12-01T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2e117fa97a8ce99c",
+   "titulo": "Conexiones 5G superan por primera vez el 4G y la Subtel prepara nuevo concurso para 2027",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:40:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Conexiones 5G superan por primera vez el 4G y la Subtel prepara nuevo concurso para 2027",
+     "enlace": "https://www.latercera.com/pulso/noticia/conexiones-5g-superan-por-primera-vez-el-4g-y-la-subtel-prepara-nuevo-concurso-para-2027",
+     "publicada": "2026-12-01T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "37ca985e0f1c17ab",
+   "titulo": "Economía chilena se contrae 1,7% en octubre y expertos ven que PIB 2026 puede caer hasta 0,7%",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:40:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Economía chilena se contrae 1,7% en octubre y expertos ven que PIB 2026 puede caer hasta 0,7%",
+     "enlace": "https://www.latercera.com/pulso/noticia/economia-chilena-se-contrae-17-en-octubre-expertos-ven-que-pib-2026-puede-caer-hasta-07",
+     "publicada": "2026-12-01T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "8dcf312303d13c2c",
+   "titulo": "Muere el reconocido inversor y filántropo estadounidense Warren Buffett a los 96 años",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T23:33:48+00:00",
+   "ultima_publicacion": "2026-12-01T23:33:48+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Muere el reconocido inversor y filántropo estadounidense Warren Buffett a los 96 años",
+     "enlace": "https://www.bbc.com/mundo/articles/crgqxz33pqy0o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T23:33:48+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "8deb593d2200d682",
+   "titulo": "Imacec cae 1,7% en octubre; muere carabinero tras persecución en Lampa, y gobierno revocará 232 pensiones de gracia del estallido social",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-12-01T23:30:20+00:00",
+   "ultima_publicacion": "2026-12-01T23:30:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Imacec cae 1,7% en octubre; muere carabinero tras persecución en Lampa, y gobierno revocará 232 pensiones de gracia del estallido social",
+     "enlace": "https://www.ciperchile.cl/2026/12/01/radar-01-12-26",
+     "publicada": "2026-12-01T23:30:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "fb1ce16a8f758125",
+   "titulo": "CMPC ve “favorables” los cierres de plantas de celulosa en el mundo y recuerda “crisis de precios” de la década de los 90",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T23:30:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:30:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "CMPC ve “favorables” los cierres de plantas de celulosa en el mundo y recuerda “crisis de precios” de la década de los 90",
+     "enlace": "https://www.latercera.com/pulso/noticia/cmpc-ve-favorables-los-cierres-de-plantas-de-celulosa-en-el-mundo-y-recuerda-crisis-de-precios-de-la-decada-de-los-90",
+     "publicada": "2026-12-01T23:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "bf5e7d6ead61f5b1",
+   "titulo": "A un año de los incendios de La Araucanía: la historia de las vecinas que reconstruyeron su hogar y trabajan en conexión y prevención ante futuras emergencias",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T23:26:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:26:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "A un año de los incendios de La Araucanía: la historia de las vecinas que reconstruyeron su hogar y trabajan en conexión y prevención ante futuras emergencias",
+     "enlace": "https://www.theclinic.cl/2026/12/01/a-un-ano-de-los-incendios-de-la-araucania-la-historia-de-las-vecinas-que-reconstruyeron-su-hogar-y-trabajan-en-conexion-y-prevencion-ante-futuras-emergencias",
+     "publicada": "2026-12-01T23:26:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d9b886e954166f3d",
+   "titulo": "Muere el magnate Warren Buffett a los 96 años",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T23:25:05+00:00",
+   "ultima_publicacion": "2026-12-01T23:25:05+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Muere el magnate Warren Buffett a los 96 años",
+     "enlace": "https://www.france24.com/es/econom%C3%ADa-y-tecnolog%C3%ADa/20261201-muere-el-magnate-warren-buffett-a-los-96-a%C3%B1os",
+     "publicada": "2026-12-01T23:25:05+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "99f9299244e08929",
+   "titulo": "FIL Guadalajara: 40 años del mayor encuentro editorial en español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T23:16:20+00:00",
+   "ultima_publicacion": "2026-12-01T23:16:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "FIL Guadalajara: 40 años del mayor encuentro editorial en español",
+     "enlace": "https://www.france24.com/es/video/20261201-fil-guadalajara-40-a%C3%B1os-del-mayor-encuentro-editorial-en-espa%C3%B1ol",
+     "publicada": "2026-12-01T23:16:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cf9336373ee63844",
+   "titulo": "CMPC señala que existen alternativas de crecimiento para la compañía, pero persisten las dudas sobre Natureza",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T23:07:00+00:00",
+   "ultima_publicacion": "2026-12-01T23:07:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "CMPC señala que existen alternativas de crecimiento para la compañía, pero persisten las dudas sobre Natureza",
+     "enlace": "https://www.theclinic.cl/2026/12/01/cmpc-senala-que-existen-alternativas-de-crecimiento-para-la-compania-pero-persisten-las-dudas-sobre-natureza",
+     "publicada": "2026-12-01T23:07:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "80c3d2b25f5bdbfd",
+   "titulo": "Las imágenes del macrojuicio que comenzó en El Salvador contra más de 500 presuntos miembros de la mara Barrio 18",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:52:32+00:00",
+   "ultima_publicacion": "2026-12-01T22:52:32+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Las imágenes del macrojuicio que comenzó en El Salvador contra más de 500 presuntos miembros de la mara Barrio 18",
+     "enlace": "https://www.bbc.com/mundo/articles/cxvg21q0yjmyo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T22:52:32+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3e3fcccf8751bbc6",
+   "titulo": "Estonia cierra su frontera con Rusia por seis meses y profundiza el aislamiento de Moscú",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:39:34+00:00",
+   "ultima_publicacion": "2026-12-01T22:39:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Estonia cierra su frontera con Rusia por seis meses y profundiza el aislamiento de Moscú",
+     "enlace": "https://www.france24.com/es/video/20261201-estonia-cierra-su-frontera-con-rusia-por-seis-meses-y-profundiza-el-aislamiento-de-mosc%C3%BA",
+     "publicada": "2026-12-01T22:39:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "10fd9b43926bdad4",
+   "titulo": "Colonos israelíes atacan y vandalizan dos iglesias, un monasterio y un vehículo en Cisjordania",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:38:03+00:00",
+   "ultima_publicacion": "2026-12-01T22:38:03+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Colonos israelíes atacan y vandalizan dos iglesias, un monasterio y un vehículo en Cisjordania",
+     "enlace": "https://www.france24.com/es/video/20261201-colonos-israel%C3%ADes-atacan-y-vandalizan-dos-iglesias-un-monasterio-y-un-veh%C3%ADculo-en-cisjordania",
+     "publicada": "2026-12-01T22:38:03+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "ae41887429a31047",
+   "titulo": "Directo Latam y el desplazamiento de zapatistas para reunirse con familiares de desaparecidos",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:32:49+00:00",
+   "ultima_publicacion": "2026-12-01T22:32:49+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Directo Latam y el desplazamiento de zapatistas para reunirse con familiares de desaparecidos",
+     "enlace": "https://www.france24.com/es/video/20261201-directo-latam-y-el-desplazamiento-de-zapatistas-para-reunirse-con-familiares-de-desaparecidos",
+     "publicada": "2026-12-01T22:32:49+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c48c2873bb0b1142",
+   "titulo": "¿Qué hay detrás del caso David Corrêa, el futbolista del Vasco da Gama investigado por una ejecución del narco?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:32:47+00:00",
+   "ultima_publicacion": "2026-12-01T22:32:47+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "¿Qué hay detrás del caso David Corrêa, el futbolista del Vasco da Gama investigado por una ejecución del narco?",
+     "enlace": "https://www.france24.com/es/deportes/20261201-qu%C3%A9-hay-detr%C3%A1s-del-caso-david-corr%C3%AAa-el-futbolista-del-vasco-da-gama-investigado-por-una-ejecuci%C3%B3n-del-narco",
+     "publicada": "2026-12-01T22:32:47+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cda0bd8f608f69db",
+   "titulo": "Directo París y el acercamiento del partido de los Ecologistas a Mélenchon",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:28:32+00:00",
+   "ultima_publicacion": "2026-12-01T22:28:32+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Directo París y el acercamiento del partido de los Ecologistas a Mélenchon",
+     "enlace": "https://www.france24.com/es/video/20261201-directo-par%C3%ADs-y-el-acercamiento-del-partido-de-los-ecologistas-a-m%C3%A9lenchon",
+     "publicada": "2026-12-01T22:28:32+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f9252271c6719850",
+   "titulo": "¿Por qué Jensen Huang debe comparecer ante el Congreso de EE. UU. por su relación extramarital?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T22:20:48+00:00",
+   "ultima_publicacion": "2026-12-01T22:20:48+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "¿Por qué Jensen Huang debe comparecer ante el Congreso de EE. UU. por su relación extramarital?",
+     "enlace": "https://www.france24.com/es/video/20261201-por-qu%C3%A9-jensen-huang-debe-comparecer-ante-el-congreso-de-ee-uu-por-su-relaci%C3%B3n-extramarital",
+     "publicada": "2026-12-01T22:20:48+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9abbc70648932658",
+   "titulo": "Sortearán cuatro premios de $150 mil entre quienes paguen el pasaje de la micro en Santiago: revisa cuál es el recorrido de la suerte",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T22:15:00+00:00",
+   "ultima_publicacion": "2026-12-01T22:15:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "Sortearán cuatro premios de $150 mil entre quienes paguen el pasaje de la micro en Santiago: revisa cuál es el recorrido de la suerte",
+     "enlace": "https://www.theclinic.cl/2026/12/01/sortearan-cuatro-premios-de-150-mil-entre-quienes-paguen-el-pasaje-de-la-micro-en-santiago-revisa-cual-es-el-recorrido-de-la-suerte",
+     "publicada": "2026-12-01T22:15:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "5c179e706fe29829",
+   "titulo": "“Era una máquina de ideas”: A dos años de su muerte, los sueños que Claudio Iturra dejó escritos en servilletas y que su madre busca concretar al frente de Masai Travel",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T22:02:34+00:00",
+   "ultima_publicacion": "2026-12-01T22:02:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "“Era una máquina de ideas”: A dos años de su muerte, los sueños que Claudio Iturra dejó escritos en servilletas y que su madre busca concretar al frente de Masai Travel",
+     "enlace": "https://www.theclinic.cl/2026/12/01/era-una-maquina-de-ideas-a-dos-anos-de-su-muerte-los-suenos-que-claudio-iturra-dejo-escritos-en-servilletas-y-que-su-madre-busca-concretar-al-frente-de-masai-travel",
+     "publicada": "2026-12-01T22:02:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "06c81ce563c5d0ee",
+   "titulo": "Tribunal de Defensa de la Libre Competencia aprueba acuerdo extrajudicial entre la FNE e I-MED",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T21:54:24+00:00",
+   "ultima_publicacion": "2026-12-01T21:54:24+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Tribunal de Defensa de la Libre Competencia aprueba acuerdo extrajudicial entre la FNE e I-MED",
+     "enlace": "https://www.latercera.com/pulso/noticia/tribunal-de-defensa-de-la-libre-competencia-aprueba-acuerdo-extrajudicial-entre-la-fne-e-i-med",
+     "publicada": "2026-12-01T21:54:24+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f49c9966f89a7c7b",
+   "titulo": "Chats revelan que Donoso y Hermosilla asesoraron a Piñera por Dominga mientras de Presidencia les pasaban sobres con efectivo",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-12-01T21:45:57+00:00",
+   "ultima_publicacion": "2026-12-01T21:45:57+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Chats revelan que Donoso y Hermosilla asesoraron a Piñera por Dominga mientras de Presidencia les pasaban sobres con efectivo",
+     "enlace": "https://www.ciperchile.cl/2026/12/01/chats-revelan-que-donoso-y-hermosilla-asesoraron-a-pinera-por-dominga-mientras-de-presidencia-les-pasaban-sobres-con-efectivo",
+     "publicada": "2026-12-01T21:45:57+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "38f6df7e3d17ec7e",
+   "titulo": "Los 84 aros con forma de Snoopy que llevaron a que Peanuts Worldwide a demandar a joyería del centro de Santiago por falsificación",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:45:52+00:00",
+   "ultima_publicacion": "2026-12-01T21:45:52+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "Los 84 aros con forma de Snoopy que llevaron a que Peanuts Worldwide a demandar a joyería del centro de Santiago por falsificación",
+     "enlace": "https://www.theclinic.cl/2026/12/01/los-84-aros-con-forma-de-snoopy-que-llevaron-a-que-peanuts-worldwide-a-demandar-a-joyeria-del-centro-de-santiago-por-falsificacion",
+     "publicada": "2026-12-01T21:45:52+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "348cfad502763f8a",
+   "titulo": "Bravo y la dilatada renovación de Vidal en Colo Colo: “El cariño debía haber sido distinto”",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:29:14+00:00",
+   "ultima_publicacion": "2026-12-01T21:29:14+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Bravo y la dilatada renovación de Vidal en Colo Colo: “El cariño debía haber sido distinto”",
+     "enlace": "https://www.lanacion.cl/bravo-y-la-dilatada-renovacion-de-vidal-en-colo-colo-el-carino-debia-haber-sido-distinto",
+     "publicada": "2026-12-01T21:29:14+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "923bfac60a570297",
+   "titulo": "“Muchas alternativas que te conducían hacia el error”: Profesor asegura que PAES 2026 aumentó su complejidad por sobre el año pasado",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:22:07+00:00",
+   "ultima_publicacion": "2026-12-01T21:22:07+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "“Muchas alternativas que te conducían hacia el error”: Profesor asegura que PAES 2026 aumentó su complejidad por sobre el año pasado",
+     "enlace": "https://www.theclinic.cl/2026/12/01/muchas-alternativas-que-te-conducian-hacia-el-error-profesor-asegura-que-paes-2026-aumento-su-complejidad-por-sobre-el-ano-pasado",
+     "publicada": "2026-12-01T21:22:07+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f1b876d1cfe4316a",
+   "titulo": "“Eventualmente se podría hablar incluso de fraude social”: Estudio UC advierte distorsión en datos del Registro Social de Hogares",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:22:00+00:00",
+   "ultima_publicacion": "2026-12-01T21:22:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "The Clinic"
+   ],
+   "enlaces": [
+    {
+     "fuente": "The Clinic",
+     "titulo": "“Eventualmente se podría hablar incluso de fraude social”: Estudio UC advierte distorsión en datos del Registro Social de Hogares",
+     "enlace": "https://www.theclinic.cl/2026/12/01/eventualmente-se-podria-hablar-incluso-de-fraude-social-estudio-uc-advierte-distorsion-en-datos-del-registro-social-de-hogares",
+     "publicada": "2026-12-01T21:22:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3fe43e006819e394",
+   "titulo": "Revelan que Josefina “Pin” Montané interpretará a Cecilia Bolocco en la serie de Prime Video, “Menem”",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:12:35+00:00",
+   "ultima_publicacion": "2026-12-01T21:12:35+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Revelan que Josefina “Pin” Montané interpretará a Cecilia Bolocco en la serie de Prime Video, “Menem”",
+     "enlace": "https://www.lanacion.cl/revelan-que-josefina-pin-montane-interpretara-a-cecilia-bolocco-en-la-serie-de-prime-video-menem",
+     "publicada": "2026-12-01T21:12:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c0b2ea2427d67dde",
+   "titulo": "Junji extiende plazo de campaña de postulación hasta este viernes 4",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:58:50+00:00",
+   "ultima_publicacion": "2026-12-01T20:58:50+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Junji extiende plazo de campaña de postulación hasta este viernes 4",
+     "enlace": "https://www.lanacion.cl/junji-extiende-plazo-de-campana-de-postulacion-hasta-este-viernes-4",
+     "publicada": "2026-12-01T20:58:50+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b5b5898ec6f4b237",
+   "titulo": "Rosanna Costa renuncia sorpresivamente al Banco Central y dejará el Consejo en febrero de 2027",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T20:57:36+00:00",
+   "ultima_publicacion": "2026-12-01T20:57:36+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Rosanna Costa renuncia sorpresivamente al Banco Central y dejará el Consejo en febrero de 2027",
+     "enlace": "https://www.latercera.com/pulso/noticia/rosanna-costa-presenta-su-renuncia-al-banco-central",
+     "publicada": "2026-12-01T20:57:36+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "83f3c28aea160b4d",
+   "titulo": "Entel concreta venta de su filial en Perú a Millicom",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T20:55:26+00:00",
+   "ultima_publicacion": "2026-12-01T20:55:26+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Entel concreta venta de su filial en Perú a Millicom",
+     "enlace": "https://www.latercera.com/pulso/noticia/entel-concreta-venta-de-su-filial-en-peru-a-millicom",
+     "publicada": "2026-12-01T20:55:26+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a60e0f5e84e256fb",
+   "titulo": "Un dulce récord: Chile llega a 1,15 millones de colmenas y el número de apicultores llega a máximos desde 2019",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T20:43:26+00:00",
+   "ultima_publicacion": "2026-12-01T20:43:26+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Un dulce récord: Chile llega a 1,15 millones de colmenas y el número de apicultores llega a máximos desde 2019",
+     "enlace": "https://www.latercera.com/pulso/noticia/record-colmena-de-abejas-miel-apicultores-maximos-desde-2019",
+     "publicada": "2026-12-01T20:43:26+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9172cdfe5449f76d",
+   "titulo": "Cuarta presidencia de Lula da Silva: ¿qué hará con la seguridad de Brasil?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T20:27:00+00:00",
+   "ultima_publicacion": "2026-12-01T20:27:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Cuarta presidencia de Lula da Silva: ¿qué hará con la seguridad de Brasil?",
+     "enlace": "https://www.france24.com/es/programas/en-contexto/20261201-cuarta-presidencia-de-lula-da-silva-qu%C3%A9-har%C3%A1-con-la-seguridad-de-brasil",
+     "publicada": "2026-12-01T20:27:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3412dc22cd4957c3",
+   "titulo": "Qué hacer en Santiago: tres lugares para probar comida cubana y sus platos tradicionales",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:22:18+00:00",
+   "ultima_publicacion": "2026-12-01T20:22:18+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Qué hacer en Santiago: tres lugares para probar comida cubana y sus platos tradicionales",
+     "enlace": "https://www.lanacion.cl/que-hacer-en-santiago-tres-lugares-para-probar-comida-cubana-y-sus-platos-tradicionales",
+     "publicada": "2026-12-01T20:22:18+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cefa051b96c208da",
+   "titulo": "Gobierno lamenta fallecimiento de carabinero tras persecución en Lampa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T20:03:12+00:00",
+   "ultima_publicacion": "2026-12-01T20:03:12+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Gobierno lamenta fallecimiento de carabinero tras persecución en Lampa",
+     "enlace": "https://www.lanacion.cl/gobierno-lamenta-fallecimiento-de-carabinero-tras-persecucion-en-lampa",
+     "publicada": "2026-12-01T20:03:12+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9bb26a17e4d2e487",
+   "titulo": "Informe desde París: defensa de Sarkozy apelará condena de cinco años de cárcel",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T20:02:29+00:00",
+   "ultima_publicacion": "2026-12-01T20:02:29+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Informe desde París: defensa de Sarkozy apelará condena de cinco años de cárcel",
+     "enlace": "https://www.france24.com/es/video/20261201-informe-desde-par%C3%ADs-defensa-de-sarkozy-apelar%C3%A1-condena-de-cinco-a%C3%B1os-de-c%C3%A1rcel",
+     "publicada": "2026-12-01T20:02:29+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "39240830e3a2ba9f",
+   "titulo": "Informe desde Guayaquil: Noboa celebra resultados de elecciones locales",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T19:43:27+00:00",
+   "ultima_publicacion": "2026-12-01T19:43:27+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Informe desde Guayaquil: Noboa celebra resultados de elecciones locales",
+     "enlace": "https://www.france24.com/es/video/20261201-informe-desde-guayaquil-noboa-celebra-resultados-de-elecciones-locales-1",
+     "publicada": "2026-12-01T19:43:27+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2051c1ec527e68a0",
+   "titulo": "Meta fija en US$ 299 el precio de Muse Charm, su colgante con inteligencia artificial",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T19:40:34+00:00",
+   "ultima_publicacion": "2026-12-01T19:40:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Meta fija en US$ 299 el precio de Muse Charm, su colgante con inteligencia artificial",
+     "enlace": "https://www.latercera.com/pulso/noticia/meta-fija-en-us-299-el-precio-de-muse-charm-su-colgante-con-inteligencia-artificial",
+     "publicada": "2026-12-01T19:40:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "5415def6c1db68f6",
+   "titulo": "Huelga de transportistas en Bolivia: ¿puede el Gobierno alcanzar un acuerdo con manifestantes?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T19:36:18+00:00",
+   "ultima_publicacion": "2026-12-01T19:36:18+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Huelga de transportistas en Bolivia: ¿puede el Gobierno alcanzar un acuerdo con manifestantes?",
+     "enlace": "https://www.france24.com/es/video/20261201-huelga-de-transportistas-en-bolivia-puede-el-gobierno-alcanzar-un-acuerdo-con-manifestantes",
+     "publicada": "2026-12-01T19:36:18+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "39532dd82f6c26f8",
+   "titulo": "Bolivia vuelve a las calles por la crisis de combustible en el país",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T19:33:59+00:00",
+   "ultima_publicacion": "2026-12-01T19:33:59+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Bolivia vuelve a las calles por la crisis de combustible en el país",
+     "enlace": "https://www.france24.com/es/video/20261201-bolivia-vuelve-a-las-calles-por-la-crisis-de-combustible-en-el-pa%C3%ADs-1",
+     "publicada": "2026-12-01T19:33:59+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a3fdf14c703b46f0",
+   "titulo": "Segunda Sala del Tribunal de Disciplina ratificó desafiliación de Santiago City",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T19:27:07+00:00",
+   "ultima_publicacion": "2026-12-01T19:27:07+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Segunda Sala del Tribunal de Disciplina ratificó desafiliación de Santiago City",
+     "enlace": "https://www.lanacion.cl/segunda-sala-del-tribunal-de-disciplina-ratifico-desafiliacion-de-santiago-city",
+     "publicada": "2026-12-01T19:27:07+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "746ae920683ce211",
+   "titulo": "Informe desde Santiago: Rabat logra evitar juicio político",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T19:10:46+00:00",
+   "ultima_publicacion": "2026-12-01T19:10:46+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Informe desde Santiago: Rabat logra evitar juicio político",
+     "enlace": "https://www.france24.com/es/video/20261201-informe-desde-santiago-rabat-logra-evitar-juicio-pol%C3%ADtico",
+     "publicada": "2026-12-01T19:10:46+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "0d163d22541907b3",
+   "titulo": "Muere carabinero que resultó gravemente herido tras choque con camión robado en Lampa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T18:54:19+00:00",
+   "ultima_publicacion": "2026-12-01T18:54:19+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "Muere carabinero que resultó gravemente herido tras choque con camión robado en Lampa",
+     "enlace": "https://www.lanacion.cl/muere-carabinero-que-resulto-gravemente-herido-tras-choque-con-camion-robado-en-lampa",
+     "publicada": "2026-12-01T18:54:19+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d133f8352e88e107",
+   "titulo": "Desde el terreno y desde París, France 24 sigue de cerca a Irán desde hace veinte años",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T18:42:54+00:00",
+   "ultima_publicacion": "2026-12-01T18:42:54+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Desde el terreno y desde París, France 24 sigue de cerca a Irán desde hace veinte años",
+     "enlace": "https://www.france24.com/es/francia/20261201-desde-el-terreno-y-desde-par%C3%ADs-france-24-sigue-de-cerca-a-ir%C3%A1n-desde-hace-veinte-a%C3%B1os",
+     "publicada": "2026-12-01T18:42:54+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a30fb7e3b8651ca0",
+   "titulo": "Quiroz apunta al largo plazo tras caída del Imacec y baja aprobación: “Estamos cruzando un puente por un río complejo”",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T18:06:10+00:00",
+   "ultima_publicacion": "2026-12-01T18:06:10+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Quiroz apunta al largo plazo tras caída del Imacec y baja aprobación: “Estamos cruzando un puente por un río complejo”",
+     "enlace": "https://www.latercera.com/pulso/noticia/quiroz-apunta-al-largo-plazo-tras-caida-del-imacec-y-baja-aprobacion-estamos-cruzando-un-puente-por-un-rio-complejo",
+     "publicada": "2026-12-01T18:06:10+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "1b3181d89dd7dfa9",
+   "titulo": "VIDEO: Una gran bola de fuego ilumina el cielo de varias regiones de Siberia y sorprende a sus habitantes",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T17:57:52+00:00",
+   "ultima_publicacion": "2026-12-01T17:57:52+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "VIDEO: Una gran bola de fuego ilumina el cielo de varias regiones de Siberia y sorprende a sus habitantes",
+     "enlace": "https://www.lanacion.cl/video-una-gran-bola-de-fuego-ilumina-el-cielo-de-varias-regiones-de-siberia-y-sorprende-a-sus-habitantes",
+     "publicada": "2026-12-01T17:57:52+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "0a35f2707ebe9616",
+   "titulo": "“El lugar menos tóxico donde he trabajado”: Doctora Cordero se despide de “Zona de Estrellas” tras casi tres meses",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T17:28:33+00:00",
+   "ultima_publicacion": "2026-12-01T17:28:33+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Nación (Chile)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Nación (Chile)",
+     "titulo": "“El lugar menos tóxico donde he trabajado”: Doctora Cordero se despide de “Zona de Estrellas” tras casi tres meses",
+     "enlace": "https://www.lanacion.cl/el-lugar-menos-toxico-donde-he-trabajado-doctora-cordero-se-despide-de-zona-de-estrellas-tras-casi-tres-meses",
+     "publicada": "2026-12-01T17:28:33+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "8f46f87bc4ee5c49",
+   "titulo": "Extremistas israelíes incendian dos iglesias cristianas en Cisjordania, según testigos de lo ocurrido",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T17:10:56+00:00",
+   "ultima_publicacion": "2026-12-01T17:10:56+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Extremistas israelíes incendian dos iglesias cristianas en Cisjordania, según testigos de lo ocurrido",
+     "enlace": "https://www.bbc.com/mundo/articles/c6pw4krlpylpo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T17:10:56+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "79e1ddbad1a1f7ba",
+   "titulo": "Marcel interpela al gobierno para que explique qué pasa con la economía tras un “casi catastrófico” Imacec",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T16:47:20+00:00",
+   "ultima_publicacion": "2026-12-01T16:47:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Marcel interpela al gobierno para que explique qué pasa con la economía tras un “casi catastrófico” Imacec",
+     "enlace": "https://www.latercera.com/pulso/noticia/marcel-interpela-al-gobierno-para-que-explique-que-pasa-con-la-economia-tras-un-casi-catastrofico-imacec",
+     "publicada": "2026-12-01T16:47:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "65820e29915b7e6a",
+   "titulo": "\"Mi familia fue asesinada en Ucrania. Mi madre culpa a las tropas de Zelensky. La verdad es más complicada\"",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T16:35:23+00:00",
+   "ultima_publicacion": "2026-12-01T16:35:23+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "\"Mi familia fue asesinada en Ucrania. Mi madre culpa a las tropas de Zelensky. La verdad es más complicada\"",
+     "enlace": "https://www.bbc.com/mundo/articles/cmglrz554z0ko?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T16:35:23+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f066d07519bd5c38",
+   "titulo": "Por primera vez en una década, más venezolanos regresan a su país de los que emigran, según la OIM",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T16:21:21+00:00",
+   "ultima_publicacion": "2026-12-01T16:21:21+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Por primera vez en una década, más venezolanos regresan a su país de los que emigran, según la OIM",
+     "enlace": "https://www.bbc.com/mundo/articles/c95y1j5jn415o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T16:21:21+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b748c3996bf75a37",
+   "titulo": "Gobierno compromete aporte de capital extraordinario por hasta US$ 3 millones para TVN",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T16:20:50+00:00",
+   "ultima_publicacion": "2026-12-01T16:20:50+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Gobierno compromete aporte de capital extraordinario por hasta US$ 3 millones para TVN",
+     "enlace": "https://www.latercera.com/pulso/noticia/gobierno-compromete-aporte-de-capital-extraordinario-por-hasta-us-3-millones-para-tvn",
+     "publicada": "2026-12-01T16:20:50+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "1d3500df39fb9faf",
+   "titulo": "Costo fiscal de la ley de reajuste para el sector público supera los US$1.400 millones",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T16:18:59+00:00",
+   "ultima_publicacion": "2026-12-01T16:18:59+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Costo fiscal de la ley de reajuste para el sector público supera los US$1.400 millones",
+     "enlace": "https://www.latercera.com/pulso/noticia/costo-fiscal-de-la-ley-de-reajuste-para-el-sector-publico-supera-los-us1400-millones",
+     "publicada": "2026-12-01T16:18:59+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a879c9767ed5185e",
+   "titulo": "Vehículos electrificados tuvieron la mayor alza en los permisos de circulación de 2025",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T16:04:28+00:00",
+   "ultima_publicacion": "2026-12-01T16:04:28+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Vehículos electrificados tuvieron la mayor alza en los permisos de circulación de 2025",
+     "enlace": "https://www.latercera.com/pulso/noticia/vehiculos-electrificados-tuvieron-la-mayor-alza-en-los-permisos-de-circulacion-de-2025",
+     "publicada": "2026-12-01T16:04:28+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c53624385e6e528a",
+   "titulo": "La ONU acusa a Israel de crímenes de guerra en Líbano; colonos atacan iglesias cristianas palestinas",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T16:02:20+00:00",
+   "ultima_publicacion": "2026-12-01T16:02:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "La ONU acusa a Israel de crímenes de guerra en Líbano; colonos atacan iglesias cristianas palestinas",
+     "enlace": "https://www.france24.com/es/video/20261201-la-onu-acusa-a-israel-de-cr%C3%ADmenes-de-guerra-en-l%C3%ADbano-colonos-atacan-iglesias-cristianas-palestinas",
+     "publicada": "2026-12-01T16:02:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a58e04a3e8c9ef4e",
+   "titulo": "Informe desde Beijing: Kim Jong-Un es recibido en China para su primera visita de Estado",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T15:59:40+00:00",
+   "ultima_publicacion": "2026-12-01T15:59:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "Informe desde Beijing: Kim Jong-Un es recibido en China para su primera visita de Estado",
+     "enlace": "https://www.france24.com/es/video/20261201-informe-desde-beijing-kim-jong-un-es-recibido-en-china-para-su-primera-visita-de-estado",
+     "publicada": "2026-12-01T15:59:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "8deaa325b7c03df2",
+   "titulo": "¿Cuál es el balance del ébola a más de medio año del brote?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T15:53:01+00:00",
+   "ultima_publicacion": "2026-12-01T15:53:01+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "France 24 Español"
+   ],
+   "enlaces": [
+    {
+     "fuente": "France 24 Español",
+     "titulo": "¿Cuál es el balance del ébola a más de medio año del brote?",
+     "enlace": "https://www.france24.com/es/programas/%C3%A1frica-7-d%C3%ADas/20261201-cu%C3%A1l-es-el-balance-del-%C3%A9bola-a-m%C3%A1s-de-medio-a%C3%B1o-del-brote",
+     "publicada": "2026-12-01T15:53:01+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "7a09c8f67b086ff2",
+   "titulo": "Por qué el \"estado de flujo\" podría ser la clave de la felicidad (y cómo conseguirlo)",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T15:52:00+00:00",
+   "ultima_publicacion": "2026-12-01T15:52:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Por qué el \"estado de flujo\" podría ser la clave de la felicidad (y cómo conseguirlo)",
+     "enlace": "https://www.bbc.com/mundo/articles/cv2d9r8dg1lwo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T15:52:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "133e15a85d2cfbf7",
+   "titulo": "Trump estaría evaluando que el gobierno de EE.UU. entre a la propiedad de Nvidia",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T15:30:24+00:00",
+   "ultima_publicacion": "2026-12-01T15:30:24+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Trump estaría evaluando que el gobierno de EE.UU. entre a la propiedad de Nvidia",
+     "enlace": "https://www.latercera.com/pulso/noticia/trump-estaria-evaluando-que-el-gobierno-de-eeuu-entre-a-la-propiedad-de-nvidia",
+     "publicada": "2026-12-01T15:30:24+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "80bbb8d1f5a0a026",
+   "titulo": "Imacec: economía chilena completa racha de ocho meses de caída e iguala a los años de crisis global",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T15:24:37+00:00",
+   "ultima_publicacion": "2026-12-01T15:24:37+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Imacec: economía chilena completa racha de ocho meses de caída e iguala a los años de crisis global",
+     "enlace": "https://www.latercera.com/pulso/noticia/economia-chilena-completa-racha-de-ocho-meses-de-caida-e-iguala-a-los-anos-de-crisis-global",
+     "publicada": "2026-12-01T15:24:37+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f1ce60ec9ce92bbb",
+   "titulo": "Presupuesto de la CMF, Fonavi y bordes para acciones con voto múltiple: las indicaciones del gobierno en MK4",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T15:19:06+00:00",
+   "ultima_publicacion": "2026-12-01T15:19:06+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Presupuesto de la CMF, Fonavi y bordes para acciones con voto múltiple: las indicaciones del gobierno en MK4",
+     "enlace": "https://www.latercera.com/pulso/noticia/pesupuesto-de-la-cmf-fonavi-y-bordes-para-acciones-con-voto-multiple-las-indicaciones-del-gobierno-en-mk4",
+     "publicada": "2026-12-01T15:19:06+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cc4bb3efcbc51305",
+   "titulo": "Fallo inédito por anuncios en Google Ads: Corte Suprema condena a firma por usar el nombre de su competidora en avisos",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:58:59+00:00",
+   "ultima_publicacion": "2026-12-01T14:58:59+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Fallo inédito por anuncios en Google Ads: Corte Suprema condena a firma por usar el nombre de su competidora en avisos",
+     "enlace": "https://www.latercera.com/pulso/noticia/fallo-inedito-por-anuncios-en-google-ads-corte-suprema-condena-a-firma-por-usar-el-nombre-de-su-competidora-en-avisos",
+     "publicada": "2026-12-01T14:58:59+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cf570393690d71d8",
+   "titulo": "MOP proyecta que todas las obras priorizadas estén en construcción el primer semestre del 2027",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:58:20+00:00",
+   "ultima_publicacion": "2026-12-01T14:58:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "MOP proyecta que todas las obras priorizadas estén en construcción el primer semestre del 2027",
+     "enlace": "https://www.latercera.com/pulso/noticia/mop-proyecta-que-todas-las-obras-priorizadas-esten-en-construccion-el-primer-semestre-del-2027",
+     "publicada": "2026-12-01T14:58:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "461a11c92043037e",
+   "titulo": "Los dolores y oportunidades para los inversionistas en Magallanes, bajo seis miradas",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:52:51+00:00",
+   "ultima_publicacion": "2026-12-01T14:52:51+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Los dolores y oportunidades para los inversionistas en Magallanes, bajo seis miradas",
+     "enlace": "https://www.latercera.com/pulso/noticia/los-dolores-y-oportunidades-para-los-inversionistas-en-magallanes-bajo-seis-miradas",
+     "publicada": "2026-12-01T14:52:51+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "337915c12c8f4639",
+   "titulo": "Proyecto minero Vicuña podría ser la “demanda ancla” de nueva infraestructura hídrica en la Región de Atacama",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:45:34+00:00",
+   "ultima_publicacion": "2026-12-01T14:45:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Proyecto minero Vicuña podría ser la “demanda ancla” de nueva infraestructura hídrica en la Región de Atacama",
+     "enlace": "https://www.latercera.com/pulso/noticia/proyecto-minero-vicuna-podria-ser-la-demanda-ancla-de-nueva-infraestructura-hidrica-en-la-region-de-atacama",
+     "publicada": "2026-12-01T14:45:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "83efa00be548b231",
+   "titulo": "Banmédica y Vida Tres regresan a la Asociación de Isapres después de tres años fuera del gremio",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:45:15+00:00",
+   "ultima_publicacion": "2026-12-01T14:45:15+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Banmédica y Vida Tres regresan a la Asociación de Isapres después de tres años fuera del gremio",
+     "enlace": "https://www.latercera.com/pulso/noticia/banmedica-y-vida-tres-regresan-a-la-asociacion-de-isapres-despues-de-tres-anos-fuera-del-gremio",
+     "publicada": "2026-12-01T14:45:15+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "018dfd8d1bd67550",
+   "titulo": "Cuántos proyectos mineros llegarán a operar",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T14:00:00+00:00",
+   "ultima_publicacion": "2026-12-01T14:00:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Cuántos proyectos mineros llegarán a operar",
+     "enlace": "https://www.latercera.com/opinion/noticia/cuantos-proyectos-mineros-llegaran-a-operar",
+     "publicada": "2026-12-01T14:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "0e90a7c3c92b5e1f",
+   "titulo": "\"Negarle la entrada a Francesca Albanese rompe de manera radical con la tradición de acogida que ha tenido Costa Rica\": Laura Chinchilla",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T13:39:25+00:00",
+   "ultima_publicacion": "2026-12-01T13:39:25+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "\"Negarle la entrada a Francesca Albanese rompe de manera radical con la tradición de acogida que ha tenido Costa Rica\": Laura Chinchilla",
+     "enlace": "https://www.bbc.com/mundo/articles/cke8967ddjdeo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T13:39:25+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "682b2402e43e871c",
+   "titulo": "Guatemala destituye a 144 policías en medio del escándalo por el asesinato del exfiscal anticorrupción Solórzano Foppa",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T13:30:29+00:00",
+   "ultima_publicacion": "2026-12-01T13:30:29+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Guatemala destituye a 144 policías en medio del escándalo por el asesinato del exfiscal anticorrupción Solórzano Foppa",
+     "enlace": "https://www.bbc.com/mundo/articles/cqj9myj09e3ro?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T13:30:29+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "dba080a6d662e9a0",
+   "titulo": "¿Qué consecuencias puede tener en el resto de Europa el resultado de las elecciones en España?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T12:52:35+00:00",
+   "ultima_publicacion": "2026-12-01T12:52:35+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "¿Qué consecuencias puede tener en el resto de Europa el resultado de las elecciones en España?",
+     "enlace": "https://www.bbc.com/mundo/articles/cm1dvz7qk7k4o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T12:52:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "bdad107cd7f466ae",
+   "titulo": "\"Fue aterrador, no sabía si mis hijos estaban heridos\": la cantante Rihanna habla por primera vez sobre el ataque a tiros contra su casa en Los Ángeles",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T12:22:30+00:00",
+   "ultima_publicacion": "2026-12-01T12:22:30+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "\"Fue aterrador, no sabía si mis hijos estaban heridos\": la cantante Rihanna habla por primera vez sobre el ataque a tiros contra su casa en Los Ángeles",
+     "enlace": "https://www.bbc.com/mundo/articles/ck4gn5l77q52o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T12:22:30+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "fdef426c10e2df3d",
+   "titulo": "La economía no encuentra piso y el Imacec anota caída de 1,7% en octubre, mucho peor a lo que esperaban los expertos",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T11:43:20+00:00",
+   "ultima_publicacion": "2026-12-01T11:43:20+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "La economía no encuentra piso y el Imacec anota caída de 1,7% en octubre, mucho peor a lo que esperaban los expertos",
+     "enlace": "https://www.latercera.com/pulso/noticia/imacec-cae-1-coma-7-por-ciento-en-octubre",
+     "publicada": "2026-12-01T11:43:20+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2950e91e758aaaa5",
+   "titulo": "Encuesta CEP revela fuerte deterioro de la percepción económica y ministro Quiroz es el personaje político con la peor evaluación",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-01T11:33:03+00:00",
+   "ultima_publicacion": "2026-12-01T11:33:03+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Encuesta CEP revela fuerte deterioro de la percepción económica y ministro Quiroz es el personaje político con la peor evaluación",
+     "enlace": "https://www.latercera.com/pulso/noticia/encuesta-cep-deterioro-percepcion-economia-empleo-tercera-prioridad",
+     "publicada": "2026-12-01T11:33:03+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b7eb32abdee38fd8",
+   "titulo": "\"Pensamos que el VIH es una epidemia del pasado y por eso bajamos la guardia\": por qué aumentan las nuevas infecciones del virus en América Latina",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T11:27:14+00:00",
+   "ultima_publicacion": "2026-12-01T11:27:14+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "\"Pensamos que el VIH es una epidemia del pasado y por eso bajamos la guardia\": por qué aumentan las nuevas infecciones del virus en América Latina",
+     "enlace": "https://www.bbc.com/mundo/articles/ck987ley4vd0o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T11:27:14+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a504566ccbb473d7",
+   "titulo": "La niña de 6 años que parece una anciana de 80 y sueña con ser médica",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T10:49:37+00:00",
+   "ultima_publicacion": "2026-12-01T10:49:37+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "La niña de 6 años que parece una anciana de 80 y sueña con ser médica",
+     "enlace": "https://www.bbc.com/mundo/articles/c9gklzpy4ygmo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T10:49:37+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c57fbe536cb71830",
+   "titulo": "Después del 29N español: la izquierda frente al desafío de la migración",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-12-01T08:19:01+00:00",
+   "ultima_publicacion": "2026-12-01T08:19:01+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Después del 29N español: la izquierda frente al desafío de la migración",
+     "enlace": "https://www.ciperchile.cl/2026/12/01/despues-del-29n-espanol-la-izquierda-frente-al-desafio-de-la-migracion",
+     "publicada": "2026-12-01T08:19:01+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c4f403b10d1d17f1",
+   "titulo": "Qué es la remigración, la polémica propuesta de Vox en España que gana terreno en Europa y que plantea la expulsión de millones de personas",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T05:02:40+00:00",
+   "ultima_publicacion": "2026-12-01T05:02:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Qué es la remigración, la polémica propuesta de Vox en España que gana terreno en Europa y que plantea la expulsión de millones de personas",
+     "enlace": "https://www.bbc.com/mundo/articles/cq23j17yg820o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T05:02:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d994a440cbc8ea3b",
+   "titulo": "\"He estado en terapia durante la mayor parte de mi vida adulta\": Pedro Pascal habla sobre el duelo por la muerte de su madre",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T01:49:00+00:00",
+   "ultima_publicacion": "2026-12-01T01:49:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "\"He estado en terapia durante la mayor parte de mi vida adulta\": Pedro Pascal habla sobre el duelo por la muerte de su madre",
+     "enlace": "https://www.bbc.com/mundo/articles/c6jd70gm8xg8o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T01:49:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "744869a97ea1ba57",
+   "titulo": "La maravilla de la naturaleza creada por el impacto de un meteorito gigante en Canadá",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-12-01T00:54:11+00:00",
+   "ultima_publicacion": "2026-12-01T00:54:11+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "La maravilla de la naturaleza creada por el impacto de un meteorito gigante en Canadá",
+     "enlace": "https://www.bbc.com/mundo/articles/cwvg27rm3ez8o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-12-01T00:54:11+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "afc48f3cd923cc91",
+   "titulo": "¿Sobre o bajo la línea?: la contabilidad fiscal se abre como nuevo flanco en discusión del Fonavi",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:43:10+00:00",
+   "ultima_publicacion": "2026-11-30T23:43:10+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "¿Sobre o bajo la línea?: la contabilidad fiscal se abre como nuevo flanco en discusión del Fonavi",
+     "enlace": "https://www.latercera.com/pulso/noticia/sobre-o-bajo-la-linea-la-contabilidad-fiscal-se-abre-como-nuevo-flanco-en-discusion-del-fonavi",
+     "publicada": "2026-11-30T23:43:10+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3c56db8735d516ef",
+   "titulo": "Cámara Nacional de Comercio vota cambio de estatutos que permitiría tercer mandato de José Pakomio y se desatan críticas",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:42:17+00:00",
+   "ultima_publicacion": "2026-11-30T23:42:17+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Cámara Nacional de Comercio vota cambio de estatutos que permitiría tercer mandato de José Pakomio y se desatan críticas",
+     "enlace": "https://www.latercera.com/pulso/noticia/camara-nacional-de-comercio-vota-cambio-de-estatutos-que-permitiria-tercer-mandato-de-jose-pakomio-y-se-desatan-criticas",
+     "publicada": "2026-11-30T23:42:17+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "166b406c5392267d",
+   "titulo": "Gasto público se acelera en octubre e ingresos de la minería privada suben 60% por precios del cobre y royalty",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:40:00+00:00",
+   "ultima_publicacion": "2026-11-30T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Gasto público se acelera en octubre e ingresos de la minería privada suben 60% por precios del cobre y royalty",
+     "enlace": "https://www.latercera.com/pulso/noticia/gasto-publico-se-acelera-en-octubre-e-ingresos-de-la-mineria-privada-suben-60-por-precios-del-cobre-y-royalty",
+     "publicada": "2026-11-30T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d638c3e4d2400852",
+   "titulo": "Fisco derrota a productora de boro: Tribunal ambiental sentencia a Quiborax a restaurar daños causados en el salar de Surire",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:40:00+00:00",
+   "ultima_publicacion": "2026-11-30T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Fisco derrota a productora de boro: Tribunal ambiental sentencia a Quiborax a restaurar daños causados en el salar de Surire",
+     "enlace": "https://www.latercera.com/pulso/noticia/fisco-derrota-a-productora-de-boro-tribunal-ambiental-sentencia-a-quiborax-a-restaurar-danos-causados-en-el-salar-de-surire",
+     "publicada": "2026-11-30T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "7733b68bea1b9991",
+   "titulo": "Ganancias de empresas que reportan a la CMF superaron los US$23.000 millones a septiembre",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:40:00+00:00",
+   "ultima_publicacion": "2026-11-30T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Ganancias de empresas que reportan a la CMF superaron los US$23.000 millones a septiembre",
+     "enlace": "https://www.latercera.com/pulso/noticia/ganancias-de-empresas-que-reportan-a-la-cmf-superaron-los-us23000-millones-a-septiembre",
+     "publicada": "2026-11-30T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "21f30e3e52f9648c",
+   "titulo": "Comité de Ministros rechaza reclamaciones contra proyecto de tierras de raras en Penco",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T23:40:00+00:00",
+   "ultima_publicacion": "2026-11-30T23:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Comité de Ministros rechaza reclamaciones contra proyecto de tierras de raras en Penco",
+     "enlace": "https://www.latercera.com/pulso/noticia/comite-de-ministros-rechaza-reclamaciones-contra-proyecto-de-tierras-de-raras-en-penco",
+     "publicada": "2026-11-30T23:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "7935f6b5ac154fa6",
+   "titulo": "Diputados rechazan AC contra Rabat; Gendarmería ha incautado en 2026 más de 20 mil celulares en las cárceles, y reinauguración del Hospital del Salvador sufre nueva postergación hasta el próximo año",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-30T23:06:06+00:00",
+   "ultima_publicacion": "2026-11-30T23:06:06+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Diputados rechazan AC contra Rabat; Gendarmería ha incautado en 2026 más de 20 mil celulares en las cárceles, y reinauguración del Hospital del Salvador sufre nueva postergación hasta el próximo año",
+     "enlace": "https://www.ciperchile.cl/2026/11/30/radar-30-11-26",
+     "publicada": "2026-11-30T23:06:06+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "284c8a39dee6c0da",
+   "titulo": "Cuándo tendrá España un nuevo presidente y otras fechas clave tras las elecciones generales",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T22:27:06+00:00",
+   "ultima_publicacion": "2026-11-30T22:27:06+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Cuándo tendrá España un nuevo presidente y otras fechas clave tras las elecciones generales",
+     "enlace": "https://www.bbc.com/mundo/articles/ck8794lwld28o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T22:27:06+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9055e0f53a384b49",
+   "titulo": "Bolsa de Santiago extiende su avance y anota su mejor desempeño mensual desde enero",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T20:35:15+00:00",
+   "ultima_publicacion": "2026-11-30T20:35:15+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Bolsa de Santiago extiende su avance y anota su mejor desempeño mensual desde enero",
+     "enlace": "https://www.latercera.com/pulso/noticia/bolsa-de-santiago-extiende-su-avance-y-cierra-noviembre-con-alza-de-6",
+     "publicada": "2026-11-30T20:35:15+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "75f8182e89c2ad94",
+   "titulo": "Concesionario cierra financiamiento para ampliar aeropuertos de Antofagasta y Atacama",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T19:44:21+00:00",
+   "ultima_publicacion": "2026-11-30T19:44:21+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Concesionario cierra financiamiento para ampliar aeropuertos de Antofagasta y Atacama",
+     "enlace": "https://www.latercera.com/pulso/noticia/concesionario-cierra-financiamiento-para-ampliar-aeropuertos-de-antofagasta-y-atacama-por-2959-millones",
+     "publicada": "2026-11-30T19:44:21+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "effa542d1535e6cd",
+   "titulo": "Asmar destaca el impacto de elevar las compras locales en construcción naval para impulsar la economía",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T18:49:51+00:00",
+   "ultima_publicacion": "2026-11-30T18:49:51+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Asmar destaca el impacto de elevar las compras locales en construcción naval para impulsar la economía",
+     "enlace": "https://www.latercera.com/pulso/noticia/asmar-destaca-el-impacto-de-elevar-las-compras-locales-en-construccion-naval-para-impulsar-la-economia",
+     "publicada": "2026-11-30T18:49:51+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "95b39a23f5534f0a",
+   "titulo": "Los 14 atletas franceses detenidos en Chile por la presunta profanación de un sitio arqueológico",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T17:56:51+00:00",
+   "ultima_publicacion": "2026-11-30T17:56:51+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Los 14 atletas franceses detenidos en Chile por la presunta profanación de un sitio arqueológico",
+     "enlace": "https://www.bbc.com/mundo/articles/cmgj3dnw3zyjo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T17:56:51+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d8c4e485d3dbf3dc",
+   "titulo": "Después del triunfo amargo, la esperanza",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-30T17:28:04+00:00",
+   "ultima_publicacion": "2026-11-30T17:28:04+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Después del triunfo amargo, la esperanza",
+     "enlace": "https://www.ciperchile.cl/2026/11/30/despues-del-triunfo-amargo-la-esperanza",
+     "publicada": "2026-11-30T17:28:04+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2170286eadcd1c75",
+   "titulo": "España: el triunfo de las derechas y la clausura del futuro",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-30T17:22:13+00:00",
+   "ultima_publicacion": "2026-11-30T17:22:13+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "España: el triunfo de las derechas y la clausura del futuro",
+     "enlace": "https://www.ciperchile.cl/2026/11/30/espana-el-triunfo-de-las-derechas-y-la-clausura-del-futuro",
+     "publicada": "2026-11-30T17:22:13+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "78eda9dee028384b",
+   "titulo": "José Pakomio por próximo Imacec: “yo quiero ser positivo”",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T17:18:00+00:00",
+   "ultima_publicacion": "2026-11-30T17:18:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "José Pakomio por próximo Imacec: “yo quiero ser positivo”",
+     "enlace": "https://www.latercera.com/pulso/noticia/jose-pakomio-por-proximo-imacec-yo-quiero-ser-positivo",
+     "publicada": "2026-11-30T17:18:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "fd7769dd2632e4ee",
+   "titulo": "Quiénes son los grandes ganadores y los perdedores de las elecciones en España",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T16:35:04+00:00",
+   "ultima_publicacion": "2026-11-30T16:35:04+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Quiénes son los grandes ganadores y los perdedores de las elecciones en España",
+     "enlace": "https://www.bbc.com/mundo/articles/ckjwj99ewqvjo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T16:35:04+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "70838f5617b09fd6",
+   "titulo": "Accionistas de Entel aprueban la venta de la filial peruana a Millicom",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T15:49:34+00:00",
+   "ultima_publicacion": "2026-11-30T15:49:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Accionistas de Entel aprueban la venta de la filial peruana a Millicom",
+     "enlace": "https://www.latercera.com/pulso/noticia/accionistas-de-entel-aprueban-la-venta-de-la-filial-peruana-a-millicom",
+     "publicada": "2026-11-30T15:49:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "6db217df13abdf83",
+   "titulo": "ENAP inicia búsqueda de nuevo gerente general tras salida de Julio Friedmann",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T15:39:43+00:00",
+   "ultima_publicacion": "2026-11-30T15:39:43+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "ENAP inicia búsqueda de nuevo gerente general tras salida de Julio Friedmann",
+     "enlace": "https://www.latercera.com/pulso/noticia/enap-inicia-busqueda-de-nuevo-gerente-general-tras-salida-de-julio-friedmann",
+     "publicada": "2026-11-30T15:39:43+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "af6ad1f7a1cca00e",
+   "titulo": "Ganancias de ILC suben 25% a septiembre gracias al segmento bancario y expansión del sector salud",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T15:09:05+00:00",
+   "ultima_publicacion": "2026-11-30T15:09:05+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Ganancias de ILC suben 25% a septiembre gracias al segmento bancario y expansión del sector salud",
+     "enlace": "https://www.latercera.com/pulso/noticia/ganancias-de-ilc-suben-25-a-septiembre-gracias-al-segmento-bancario-y-expansion-del-sector-salud",
+     "publicada": "2026-11-30T15:09:05+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2e9f744d7767c5f6",
+   "titulo": "Tras magras cifras sectoriales, economistas anticipan otra caída del Imacec de octubre",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T15:07:29+00:00",
+   "ultima_publicacion": "2026-11-30T15:07:29+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Tras magras cifras sectoriales, economistas anticipan otra caída del Imacec de octubre",
+     "enlace": "https://www.latercera.com/pulso/noticia/tras-magras-cifras-sectoriales-economistas-anticipan-otra-fuerte-caida-del-imacec",
+     "publicada": "2026-11-30T15:07:29+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f05f5f2623ceeaa7",
+   "titulo": "“Mini Enade” austral: autoridades y líderes empresariales piden mayor compromiso del Estado con Magallanes",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:58:08+00:00",
+   "ultima_publicacion": "2026-11-30T14:58:08+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "“Mini Enade” austral: autoridades y líderes empresariales piden mayor compromiso del Estado con Magallanes",
+     "enlace": "https://www.latercera.com/pulso/noticia/mini-enade-austral-autoridades-y-lideres-empresariales-piden-mayor-compromiso-del-estado-con-magallanes",
+     "publicada": "2026-11-30T14:58:08+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "4890f35d53da6c8d",
+   "titulo": "“Arrepentimiento y justificación”: el seguimiento de Gendarmería a la condena de Francisco Frei por fraude a su hermano",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:49:38+00:00",
+   "ultima_publicacion": "2026-11-30T14:49:38+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "“Arrepentimiento y justificación”: el seguimiento de Gendarmería a la condena de Francisco Frei por fraude a su hermano",
+     "enlace": "https://www.latercera.com/pulso/noticia/arrepentimiento-y-justificacion-el-seguimiento-de-gendarmeria-a-la-condena-de-francisco-frei-por-fraude-a-su-hermano",
+     "publicada": "2026-11-30T14:49:38+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "59aaa6d01e77e942",
+   "titulo": "¿Está la robótica minera ante su ChatGPT moment?",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:47:40+00:00",
+   "ultima_publicacion": "2026-11-30T14:47:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "¿Está la robótica minera ante su ChatGPT moment?",
+     "enlace": "https://www.latercera.com/opinion/noticia/esta-la-robotica-minera-ante-su-chatgpt-moment",
+     "publicada": "2026-11-30T14:47:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b9e0b5e4eca386a0",
+   "titulo": "Oxxo Chile alista un sistema propio para pago de servicios y proyecta abrir hasta 30 locales nuevos en 2027",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:47:34+00:00",
+   "ultima_publicacion": "2026-11-30T14:47:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Oxxo Chile alista un sistema propio para pago de servicios y proyecta abrir hasta 30 locales nuevos en 2027",
+     "enlace": "https://www.latercera.com/pulso/noticia/oxxo-chile-alista-un-sistema-propio-para-pago-de-servicios-y-proyecta-abrir-hasta-30-locales-nuevos-en-2027",
+     "publicada": "2026-11-30T14:47:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cc8b450312862bd9",
+   "titulo": "Banco Bice acuerda nuevo convenio colectivo con sus trabajadores: incluye bono de término de negociación por $6 millones",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:45:34+00:00",
+   "ultima_publicacion": "2026-11-30T14:45:34+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Banco Bice acuerda nuevo convenio colectivo con sus trabajadores: incluye bono de término de negociación por $6 millones",
+     "enlace": "https://www.latercera.com/pulso/noticia/banco-bice-acuerda-nuevo-convenio-colectivo-con-sus-trabajadores-incluye-bono-de-termino-de-negociacion-por-6-millones",
+     "publicada": "2026-11-30T14:45:34+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c1b978cfa1fa21e2",
+   "titulo": "Aurelio Montes del Campo: “La baja de consumo de vino en el mundo es porque no hay plata”",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:40:00+00:00",
+   "ultima_publicacion": "2026-11-30T14:40:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Aurelio Montes del Campo: “La baja de consumo de vino en el mundo es porque no hay plata”",
+     "enlace": "https://www.latercera.com/pulso/noticia/aurelio-montes-del-campo-la-baja-de-consumo-de-vino-en-el-mundo-es-porque-no-hay-plata",
+     "publicada": "2026-11-30T14:40:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "0953ea6013926475",
+   "titulo": "Chilevisión reduce sus pérdidas al tercer trimestre y reporta alza en sus ingresos",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:27:55+00:00",
+   "ultima_publicacion": "2026-11-30T14:27:55+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Chilevisión reduce sus pérdidas al tercer trimestre y reporta alza en sus ingresos",
+     "enlace": "https://www.latercera.com/pulso/noticia/chilevision-reduce-sus-perdidas-al-tercer-trimestre-y-reporta-alza-en-sus-ingresos",
+     "publicada": "2026-11-30T14:27:55+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "866fb3b35b61affd",
+   "titulo": "Antonio Walker queda con vía libre para presidir la CPC tras retiro de Richard von Appen",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:25:03+00:00",
+   "ultima_publicacion": "2026-11-30T14:25:03+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Antonio Walker queda con vía libre para presidir la CPC tras retiro de Richard von Appen",
+     "enlace": "https://www.latercera.com/pulso/noticia/richard-von-appen-se-baja-de-la-carrera-por-la-cpc-y-antonio-walker-queda-como-unico-candidato",
+     "publicada": "2026-11-30T14:25:03+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "98884ba52a932031",
+   "titulo": "Ecoterra: La startup pionera en gallinas de libre pastoreo que hoy factura US$5 millones anuales",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T14:07:28+00:00",
+   "ultima_publicacion": "2026-11-30T14:07:28+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Ecoterra: La startup pionera en gallinas de libre pastoreo que hoy factura US$5 millones anuales",
+     "enlace": "https://www.latercera.com/emprendimiento/noticia/ecoterra-la-startup-pionera-en-gallinas-de-libre-pastoreo-que-hoy-factura-us5-millones-anuales",
+     "publicada": "2026-11-30T14:07:28+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d9b370b7d1855a21",
+   "titulo": "El dólar cerró al alza por sexto mes consecutivo, con su mayor salto en ocho meses",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T13:51:05+00:00",
+   "ultima_publicacion": "2026-11-30T13:51:05+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "El dólar cerró al alza por sexto mes consecutivo, con su mayor salto en ocho meses",
+     "enlace": "https://www.latercera.com/pulso/noticia/el-valor-del-dolar-en-chile-el-30-de-noviembre-de-2026",
+     "publicada": "2026-11-30T13:51:05+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "e649fc9420af5562",
+   "titulo": "Los gráficos que muestran la magnitud de la victoria de la derecha en las elecciones en España",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T13:23:41+00:00",
+   "ultima_publicacion": "2026-11-30T13:23:41+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Los gráficos que muestran la magnitud de la victoria de la derecha en las elecciones en España",
+     "enlace": "https://www.bbc.com/mundo/articles/cmvg2vje348qo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T13:23:41+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b9cf71a953540c46",
+   "titulo": "La actividad del comercio cae arrastrada por desempeño del segmento al por mayor",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T12:58:10+00:00",
+   "ultima_publicacion": "2026-11-30T12:58:10+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "La actividad del comercio cae arrastrada por desempeño del segmento al por mayor",
+     "enlace": "https://www.latercera.com/pulso/noticia/actividad-del-comercio-cae-arrastrada-por-desempeno-del-segmento-al-por-mayor",
+     "publicada": "2026-11-30T12:58:10+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "935e7016c2c8df90",
+   "titulo": "La producción industrial no repunta en octubre y cae por cuarto mes consecutivo",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T12:15:40+00:00",
+   "ultima_publicacion": "2026-11-30T12:15:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "La producción industrial no repunta en octubre y cae por cuarto mes consecutivo",
+     "enlace": "https://www.latercera.com/pulso/noticia/la-produccion-industrial-no-repunta-y-cae-por-cuarto-mes-consecutivo",
+     "publicada": "2026-11-30T12:15:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a91d2249e0dd882b",
+   "titulo": "La creciente moda en Europa de los autos pequeños que no circulan a más de 45 km/h",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T12:15:28+00:00",
+   "ultima_publicacion": "2026-11-30T12:15:28+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "La creciente moda en Europa de los autos pequeños que no circulan a más de 45 km/h",
+     "enlace": "https://www.bbc.com/mundo/articles/ckqx52y1r85xo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T12:15:28+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "685608e2cdaf4d2d",
+   "titulo": "Mewes respalda a Quiroz tras moderar promesa de un “cambio radical” en 100 días del Presidente Kast",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T11:59:05+00:00",
+   "ultima_publicacion": "2026-11-30T11:59:05+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Mewes respalda a Quiroz tras moderar promesa de un “cambio radical” en 100 días del Presidente Kast",
+     "enlace": "https://www.latercera.com/pulso/noticia/mewes-respalda-a-quiroz-tras-moderar-promesa-de-un-cambio-radical-en-100-dias-del-presidente-kast",
+     "publicada": "2026-11-30T11:59:05+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "ffa67cef8cb85e02",
+   "titulo": "El Ibex de España ignora la victoria de la derecha y cierra plano",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T10:46:15+00:00",
+   "ultima_publicacion": "2026-11-30T10:46:15+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "El Ibex de España ignora la victoria de la derecha y cierra plano",
+     "enlace": "https://www.latercera.com/pulso/noticia/el-ibex-de-espana-sube-luego-de-la-victoria-de-la-derecha-pero-en-linea-con-el-avance-de-los-mercados-de-europa",
+     "publicada": "2026-11-30T10:46:15+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2e6826e289a7b646",
+   "titulo": "Análisis de la BBC: el Partido Popular español celebra su victoria electoral, pero ¿logrará llegar a un acuerdo para gobernar con Vox?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T10:39:12+00:00",
+   "ultima_publicacion": "2026-11-30T10:39:12+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Análisis de la BBC: el Partido Popular español celebra su victoria electoral, pero ¿logrará llegar a un acuerdo para gobernar con Vox?",
+     "enlace": "https://www.bbc.com/mundo/articles/ckz74pl1n50wo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T10:39:12+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "5857c2e8902ec21b",
+   "titulo": "Chile se prepara para implementar el modelo neozelandés de concesiones de parques nacionales",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T10:00:00+00:00",
+   "ultima_publicacion": "2026-11-30T10:00:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Chile se prepara para implementar el modelo neozelandés de concesiones de parques nacionales",
+     "enlace": "https://www.latercera.com/pulso/noticia/chile-se-prepara-para-implementar-el-modelo-neozelandes-de-concesiones-de-parques-nacionales",
+     "publicada": "2026-11-30T10:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "2bca73ec13bf042f",
+   "titulo": "Casi dos tercios de las empresas del Ipsa mejoraron sus ganancias a septiembre y sumaron más de US$11 mil millones",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T10:00:00+00:00",
+   "ultima_publicacion": "2026-11-30T10:00:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Casi dos tercios de las empresas del Ipsa mejoraron sus ganancias a septiembre y sumaron más de US$11 mil millones",
+     "enlace": "https://www.latercera.com/pulso/noticia/casi-dos-tercios-de-las-empresas-del-ipsa-mejoraron-sus-ganancias-a-septiembre-y-sumaron-mas-de-us11-mil-millones",
+     "publicada": "2026-11-30T10:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "940ecbb8d2e1a2ff",
+   "titulo": "Exención del IVA a la construcción: SII detecta casi 10 mil ventas de propiedades desde abril y devoluciones suman unos US$220 millones",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-30T09:00:01+00:00",
+   "ultima_publicacion": "2026-11-30T09:00:01+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Exención del IVA a la construcción: SII detecta casi 10 mil ventas de propiedades desde abril y devoluciones suman unos US$220 millones",
+     "enlace": "https://www.latercera.com/pulso/noticia/exencion-del-iva-a-la-construccion-sii-detecta-casi-10-mil-ventas-de-propiedades-desde-abril-y-devoluciones-suman-unos-us220-millones",
+     "publicada": "2026-11-30T09:00:01+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d26f7c6d136ccf5c",
+   "titulo": "Las claves de la victoria de la derecha en las elecciones de España (y qué puede cambiar si Vox entra en el gobierno)",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T01:22:40+00:00",
+   "ultima_publicacion": "2026-11-30T01:22:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Las claves de la victoria de la derecha en las elecciones de España (y qué puede cambiar si Vox entra en el gobierno)",
+     "enlace": "https://www.bbc.com/mundo/articles/cx8dve3p7918o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T01:22:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "efcb7b2404747eba",
+   "titulo": "NAZA, la maquinaria de la muerte con impunidad en Gaza",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-30T00:15:09+00:00",
+   "ultima_publicacion": "2026-11-30T00:15:09+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "NAZA, la maquinaria de la muerte con impunidad en Gaza",
+     "enlace": "https://www.ciperchile.cl/2026/11/29/naza-la-maquinaria-de-la-muerte-con-impunidad-en-gaza",
+     "publicada": "2026-11-30T00:15:09+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "378b8751f7b4029d",
+   "titulo": "Por qué a Pedro Sánchez no le bastó con su capacidad de resistencia y qué llevó a su derrota tras 8 años de gobierno socialista en España",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-30T00:13:52+00:00",
+   "ultima_publicacion": "2026-11-30T00:13:52+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Por qué a Pedro Sánchez no le bastó con su capacidad de resistencia y qué llevó a su derrota tras 8 años de gobierno socialista en España",
+     "enlace": "https://www.bbc.com/mundo/articles/cqy7rekekpr2o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-30T00:13:52+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "aa44934d867c0a80",
+   "titulo": "Rau anuncia que ingresará en diciembre medidas para flexibilizar el mercado laboral",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-29T15:20:57+00:00",
+   "ultima_publicacion": "2026-11-29T15:20:57+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Rau anuncia que ingresará en diciembre medidas para flexibilizar el mercado laboral",
+     "enlace": "https://www.latercera.com/pulso/noticia/ministro-rau-anuncia-que-en-dentro-de-las-proximas-dos-semanas-se-ingresara-un-paquete-de-medidas-laborales-al-congreso",
+     "publicada": "2026-11-29T15:20:57+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "bc87d515a19a4e20",
+   "titulo": "Las complicaciones del parto que nunca desaparecen y pueden afectar a las mujeres durante décadas",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-29T11:56:15+00:00",
+   "ultima_publicacion": "2026-11-29T11:56:15+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Las complicaciones del parto que nunca desaparecen y pueden afectar a las mujeres durante décadas",
+     "enlace": "https://www.bbc.com/mundo/articles/cq78219yxeryo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-29T11:56:15+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "90d5d288809f751e",
+   "titulo": "Por qué Hugh Glass, el cazador que fue brutalmente atacado por un oso e inmortalizado en el cine por DiCaprio, fascina a los historiadores",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-29T11:03:53+00:00",
+   "ultima_publicacion": "2026-11-29T11:03:53+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Por qué Hugh Glass, el cazador que fue brutalmente atacado por un oso e inmortalizado en el cine por DiCaprio, fascina a los historiadores",
+     "enlace": "https://www.bbc.com/mundo/articles/c0jy9ywewxdo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-29T11:03:53+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "a1b565d76e3aca86",
+   "titulo": "Cómo será el desembarco de Patria Moneda y Linzor en Empresas Banmédica",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-11-29T10:00:00+00:00",
+   "ultima_publicacion": "2026-11-29T10:00:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "La Tercera (Pulso)"
+   ],
+   "enlaces": [
+    {
+     "fuente": "La Tercera (Pulso)",
+     "titulo": "Cómo será el desembarco de Patria Moneda y Linzor en Empresas Banmédica",
+     "enlace": "https://www.latercera.com/pulso/noticia/como-sera-el-desembarco-de-patria-moneda-y-linzor-en-empresas-banmedica",
+     "publicada": "2026-11-29T10:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "fd8bcce80444d5ca",
+   "titulo": "Muere a los 85 años Mike Love, cofundador y cantante de The Beach Boys",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-29T07:31:01+00:00",
+   "ultima_publicacion": "2026-11-29T07:31:01+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Muere a los 85 años Mike Love, cofundador y cantante de The Beach Boys",
+     "enlace": "https://www.bbc.com/mundo/articles/c68j4m2w8e7xo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-29T07:31:01+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "37686cc0f8b5d57e",
+   "titulo": "Mesas de conversación Sala Vergara 240 +CIPER UDP",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-28T18:27:40+00:00",
+   "ultima_publicacion": "2026-11-28T18:27:40+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Mesas de conversación Sala Vergara 240 +CIPER UDP",
+     "enlace": "https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp",
+     "publicada": "2026-11-28T18:27:40+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "6da9dd79d3c8e3fc",
+   "titulo": "«Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-28T16:20:16+00:00",
+   "ultima_publicacion": "2026-11-28T16:20:16+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "«Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español",
+     "enlace": "https://www.ciperchile.cl/2026/11/28/y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol",
+     "publicada": "2026-11-28T16:20:16+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "fd5d0bd717194067",
+   "titulo": "Mesas de conversación Estudio TV Festival +CIPER UDP",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-28T15:54:13+00:00",
+   "ultima_publicacion": "2026-11-28T15:57:27+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Mesas de conversación Estudio TV Festival +CIPER UDP",
+     "enlace": "https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-estudio-tv-festival-ciper-udp",
+     "publicada": "2026-11-28T15:54:13+00:00"
+    },
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Mesas de conversación Auditorio Festival +CIPER UDP",
+     "enlace": "https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-auditorio-festival-ciper-udp",
+     "publicada": "2026-11-28T15:57:27+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9bf1a5fbcfed57da",
+   "titulo": "Contrataciones investigadas por la Superintendencia de Educación en la USS incluyen a siete autoridades del gobierno de Piñera y a la esposa del fiscal nacional",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-28T13:14:46+00:00",
+   "ultima_publicacion": "2026-11-28T13:14:46+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Contrataciones investigadas por la Superintendencia de Educación en la USS incluyen a siete autoridades del gobierno de Piñera y a la esposa del fiscal nacional",
+     "enlace": "https://www.ciperchile.cl/2026/11/28/contrataciones-investigadas-por-la-superintendencia-de-educacion-en-la-uss-incluyen-a-siete-autoridades-del-gobierno-de-pinera-y-a-la-esposa-del-fiscal-nacional",
+     "publicada": "2026-11-28T13:14:46+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "39829fce75cda658",
+   "titulo": "¿Por qué la temperatura corporal de los humanos se ha reducido en los últimos 150 años?",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-28T11:33:29+00:00",
+   "ultima_publicacion": "2026-11-28T11:33:29+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "¿Por qué la temperatura corporal de los humanos se ha reducido en los últimos 150 años?",
+     "enlace": "https://www.bbc.com/mundo/articles/c62kek7gyy3qo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-28T11:33:29+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "b56becb14363ccaa",
+   "titulo": "Erika Cheung, la joven que creció en la pobreza y terminó exponiendo el fraude multimillonario de Elizabeth Holmes con Theranos",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-28T09:59:57+00:00",
+   "ultima_publicacion": "2026-11-28T09:59:57+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Erika Cheung, la joven que creció en la pobreza y terminó exponiendo el fraude multimillonario de Elizabeth Holmes con Theranos",
+     "enlace": "https://www.bbc.com/mundo/articles/c60qjwen98jdo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-28T09:59:57+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "12854cac1490549b",
+   "titulo": "El país cuya revolución solar ha sido tan exitosa que su red eléctrica se está desmoronando",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-28T03:21:41+00:00",
+   "ultima_publicacion": "2026-11-28T03:21:41+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "El país cuya revolución solar ha sido tan exitosa que su red eléctrica se está desmoronando",
+     "enlace": "https://www.bbc.com/mundo/articles/c9y7rgpe5dp8o?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-28T03:21:41+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "41f44235653dac17",
+   "titulo": "Chadwick: el «artista» del caso Penta",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-28T00:55:58+00:00",
+   "ultima_publicacion": "2026-11-28T00:58:12+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Chadwick: el «artista» del caso Penta",
+     "enlace": "https://www.ciperchile.cl/2026/11/27/chadwick-el-artista-del-caso-penta",
+     "publicada": "2026-11-28T00:55:58+00:00"
+    },
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Podcast | Chadwick: el «artista» del caso Penta",
+     "enlace": "https://www.ciperchile.cl/2026/11/27/podcast-chadwick-el-artista-del-caso-penta",
+     "publicada": "2026-11-28T00:58:12+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3ba7d0b7701c2fcd",
+   "titulo": "La escritura escolar frente a la “fiebre” de la IA",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-27T22:18:49+00:00",
+   "ultima_publicacion": "2026-11-27T22:18:49+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "La escritura escolar frente a la “fiebre” de la IA",
+     "enlace": "https://www.ciperchile.cl/2026/11/27/la-escritura-escolar-frente-a-la-fiebre-de-la-ia",
+     "publicada": "2026-11-27T22:18:49+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "5f2abbaf2aa6b34b",
+   "titulo": "Parques eólicos en El Carmen",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "primera_publicacion": "2026-11-27T22:11:58+00:00",
+   "ultima_publicacion": "2026-11-27T22:11:58+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "CIPER Chile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "CIPER Chile",
+     "titulo": "Parques eólicos en El Carmen",
+     "enlace": "https://www.ciperchile.cl/2026/11/27/parques-eolicos-en-el-carmen",
+     "publicada": "2026-11-27T22:11:58+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "d36a83eb8d210eb3",
+   "titulo": "4 movimientos que debes evitar para tener una columna saludable",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-27T10:45:22+00:00",
+   "ultima_publicacion": "2026-11-27T10:45:22+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "4 movimientos que debes evitar para tener una columna saludable",
+     "enlace": "https://www.bbc.com/mundo/articles/cqevr0l23e1vo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-27T10:45:22+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "85d77126227337cd",
+   "titulo": "Los desesperados mensajes de mujeres que están en el corredor de la muerte en Irán por participar en protestas contra el gobierno",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "primera_publicacion": "2026-11-26T22:58:00+00:00",
+   "ultima_publicacion": "2026-11-26T22:58:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BBC Mundo"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BBC Mundo",
+     "titulo": "Los desesperados mensajes de mujeres que están en el corredor de la muerte en Irán por participar en protestas contra el gobierno",
+     "enlace": "https://www.bbc.com/mundo/articles/cj62p7wv9qnxo?at_medium=RSS&at_campaign=rss",
+     "publicada": "2026-11-26T22:58:00+00:00"
+    }
+   ]
+  }
+ ]
+}
