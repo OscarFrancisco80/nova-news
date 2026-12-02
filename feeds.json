@@ -1,0 +1,12 @@
+{
+  "_nota": "Edita esta lista para agregar o quitar fuentes. 'estado' es solo informativo: el monitor registra en data/status.json si cada feed respondió de verdad.",
+  "feeds": [
+    {"id": "latercera-pulso", "nombre": "La Tercera (Pulso)", "url": "https://www.latercera.com/arc/outboundfeeds/rss/category/pulso/?outputType=xml", "ambito": "chile", "tema": "economia", "estado": "encontrado en directorio"},
+    {"id": "ciper", "nombre": "CIPER Chile", "url": "https://www.ciperchile.cl/feed/", "ambito": "chile", "tema": "investigacion", "estado": "encontrado en directorio"},
+    {"id": "theclinic", "nombre": "The Clinic", "url": "https://www.theclinic.cl/feed/", "ambito": "chile", "tema": "actualidad", "estado": "por verificar"},
+    {"id": "lanacion-cl", "nombre": "La Nación (Chile)", "url": "https://www.lanacion.cl/feed/", "ambito": "chile", "tema": "actualidad", "estado": "por verificar"},
+    {"id": "bbc-mundo", "nombre": "BBC Mundo", "url": "https://feeds.bbci.co.uk/mundo/rss.xml", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"},
+    {"id": "dw-es", "nombre": "DW Español", "url": "https://rss.dw.com/xml/rss-es-all", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"},
+    {"id": "france24-es", "nombre": "France 24 Español", "url": "https://www.france24.com/es/rss", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"}
+  ]
+}
