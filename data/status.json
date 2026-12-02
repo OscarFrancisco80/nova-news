@@ -1,46 +1,46 @@
 {
- "actualizado": "2026-12-02T03:55:58+00:00",
+ "actualizado": "2026-12-02T04:02:05+00:00",
  "feeds": {
   "latercera-pulso": {
    "ok": true,
    "entries": 63,
-   "nuevas": 63,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "ciper": {
    "ok": true,
    "entries": 16,
-   "nuevas": 16,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "theclinic": {
    "ok": true,
    "entries": 10,
-   "nuevas": 10,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "lanacion-cl": {
    "ok": true,
    "entries": 10,
-   "nuevas": 10,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "bbc-mundo": {
    "ok": true,
    "entries": 34,
-   "nuevas": 34,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "dw-es": {
    "ok": false,
    "error": "feed vacio o formato no reconocido",
-   "checked": "2026-12-02T03:55:58+00:00"
+   "checked": "2026-12-02T04:02:05+00:00"
   },
   "france24-es": {
    "ok": true,
    "entries": 24,
-   "nuevas": 21,
-   "checked": "2026-12-02T03:55:58+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-02T04:02:05+00:00"
   }
  }
 }
