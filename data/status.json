@@ -1,46 +1,89 @@
 {
- "actualizado": "2026-12-02T04:02:05+00:00",
+ "actualizado": "2026-12-02T04:04:33+00:00",
  "feeds": {
   "latercera-pulso": {
    "ok": true,
    "entries": 63,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "ciper": {
    "ok": true,
    "entries": 16,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "theclinic": {
    "ok": true,
    "entries": 10,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "lanacion-cl": {
    "ok": true,
    "entries": 10,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-biobio": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-cooperativa": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-emol": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-t13": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-24horas": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-df": {
+   "ok": true,
+   "entries": 97,
+   "nuevas": 97,
+   "checked": "2026-12-02T04:04:33+00:00"
+  },
+  "gn-elmostrador": {
+   "ok": true,
+   "entries": 100,
+   "nuevas": 100,
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "bbc-mundo": {
    "ok": true,
    "entries": 34,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "dw-es": {
-   "ok": false,
-   "error": "feed vacio o formato no reconocido",
-   "checked": "2026-12-02T04:02:05+00:00"
+   "ok": true,
+   "entries": 17,
+   "nuevas": 17,
+   "checked": "2026-12-02T04:04:33+00:00"
   },
   "france24-es": {
    "ok": true,
    "entries": 24,
    "nuevas": 0,
-   "checked": "2026-12-02T04:02:05+00:00"
+   "checked": "2026-12-02T04:04:33+00:00"
   }
  }
 }
