@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:49:14+00:00",
+ "actualizado": "2026-12-02T16:51:01+00:00",
  "items": [
   {
    "id": "85d77126227337cd",
@@ -16094,6 +16094,18 @@
    "detectada": "2026-12-02T16:45:56+00:00"
   },
   {
+   "id": "a135f94d54dc557f",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre Crédito Especial para Empresas Constructoras - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9CRUtNRXdpM0p2TlFZVGtHVm13ZkxFX3FiNVVlMGN1M1hFQWgxZkU0UXQ1MlE5dFNNM0ZHei05NnJnVWxFQnlOWjJkU216VFVyV2c1NHRkb18zaDR3SC10azE1NGRCbGFrV1RQMFdzeGhMX2JySWxFR3hSZnI?oc=5",
+   "resumen": "Todo sobre Crédito Especial para Empresas Constructoras Teletrece",
+   "publicada": "2026-12-02T15:11:42+00:00",
+   "detectada": "2026-12-02T16:51:01+00:00"
+  },
+  {
    "id": "684524cb7d48a8c4",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -16404,6 +16416,18 @@
    "resumen": "Fallece luchador de MMA tras pasar casi un mes en coma por lesiones sufridas en un combate 24horas",
    "publicada": "2026-12-02T15:30:00+00:00",
    "detectada": "2026-12-02T15:38:29+00:00"
+  },
+  {
+   "id": "3ea19a97e5ad4afc",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre filósofa - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAxZlNuVmZCS3dmVXNrdjdnWHBNWnVKbXJuM3FpdlFWbzdqVE4zSTFhYWV2R3EtSGIwNktKejkyNjNsR0ktZVVtdEh1NFQ?oc=5",
+   "resumen": "Todo sobre filósofa Teletrece",
+   "publicada": "2026-12-02T15:30:10+00:00",
+   "detectada": "2026-12-02T16:51:01+00:00"
   },
   {
    "id": "e787cb4bae81f437",

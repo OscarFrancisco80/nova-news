@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:49:14+00:00",
+ "actualizado": "2026-12-02T16:51:01+00:00",
  "eventos": [
   {
    "evento_id": "8d68297e71becd3d",
@@ -2454,6 +2454,26 @@
    ]
   },
   {
+   "evento_id": "3ea19a97e5ad4afc",
+   "titulo": "Todo sobre filósofa - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:30:10+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:10+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre filósofa - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAxZlNuVmZCS3dmVXNrdjdnWHBNWnVKbXJuM3FpdlFWbzdqVE4zSTFhYWV2R3EtSGIwNktKejkyNjNsR0ktZVVtdEh1NFQ?oc=5",
+     "publicada": "2026-12-02T15:30:10+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "93ebb0ac57042872",
    "titulo": "Arraigo y pago de $50 millones: Liberan a 14 franceses por daños al Gigante de Tarapacá - Teletrece",
    "ambito": "chile",
@@ -2985,6 +3005,32 @@
      "fuente": "T13",
      "titulo": "Todo sobre Ley de Reajuste - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XZ0F1cGltRkVLYVNjZC1Rek5pUFVxQlVkQXBSQTBOOGZ3VV9PU1NzTDhNOERncXdnRDhmcHotSGt5d3c0bndwa19kdHk2eGNMdFRpRVBB?oc=5",
+     "publicada": "2026-12-02T15:11:42+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c405fe23c756a0b8",
+   "titulo": "Ley de Reajuste: Gobierno propone prorrogar por un año más el crédito especial a empresas constructoras - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T13:55:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:11:42+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Ley de Reajuste: Gobierno propone prorrogar por un año más el crédito especial a empresas constructoras - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRHJWd0VEbzlGc2pKQzRneHdmcFVMdWRVa3RmUkdPWEtQTkRfUXZTd3FTSW54Zi1DVUIzcW00cTVCWWxfaGVlWlU0UExjNzhQdkNqa3NTRWw1ZU1ubkdPYUNRSUM3d1ZqZWZnWEYxb0ZqR0hsTTZ1QkxGTnl0VjBIbVMtb1VVbnFEc3lxQWdqcm1KUTJSWURDaVVYX0RsTTd3SmRlbDUzSm1Kd1BseTE4aDN6QS0wQkEyODRKRFZPMDQ?oc=5",
+     "publicada": "2026-12-02T13:55:00+00:00"
+    },
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre Crédito Especial para Empresas Constructoras - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9CRUtNRXdpM0p2TlFZVGtHVm13ZkxFX3FiNVVlMGN1M1hFQWgxZkU0UXQ1MlE5dFNNM0ZHei05NnJnVWxFQnlOWjJkU216VFVyV2c1NHRkb18zaDR3SC10azE1NGRCbGFrV1RQMFdzeGhMX2JySWxFR3hSZnI?oc=5",
      "publicada": "2026-12-02T15:11:42+00:00"
     }
    ]
@@ -4512,26 +4558,6 @@
      "titulo": "Transformación Energética 2026 - Camilo Charme, Generadoras de Chile - Emol TV",
      "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZUp5d3p2TVN2NENhM3VvSVZ5Z3NzQm9CVnNHTERTX2taZGM2OGctTjNfNWF1R2w4Tkdmc0hYUEVaZUUxZkdOSXFMYmp1c1NSS0NtYVFvSmRuQWJzeDA5ZGF6YlU4LXFJTUdVa1NVYkRYMmJSSkZCVEcwbjAyNVpLQlFZQy1vcm1vNk1lZllNWDJ3LUV5OU9WYU5rcW9iSEpXaHI2MVlqTnRyQmFGRFlBZg?oc=5",
      "publicada": "2026-12-02T13:57:16+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "c405fe23c756a0b8",
-   "titulo": "Ley de Reajuste: Gobierno propone prorrogar por un año más el crédito especial a empresas constructoras - Teletrece",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-02T13:55:00+00:00",
-   "ultima_publicacion": "2026-12-02T13:55:00+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "T13"
-   ],
-   "enlaces": [
-    {
-     "fuente": "T13",
-     "titulo": "Ley de Reajuste: Gobierno propone prorrogar por un año más el crédito especial a empresas constructoras - Teletrece",
-     "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRHJWd0VEbzlGc2pKQzRneHdmcFVMdWRVa3RmUkdPWEtQTkRfUXZTd3FTSW54Zi1DVUIzcW00cTVCWWxfaGVlWlU0UExjNzhQdkNqa3NTRWw1ZU1ubkdPYUNRSUM3d1ZqZWZnWEYxb0ZqR0hsTTZ1QkxGTnl0VjBIbVMtb1VVbnFEc3lxQWdqcm1KUTJSWURDaVVYX0RsTTd3SmRlbDUzSm1Kd1BseTE4aDN6QS0wQkEyODRKRFZPMDQ?oc=5",
-     "publicada": "2026-12-02T13:55:00+00:00"
     }
    ]
   },
