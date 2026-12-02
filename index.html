@@ -38,6 +38,16 @@ h1{font:600 28px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .controls{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row + .row{margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.topics::-webkit-scrollbar{display:none}
+.topics .chip{flex:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.topics .chip .n{opacity:.75;font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tf)}
+.topics .chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--paper)}
+#refresh{flex:none;font-weight:500}
+#refresh[disabled]{opacity:.6;cursor:progress}
+.nuevo{background:var(--ink);color:var(--paper);border-radius:4px;padding:2px 8px;font-weight:600;font-size:13px}
 button,select,input{font:inherit;color:var(--ink)}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -85,8 +95,13 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 <body>
 <div class="wrap">
   <header>
-    <h1>Mesa de noticias</h1>
-    <p class="sub" id="updated">Cargando…</p>
+    <div class="top">
+      <div>
+        <h1>Mesa de noticias</h1>
+        <p class="sub" id="updated">Cargando…</p>
+      </div>
+      <button class="chip" id="refresh" type="button">Actualizar</button>
+    </div>
   </header>
 
   <div class="controls">
@@ -96,6 +111,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       <button class="chip" data-scope="internacional" aria-pressed="false">Mundo</button>
       <button class="chip" id="multiOnly" aria-pressed="false">Solo con 2 o más fuentes</button>
     </div>
+    <div class="row topics" id="topics" role="group" aria-label="Temas"></div>
     <div class="row">
       <input type="search" id="q" placeholder="Buscar en titulares" aria-label="Buscar en titulares">
       <select id="win" aria-label="Período">
@@ -124,7 +140,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 <script>
 (function(){
   "use strict";
-  var state={events:[],scope:"todo",multi:false,q:"",win:72,sort:"recent"};
+  var state={events:[],scope:"todo",multi:false,q:"",win:72,sort:"recent",topic:"todo",known:null,dataTime:null,lastOk:null,loading:false};
   var $=function(id){return document.getElementById(id)};
 
   function bases(){
@@ -149,7 +165,9 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   }
 
   function ago(iso){
-    var m=Math.max(0,Math.round((Date.now()-new Date(iso).getTime())/60000));
+    var t=new Date(iso).getTime();
+    if(isNaN(t)) return "hace un tiempo";
+    var m=Math.max(0,Math.round((Date.now()-t)/60000));
     if(m<2) return "hace un momento";
     if(m<60) return "hace "+m+" min";
     var h=Math.round(m/60);
@@ -197,12 +215,13 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   function safeHref(u){return /^https?:\/\//i.test(u)?u:null}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
-  function visible(){
+  function visible(skipTopic){
     var limit=Date.now()-state.win*3600000, q=state.q.trim().toLowerCase();
     var out=state.events.filter(function(e){
       if(new Date(e.ultima_publicacion).getTime()<limit) return false;
       if(state.scope!=="todo" && e.ambito!==state.scope) return false;
       if(state.multi && e.n_fuentes<2) return false;
+      if(!skipTopic && state.topic!=="todo" && e._t!==state.topic) return false;
       if(q){
         var hay=e.enlaces.some(function(l){return l.titulo.toLowerCase().indexOf(q)>-1});
         if(!hay) return false;
@@ -219,6 +238,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 
   function render(){
     var list=$("list"), items=visible();
+    renderTopics();
     list.textContent="";
     $("summary").textContent=items.length+(items.length===1?" evento":" eventos");
     if(!items.length){
@@ -229,12 +249,13 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       var multi=e.n_fuentes>=2, first=e.enlaces[0];
       var li=el("li","ev "+(multi?"multi":"single")+(e.n_fuentes>=4?" big":""));
       var d=el("details"), s=el("summary");
-      var tk=topicOf(e), tp=TOPICS[tk];
+      var tk=e._t, tp=TOPICS[tk];
       var head=el("div","head topic-"+tk);
       var tile=el("div","tile");tile.appendChild(icon(tp.icon));head.appendChild(tile);
       var body=el("div","body");
       body.appendChild(el("p","title",cleanTitle(e.titulo,first?first.fuente:"")));
       var meta=el("div","meta");
+      if(e._new) meta.appendChild(el("span","nuevo","Nuevo"));
       meta.appendChild(el("span","topic",tp.label));
       meta.appendChild(el("span","badge",multi?e.n_fuentes+" fuentes":"1 fuente · sin corroborar"));
       meta.appendChild(el("span",null,e.fuentes.slice(0,3).join(", ")+(e.fuentes.length>3?" y "+(e.fuentes.length-3)+" más":"")));
@@ -251,6 +272,25 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       });
       d.appendChild(ul);li.appendChild(d);list.appendChild(li);
     });
+  }
+
+  function renderTopics(){
+    var base=visible(true), counts={};
+    base.forEach(function(e){counts[e._t]=(counts[e._t]||0)+1});
+    var keys=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||(a<b?-1:1)});
+    if(state.topic!=="todo" && keys.indexOf(state.topic)<0) keys.push(state.topic);
+    var box=$("topics"); box.textContent="";
+    function chip(key,label,n){
+      var b=el("button","chip topic-"+key);b.type="button";
+      b.setAttribute("aria-pressed",state.topic===key?"true":"false");
+      if(key!=="todo") b.appendChild(el("span","dot"));
+      b.appendChild(el("span",null,label));
+      b.appendChild(el("span","n",String(n)));
+      b.addEventListener("click",function(){state.topic=key;render()});
+      box.appendChild(b);
+    }
+    chip("todo","Todos los temas",base.length);
+    keys.forEach(function(k){chip(k,TOPICS[k].label,counts[k]||0)});
   }
 
   function renderStatus(st){
@@ -281,17 +321,43 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     $("sort").addEventListener("change",function(){state.sort=this.value;render()});
   }
 
+  function setUpdated(){
+    if(!state.dataTime) return;
+    $("updated").textContent="Monitor actualizado "+ago(state.dataTime)+". Esta pantalla se actualiza sola cada minuto.";
+  }
+  function load(manual){
+    if(state.loading) return;
+    state.loading=true;
+    var btn=$("refresh");btn.disabled=true;btn.textContent="Actualizando…";
+    Promise.all([getJSON("events.json"),getJSON("status.json").catch(function(){return null})]).then(function(r){
+      var data=r[0], st=r[1], evs=data.eventos||[];
+      var first=state.known===null, prev=state.known||{};
+      evs.forEach(function(e){e._t=topicOf(e);e._new=!first&&!prev[e.evento_id]});
+      var known={};evs.forEach(function(e){known[e.evento_id]=1});
+      state.known=known;state.events=evs;state.dataTime=data.actualizado;state.lastOk=Date.now();
+      setUpdated();render();
+      if(st) renderStatus(st); else $("feedSummary").textContent="No se pudo leer el estado de las fuentes.";
+    }).catch(function(err){
+      if(state.lastOk){
+        $("updated").textContent="No se pudo actualizar ("+err.message+"). Se muestran los últimos datos, de hace "+ago(new Date(state.lastOk).toISOString()).replace("hace ","")+".";
+      }else{
+        $("updated").textContent="";
+        $("list").textContent="";
+        $("list").appendChild(el("li","error","No se pudieron cargar las noticias ("+err.message+"). Revisa que el monitor haya corrido en la pestaña Actions del repositorio."));
+      }
+    }).then(function(){
+      state.loading=false;btn.disabled=false;btn.textContent="Actualizar";
+    });
+  }
+
   bind();
-  getJSON("events.json").then(function(data){
-    state.events=data.eventos||[];
-    $("updated").textContent="Actualizado "+ago(data.actualizado)+". Se revisa solo cada 3 horas, aproximadamente.";
-    render();
-  }).catch(function(err){
-    $("updated").textContent="";
-    var li=el("li","error","No se pudieron cargar las noticias ("+err.message+"). Revisa que el monitor haya corrido en la pestaña Actions del repositorio.");
-    $("list").appendChild(li);
+  $("refresh").addEventListener("click",function(){load(true)});
+  load(false);
+  setInterval(function(){load(false)},60000);
+  setInterval(function(){setUpdated();if(state.events.length)render()},30000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden && (!state.lastOk || Date.now()-state.lastOk>30000)) load(false);
   });
-  getJSON("status.json").then(renderStatus).catch(function(){$("feedSummary").textContent="No se pudo leer el estado de las fuentes."});
 })();
 </script>
 </body>
