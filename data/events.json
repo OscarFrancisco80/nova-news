@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:45:03+00:00",
+ "actualizado": "2026-12-02T16:45:56+00:00",
  "eventos": [
   {
    "evento_id": "8d68297e71becd3d",
@@ -2760,6 +2760,32 @@
    ]
   },
   {
+   "evento_id": "40b66c16c1b0495e",
+   "titulo": "Todo sobre streamig - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T21:08:05+00:00",
+   "ultima_publicacion": "2026-12-02T15:11:42+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre streamig - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wMG13c3lFMHE2Y253MmVJOThHNDNOMTV4TmR0WXhrQkg0YnM0RWp0RVlqUjlXQklwaDA2dmh0Zjd4SW5TbERuUHhYZVc?oc=5",
+     "publicada": "2026-12-01T21:08:05+00:00"
+    },
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre Ley de Reajuste - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XZ0F1cGltRkVLYVNjZC1Rek5pUFVxQlVkQXBSQTBOOGZ3VV9PU1NzTDhNOERncXdnRDhmcHotSGt5d3c0bndwa19kdHk2eGNMdFRpRVBB?oc=5",
+     "publicada": "2026-12-02T15:11:42+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "2cc70df30b3ea32f",
    "titulo": "Arraigo, pago de $50 millones y disculpas públicas: Formalizaron a 14 extranjeros por daños al Gigante de Tarapacá - Emol",
    "ambito": "chile",
@@ -3196,6 +3222,26 @@
      "titulo": "“Crueldad sin límites éticos”: nietos del empresario Jaime Santa Cruz lanzan nueva ofensiva contra sus tíos por herencia",
      "enlace": "https://www.latercera.com/pulso/noticia/crueldad-sin-limites-eticos-nietos-del-empresario-jaime-santa-cruz-lanzan-nueva-ofensiva-contra-sus-tios-por-herencia",
      "publicada": "2026-12-02T14:46:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "48f0085901383c73",
+   "titulo": "Todo sobre vehículos abandonados - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:45:35+00:00",
+   "ultima_publicacion": "2026-12-02T14:45:35+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre vehículos abandonados - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RVW9IZDhaazY1dzhTT0xhMHZrMEl2UHRmc0lnTWxlSW05Qy1IR09OeFpaQWk4YXZ3NXdNTUJFTmVNZmNPN2dUOE9ScXJMWEtrUjUzeVNWQXNBc21KR2c?oc=5",
+     "publicada": "2026-12-02T14:45:35+00:00"
     }
    ]
   },
@@ -7496,6 +7542,32 @@
    ]
   },
   {
+   "evento_id": "e207375221324f70",
+   "titulo": "Diario Financiero Online - Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "primera_publicacion": "2026-12-02T10:14:58+00:00",
+   "ultima_publicacion": "2026-12-02T10:53:09+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Diario Financiero"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "Diario Financiero Online - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VSHVHUU1IamZmeFNfRi1vNTlqYkhrelF5ZFRubDBYR3piRHRTaFFHbUVYY2ZBTk12WU0wNUJQMFpaNVNFVjhEQ3IyRGtCS3lJemwtNEswN1hvVEJpbXplZHlOc1NMRGc3Qmw2bFpfWkFzLXRKcUl1OXFXSzZqTjQ?oc=5",
+     "publicada": "2026-12-02T10:14:58+00:00"
+    },
+    {
+     "fuente": "Diario Financiero",
+     "titulo": "| - Diario Financiero",
+     "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU3FUcEJ6cjhFQTFGZlo0TzQ1ZHN0RHpnYW9kQkx6dk40eDRQbFU1NnZqRURWV2Z1bnhPbjBDUkNQU2RING9Scy13UWUzVi1LcTI1Nnd4SUZ4cGZQM01PWXplcFR6VW9CTElBRUt1R3JfUmNVN2FPdWdmZ2tDalZaT3hkOA?oc=5",
+     "publicada": "2026-12-02T10:53:09+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "ed6df800d71c31e4",
    "titulo": "Crack del Betis celebró gol reclamando a sus hinchas por cánticos en su contra: se disculpó con niños - BioBioChile",
    "ambito": "chile",
@@ -7750,26 +7822,6 @@
      "titulo": "Detectan misteriosa seguidilla de temblores en la misma zona del terremoto de 1958 - 24horas",
      "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMFVxdDJIWDBONmx0anlMZ2oxczhDTVRmVWQyTDhPUVpzMkZQVmR5ZTZXU09uMzNMeS1ZdkZoZWIwcGQzSENfQ2NvUjZWTHRCTGFpbzZ3WmF0bklqcnIycW0tRENIbzB3aVd4VEEtQTFKSlF3QmE3UTVFS3ExNFFHOVl5TTFwR2VWazFSbkIwTkZEcmo50gGaAUFVX3lxTE5Qd2ZQM2E0T0paemdFeFhfMTVFY3QzNXBUaHl4cWhEVmI2REtHUHYzVm03T3ZFWXZnNmtOb0s5d28wV3RjOGxDMHkwUng3c2VXYmNqVGdjMnRFdk8taHdVRnR0RDE0VUYza1VFdTVWUndmN2VVWWdhRU43ckUtaEJsTmNXQjExaWgwMXJabVVneThFZkpfcllLVEE?oc=5",
      "publicada": "2026-12-02T10:17:00+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "e207375221324f70",
-   "titulo": "Diario Financiero Online - Diario Financiero",
-   "ambito": "chile",
-   "tema": "economia",
-   "primera_publicacion": "2026-12-02T10:14:58+00:00",
-   "ultima_publicacion": "2026-12-02T10:14:58+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "Diario Financiero"
-   ],
-   "enlaces": [
-    {
-     "fuente": "Diario Financiero",
-     "titulo": "Diario Financiero Online - Diario Financiero",
-     "enlace": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VSHVHUU1IamZmeFNfRi1vNTlqYkhrelF5ZFRubDBYR3piRHRTaFFHbUVYY2ZBTk12WU0wNUJQMFpaNVNFVjhEQ3IyRGtCS3lJemwtNEswN1hvVEJpbXplZHlOc1NMRGc3Qmw2bFpfWkFzLXRKcUl1OXFXSzZqTjQ?oc=5",
-     "publicada": "2026-12-02T10:14:58+00:00"
     }
    ]
   },
@@ -12458,6 +12510,32 @@
    ]
   },
   {
+   "evento_id": "c420018719828f5d",
+   "titulo": "Todo sobre Fundación San Carlos de Maipo - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T22:06:31+00:00",
+   "ultima_publicacion": "2026-12-01T22:39:18+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre Fundación San Carlos de Maipo - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9na0lWQXp1YXYzdlhrU2M1dG53ZUZTa2x6RThzY01GQUxzVmpXbzNmeWlfaVo2V0RJaUt5ZnFKSjBuYzU0TVNaanF1OENMcDZIU3MxLXB2bEgyTzh5d2dZQkZPckR2bEZW?oc=5",
+     "publicada": "2026-12-01T22:06:31+00:00"
+    },
+    {
+     "fuente": "T13",
+     "titulo": "Fundación San Carlos de Maipo - T13 - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5IMHRqS3QwYUcyT09HNV94YndtaFZHRXNtTjN3RWhLaXZ3bVlIRWMzYm94NnQwVTN2TFEzekRLZWFoOC0zUHFQSEhKV3N4MWdudDhnczkxdi1IYzV3NTlZLXFKVUx3dUtRbTFxUTR3?oc=5",
+     "publicada": "2026-12-01T22:39:18+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "10fd9b43926bdad4",
    "titulo": "Colonos israelíes atacan y vandalizan dos iglesias, un monasterio y un vehículo en Cisjordania",
    "ambito": "internacional",
@@ -12954,26 +13032,6 @@
      "titulo": "Hijo de Pamela Díaz protagonizó volcamiento en la Ruta 68: esto se sabe del accidente - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOY0RONlhXS0hwUmw1T0ZlUC01N2EtbzJ3WWs5WXNySnRvSE5kX1BxQjVMcnBraVVMMEF0LVV4WXBEc2trWVBpYkJjc3JoNFZrLWZ3ZFZsTlVfRS1BbE1oelpMTGc0Y1BXZGdWSy00dXgyYnhNVDNwNjZTSGlITXJJS2Z4X0cyOHpRMmJmclA4Y3BuS1VPTkxxd3J0R0tNWk4ySUhkYmZINV8zWkhDelNEVDIxUDlFdnNvNzA3WUFKV3h2bnVXWjFLQWFNX1V1eHNYVEliQVRnc2RPLXctWlA4djF0SdIBjAFBVV95cUxPWG5RR0FQR0F4bTdnaVl3Z0VsNVgtakUxVWRJY2k4bU4tMFBlQVZJWXlJVEdPU2tMazlRTDN3YmRhNTRLS21UdERFbUFBRHNiaWxPZ2lmZ21PRnNyU2o1ZnQxZDhjUHFvdFFwTzFPdndpXzZPbFhWVnhUamN2WTgyNzV4S2JSaGVZYjd2NQ?oc=5",
      "publicada": "2026-12-01T22:10:00+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "c420018719828f5d",
-   "titulo": "Todo sobre Fundación San Carlos de Maipo - Teletrece",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T22:06:31+00:00",
-   "ultima_publicacion": "2026-12-01T22:06:31+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "T13"
-   ],
-   "enlaces": [
-    {
-     "fuente": "T13",
-     "titulo": "Todo sobre Fundación San Carlos de Maipo - Teletrece",
-     "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9na0lWQXp1YXYzdlhrU2M1dG53ZUZTa2x6RThzY01GQUxzVmpXbzNmeWlfaVo2V0RJaUt5ZnFKSjBuYzU0TVNaanF1OENMcDZIU3MxLXB2bEgyTzh5d2dZQkZPckR2bEZW?oc=5",
-     "publicada": "2026-12-01T22:06:31+00:00"
     }
    ]
   },
@@ -13774,26 +13832,6 @@
      "titulo": "El cable submarino que busca conectar Europa e Israel",
      "enlace": "https://www.dw.com/es/el-cable-submarino-que-busca-conectar-europa-e-israel/a-80110487?maca=spa-rss-sp-all-1122-rdf",
      "publicada": "2026-12-01T21:09:00+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "40b66c16c1b0495e",
-   "titulo": "Todo sobre streamig - Teletrece",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T21:08:05+00:00",
-   "ultima_publicacion": "2026-12-01T21:08:05+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "T13"
-   ],
-   "enlaces": [
-    {
-     "fuente": "T13",
-     "titulo": "Todo sobre streamig - Teletrece",
-     "enlace": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wMG13c3lFMHE2Y253MmVJOThHNDNOMTV4TmR0WXhrQkg0YnM0RWp0RVlqUjlXQklwaDA2dmh0Zjd4SW5TbERuUHhYZVc?oc=5",
-     "publicada": "2026-12-01T21:08:05+00:00"
     }
    ]
   },

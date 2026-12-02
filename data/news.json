@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T16:45:03+00:00",
+ "actualizado": "2026-12-02T16:45:56+00:00",
  "items": [
   {
    "id": "85d77126227337cd",
@@ -9566,6 +9566,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "8b30f6a32d9e6efd",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Fundación San Carlos de Maipo - T13 - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5IMHRqS3QwYUcyT09HNV94YndtaFZHRXNtTjN3RWhLaXZ3bVlIRWMzYm94NnQwVTN2TFEzekRLZWFoOC0zUHFQSEhKV3N4MWdudDhnczkxdi1IYzV3NTlZLXFKVUx3dUtRbTFxUTR3?oc=5",
+   "resumen": "Fundación San Carlos de Maipo - T13 Teletrece",
+   "publicada": "2026-12-01T22:39:18+00:00",
+   "detectada": "2026-12-02T16:45:56+00:00"
+  },
+  {
    "id": "3e3fcccf8751bbc6",
    "feed": "france24-es",
    "fuente": "France 24 Español",
@@ -12974,6 +12986,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "85c1d17c888f1ff0",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "| - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU3FUcEJ6cjhFQTFGZlo0TzQ1ZHN0RHpnYW9kQkx6dk40eDRQbFU1NnZqRURWV2Z1bnhPbjBDUkNQU2RING9Scy13UWUzVi1LcTI1Nnd4SUZ4cGZQM01PWXplcFR6VW9CTElBRUt1R3JfUmNVN2FPdWdmZ2tDalZaT3hkOA?oc=5",
+   "resumen": "| Diario Financiero",
+   "publicada": "2026-12-02T10:53:09+00:00",
+   "detectada": "2026-12-02T16:45:56+00:00"
+  },
+  {
    "id": "7587a30a1c13f008",
    "feed": "theclinic",
    "fuente": "The Clinic",
@@ -15722,6 +15746,18 @@
    "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
+   "id": "48f0085901383c73",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre vehículos abandonados - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RVW9IZDhaazY1dzhTT0xhMHZrMEl2UHRmc0lnTWxlSW05Qy1IR09OeFpaQWk4YXZ3NXdNTUJFTmVNZmNPN2dUOE9ScXJMWEtrUjUzeVNWQXNBc21KR2c?oc=5",
+   "resumen": "Todo sobre vehículos abandonados Teletrece",
+   "publicada": "2026-12-02T14:45:35+00:00",
+   "detectada": "2026-12-02T16:45:56+00:00"
+  },
+  {
    "id": "46e39126b31ae8c6",
    "feed": "latercera-pulso",
    "fuente": "La Tercera (Pulso)",
@@ -16008,6 +16044,18 @@
    "resumen": "Arraigo, pago de $50 millones y disculpas públicas: Formalizaron a 14 extranjeros por daños al Gigante de Tarapacá Emol",
    "publicada": "2026-12-02T15:11:30+00:00",
    "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "0e2e9264570f9e73",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre Ley de Reajuste - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XZ0F1cGltRkVLYVNjZC1Rek5pUFVxQlVkQXBSQTBOOGZ3VV9PU1NzTDhNOERncXdnRDhmcHotSGt5d3c0bndwa19kdHk2eGNMdFRpRVBB?oc=5",
+   "resumen": "Todo sobre Ley de Reajuste Teletrece",
+   "publicada": "2026-12-02T15:11:42+00:00",
+   "detectada": "2026-12-02T16:45:56+00:00"
   },
   {
    "id": "684524cb7d48a8c4",
