@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T14:45:30+00:00",
+ "actualizado": "2026-12-02T15:29:50+00:00",
  "items": [
   {
    "id": "85d77126227337cd",
@@ -4862,6 +4862,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "aa299f60c7d55fec",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VZ3NSaEJVdHlwWng0SzAzRVN6eUJFV090WlNmdGtOV0dkYkJaallkTFBlcmJUSmtiSko2TC02amhjV0RGLWtqLUxFZDdmQ2ZMeEw0bUdPMmNVYmVtMnZIRkJyNGtVQkVMZ1ZaY04yYXY?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T15:40:29+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "1dc0d217c71b1397",
    "feed": "gn-biobio",
    "fuente": "BioBioChile",
@@ -5280,6 +5292,18 @@
    "resumen": "Caída de Imacec de octubre golpea a la economía | Raya para la suma Teletrece",
    "publicada": "2026-12-01T16:13:06+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "1bf51356ca0bdefa",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "El director de la RAE se va tras ocho años y abre la puerta a la primera mujer al mando en 300 años - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOaVI3QXFOQzR5U2NubzREc05DRDhMa0FlWXduUXVvTG5Kb3AxTzJuSjNGTVhKSjRQb255MTNiZW5wX0M1cUtzOWxybW5EQnZwWG1rVmpZaVJGZEJKeU9yMkdsSW95alMxdHRLY3RETlJSRXBoMUVlXzZwSFNCM1EwdnF3bFFxMHpUb2VaY3lwdEJ3ejA5TFkxU0JJTndWNGJlMnhNb1Bwa285OFcwZm0xVDdheWMycjd6TTNsTkFIRG94UExVS09Td25jbF9EY2twNG14bnhWUXo5SEFyRUk3UlRRZEFFWHBKT2ZNQmtWTE1oc1dseGMtSzVXSGt1dlVfcUZ2V3h3?oc=5",
+   "resumen": "El director de la RAE se va tras ocho años y abre la puerta a la primera mujer al mando en 300 años BioBioChile",
+   "publicada": "2026-12-01T16:14:04+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "98adf5a48cfc9ed3",
@@ -6026,6 +6050,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "f1897cbed9823dc0",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Lola del Carril cruzó a Bambino Pons por dichos sobre mujeres relatoras: \"No es naturaleza del hombre\" - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNM0lkTkdadFZmMGVEMVNqNGM0eDNObkQ1NFhjTm1xSUw4Sm45a2FoSk54RG9vWW5TZzV3T0JJaW92MEZqMldhQ29nMlRfWnl0RnM0cFpRWTlqdVZzQVVvWHF6eUtKSDhtOFdNRTJJaFZ1OVItZG43eGdOX1pWbE10Z3RzRE01NkRyR0ZWOXdVWmg0VU5LVk5OcnlpSlE3YkQ0d1lSdkQ4b09CZDBoVjlSWXpPbTQ4My10NjVXVXVGUFBpRHQza3Zscm5odnNhWW16YmVJWm4tZk40TkszcGpDbk9YbmtXZWpQOWVpcDdnb3QzSUJYTXJfdkV3?oc=5",
+   "resumen": "Lola del Carril cruzó a Bambino Pons por dichos sobre mujeres relatoras: \"No es naturaleza del hombre\" BioBioChile",
+   "publicada": "2026-12-01T17:48:26+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "c6b9ee652f0592e2",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -6482,6 +6518,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "9c5b73f01be3aae6",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zRk5rdi1JeFBsYlpxTXFjVHhVN3FJcm1aV3ZodUx2cHdCczN6azNXbHI1MkQxWTZfeHdWS3NBcE5OTGI1ZUE1NVd0U0FmVzJZUjE4aExyRFJDZHRJY2twRGpEVnhzOTBiWHpfTFpfMEs?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T18:35:25+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "1c6d85cd8dd22d43",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -6636,6 +6684,30 @@
    "resumen": "Suizo y neerlandés deberán pagar $20 millones a bomberos tras usar fuego en Torres del Paine BioBioChile",
    "publicada": "2026-12-01T18:48:13+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "6a271ffa2795d382",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Familia de carabineros y padre de tres hijos: Cómo fue el procedimiento que le costó la vida al cabo Jara - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSmxFTHZqblhrSEFScC1jcWZpbmMwM0dRYlVJQXllRmxPZjJUQklUeGN3aFFHUmJjMmhlaHFjUXBzaXZxQV84TExTS01QZ2FMVTNnRWc0QkNZdW9LWGhqc0FzQkZreEZTWHBaUUpfaWI0eWFBMzcwZzZhdGRteXE3YW55TzU5YTFkQmJhVVktSUpxT2p0dU1yUXFwNW9rRGpVN2VtczFkZVNOdw?oc=5",
+   "resumen": "Familia de carabineros y padre de tres hijos: Cómo fue el procedimiento que le costó la vida al cabo Jara Emol",
+   "publicada": "2026-12-01T18:50:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "e72530f7a42643a0",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yVzRvZjRqVmQ1SzdHeEtVNWRrRDZkejZ1cXBIREx1SlgtRFozamhSRi15blZkUzN0Umd1OEVEXzZRazh6N0JYcFFkcmlqMFpZd0libDg0c0laX0prYVYxZzB2M0RsV0FlSi1Dbl91dHVaZHFVRndrbQ?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T18:51:46+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "0d163d22541907b3",
@@ -6986,6 +7058,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "d272fe6e1670437f",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "¿Duelo crucial de U. de Chile con Unión La Calera será sin hinchas visitantes? - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOdTNyMkhrQWtmaTc4cTRfUnNFWXZaT200eW41N01nc2dWWmFaajZJbkM1Z1BzYnIzQjdNLU9xd2NXTm5WZHFqa1hFazEtQ1RQRDVRMWZ4UGJjd0tqa3lBZHJ4U2lnV1BhNE9wcHFJV041SHAwUHVLakxOOVpVYV9zNGZqU2dnOExyVTBYbWwyR1JSdkZIQzVUTjVOcnY0NWJSaVFQbEM4OHR0YXhyZzZBRzZoUTVObXNJelZTWVB5ckFHZ0hKWUFlTTN3MTRPVkJoY2hMVHo2NkVKZ3ZDamdmYnZGcUxSZGMzbktj0gGMAUFVX3lxTE9UQTZBaUhuYkpGUFJMeTZLajlGX09aSldCLS1BZ0w0S05aVXR6enpfS0xSOThaMC1pLTFXbmtSVHkyLXFfZWd4d0xGbE5WdkhVdjVQeTNBLW5DTzY1WHRhXzRLU3NkTTZFek1iT3Z0X2p6bEZBRDY1WG9mNFdZZGNmOGZHUFNlcFpQbTRK?oc=5",
+   "resumen": "¿Duelo crucial de U. de Chile con Unión La Calera será sin hinchas visitantes? Cooperativa",
+   "publicada": "2026-12-01T19:16:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "044500cfe7855757",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -7068,6 +7152,18 @@
    "resumen": "Los mejores personajes en la carrera de Michael Caine Cooperativa",
    "publicada": "2026-12-01T19:29:00+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "3790e4c84c7dbcdd",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yV2lfY19JUXRQMEV5dzBEZ2ZjUkNKYVdMOGJCREwyWjFnNXF3T1Q4ZldWMkRsY2RHb1NVZUZvVmkwWTdiWWRFbTVPZW8yV3Azdk9VWnhkc2VJa19iOFJlVkVZamFYNllYTHc?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T19:29:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "bc489d98d0d797fd",
@@ -8340,6 +8436,18 @@
    "resumen": "Encuesta CEP: desaprobación del gobierno llega a 69% 24horas",
    "publicada": "2026-12-01T21:06:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "8d516b5b39a18015",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0lSTFFaeWIwY1lMNHE4Wk1WdnBKLVZ1eHhiMEFOVTZQVzIyTVZoN1J0S3ljbjUxS2ZyNG1WRFBWN1Bvdi1zWEc3Q1VIb1ZxeEV2T2d6N05CazlVUkVkaEVYcGRpdkhPOGh2QjEtazU3T1liQk0wM0NYQUE1NmpXdWRsMF9NbERNS2VPRDNqaG1kSG10V0JtT0REc3ZNTDhQYzNnYUk5cUlKSmQ2YUJZ?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-01T21:06:50+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "d2d49caba7b2e7cf",
@@ -10070,6 +10178,18 @@
    "detectada": "2026-12-02T04:04:33+00:00"
   },
   {
+   "id": "dfbc8c383eb6f20d",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Coquimbo Unido respondió a Milad: Dan más ganas de cerrar bocas y llegar la final - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQSXJiM1hjLURPMUp6M0N0Yy00OWx3YW5IZ2tscFFfUDMtTXpvak5QV3ZGUnNVWVYyZmhRM2tkTUdfcGg0a0EycE1TSzlfb2M4QmVRNDQ2NklOWDQwYnNSU2toWVhRYjJZVHFLeEFSNFU0REtZM3BkcnlBV05jZ0x6VzdIM0dFRUstNzE4ZnBQaEV2N0diNUpuNEk5WlU0Rkk2UlllRFMxZjBIYkhWTjlEajhFNm5jQ2RTcUtCTGJHZ0gxS01nXzYzSXFnejhZODJOVXVQQWxhV01jRy10anpKTGU2cHlnRms3eWtONjhB0gGMAUFVX3lxTFBoZHJHWFRKcEQ4bVd4OVZLcEw0N2tvcEY3Z0xJUUZOeDdRNml0RklwR18tdUdqVk9EMzdkdGZaZjhOTnVKZVRiQkNBNU9kOERNOUwxbi1odGdfc0NGdGpaVUVNeU1xZU9tVzkxNS1HR0F0c2xMUkttcjNzNVRZTktWT0tWa19HZjAyVVFH?oc=5",
+   "resumen": "Coquimbo Unido respondió a Milad: Dan más ganas de cerrar bocas y llegar la final Cooperativa",
+   "publicada": "2026-12-02T00:24:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "5ad203056bd79e4a",
    "feed": "latercera-pulso",
    "fuente": "La Tercera (Pulso)",
@@ -10296,6 +10416,18 @@
    "resumen": "15 detenciones y siete condenas: el prontuario del sujeto que será formalizado por muerte de carabinero 24horas",
    "publicada": "2026-12-02T00:56:00+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "0ba5fa1e8fbbb6cb",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "15 detenciones y siete condenas: el prontuario del sujeto que será formalizado por muerte de carabinero - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSWk2WENWdXZLdXBUZXVkbTNmTjhjR3RzQmV5b0dQSmpNU1FKQl9xNkllb0tRb0ZHbEhFTWFyblB3T2RnYzZfOExpaUYzOWpRWEtxMk8xWmV1a3VKVDM5YjVxclpucUpzanpqLXI5V2tFZHBmMHdYZGw4cnZ5bjBvSWN0OWlxVGEzMjZDWmJjdw?oc=5",
+   "resumen": "15 detenciones y siete condenas: el prontuario del sujeto que será formalizado por muerte de carabinero 24horas",
+   "publicada": "2026-12-02T00:59:45+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "22364f64c20a87bf",
@@ -10920,6 +11052,18 @@
    "resumen": "China extiende hasta 2028 la exención de visado para 49 países 24horas",
    "publicada": "2026-12-02T02:45:00+00:00",
    "detectada": "2026-12-02T04:04:33+00:00"
+  },
+  {
+   "id": "9ef4546640c07ef3",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ONWxhSW5FZ3VTMlRMVDNHcmM4Q2ZLUmo1N3NpWTN4aWhrcndDdmhpdUVCSEV0endDUHpxOE1XTU13T19xRG1jbWpxbUYtM3hheU9FeGFjOU1KWUVyMlBv?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T02:46:30+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "537850196ae59f8f",
@@ -11558,6 +11702,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "84595c9090eb4fb7",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Alemania - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBfZ3hpa0tTZXFZOC1oV3hTSnA4WmdBVHRRRzlDWVN6UWNZNUdadTBpNTBlbkpiTWc3aXBlWFNqR0NkUV8xeHlXNXU3QUhSQmNXOHdyR0xLRUtrYWl3UDA0WjR4OUZsb2JOenJpZGE2bzFUR2FRY2RnQQ?oc=5",
+   "resumen": "Alemania 24horas",
+   "publicada": "2026-12-02T05:44:26+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "146e2a376aae63c3",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -11568,6 +11724,18 @@
    "resumen": "Turistas suizo y neerlandés deberán realizar millonaria donación por uso de cocinillas en Torres del Paine 24horas",
    "publicada": "2026-12-02T05:48:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "9088c5600dc96642",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zZFRybFZ3c2pLX3lpbUFFOUdoN2lNc0syQTRzVGY2a2FVdm1DdE1fT3UxTEhzMU5PajNUNEZ1Rlo1UXczLVJVdlBsTV9GUl9EZlBLQTg4MGpleFBnamJBWEp2OFpuZldVWVo2T1dLUFkyaGo3ckE?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T06:00:15+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "d1c1de9a2e5b8915",
@@ -11832,6 +12000,18 @@
    "resumen": "Sabotaje republicano sepulta investigación del caso Cerimedo El Mostrador",
    "publicada": "2026-12-02T08:10:55+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "d0e572a0580ab4e5",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Tendría \"mínimo 500 años\": Hallan tumba ancestral mapuche durante obras de puente Cochrane en Valdivia - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPeWlpZ2UzdWR0RzZMdjVGME1MRnhlbmhfS0VOeEV2OWVCZlRaVV92UlV2WlVmbW9Qc2tEejkwdng0aUJ3Smx1UUJiSW9vYjhlS1BiOVdFcmZBcmpEdnVPb0FzY21sVV9YNVlwS29nb3FNa2R5Sy11T0FXWHBSV1N1SUxaYVRhcnNmWFRYWlB5Rk5kSWtFWGdpMlZUSExhcTFzWXY4Q0xvLW1jY3hWWlNaWjBudVFhMk5IV2habGU3NnVjaXRQNGs1WnFZMHcxMmYySFdtbTBVLVZFT1NBUFB0endreXc1NWxFMVNGdVVRbTlYNWpwcXBOWWFHM0ZLM25RSnV5N0tOOXdJN1c4?oc=5",
+   "resumen": "Tendría \"mínimo 500 años\": Hallan tumba ancestral mapuche durante obras de puente Cochrane en Valdivia BioBioChile",
+   "publicada": "2026-12-02T08:15:09+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "4e20f7b3c6f7a673",
@@ -12698,6 +12878,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "5820d8f3bb7297ec",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Región del Bío Bío cumplió más de un mes sin un delegado presidencial titular - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQQVdVTGtwSTdDOS10Q2RPU0txMVhmaW9FTDBJYjlqcUhPMTZTZXo5ckZIWDhxZlFyOFNreWFCS3FpWUpFczgyRUtnekFoSFJFdS1meGtsMlZBSEl6SjVFdWxjQnJPUWw0ZjlRLVN0SGFUdy1ydFNXYTVlbXNxTDNmVzZ2N2JpblYyLVQxbmFKV0M3R1Z6cEVqT2RzMEVsVThBTlN5N25URzExMW4tcWNJRjhjdFFpWGVKc0ptVDh1dXVtb0lYVHdnTWVCNm01eUU0TmF4SWNSSE11UTNnclR3cWtnT2tfRDV0bmx4bEYzSQ?oc=5",
+   "resumen": "Región del Bío Bío cumplió más de un mes sin un delegado presidencial titular BioBioChile",
+   "publicada": "2026-12-02T11:40:12+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "f10688144093244f",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -12816,6 +13008,18 @@
    "resumen": "Marco Rubio advierte que la guerra en Ucrania puede \"metastatizarse\" a otros países Emol",
    "publicada": "2026-12-02T11:52:17+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "b7f01d472c94fc72",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Turba de al menos 10 personas asalta y apuñala a tres jóvenes que salían de una fiesta en Santiago Centro - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQlZlcjc1Y1RFYVo2MG0zMUJKankxSDdXeDdpQjNNR1RlMXhXa09Xdmd3RW1sTUhabFVPQ3ZBdEViLTF6TV9nTUFfbHlCeldMQ2tiY3g5SDJob1JLaGpQOVlQWEdoQm9aaU5jZzdvZ3lVTWFKWWFQd25HVnNOcVk5clN2Q1h6S0l5VUZUYmJESDNQR3Q2WVdUZ29qY3hCdEFlaEJZYQ?oc=5",
+   "resumen": "Turba de al menos 10 personas asalta y apuñala a tres jóvenes que salían de una fiesta en Santiago Centro Emol",
+   "publicada": "2026-12-02T11:52:17+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "2f9276566fd70d1c",
@@ -13094,6 +13298,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "02cb1c05dbe42be9",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "San Luis va por la revancha: inicia las semifinales ante Recoleta en el Ascenso - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQczl3ZFBWdTRrekt5ZDExUUNqTGxnbHRFbkFzYTRSZVlPVDluTzZDSmM1STlxZHI0YkVKQVE3Q1ZKM1QtRWhHbzlVUzllYmczdlNTTXcxMUJpanpTRVNDSFpZbjVUWFhERll2Nm1tLWJQNXRBSXowN0xubFJzS0tuWDEyUXJYUUNDVzhWSEczRWhKOG82eElUdlk4VHRWczF4NkhZYjNnS3h3eVBMMUpZWGdHZ0J6aVVydWNIdFR2Sm9ib25LNVBxeHV3TmRpWUo2NEU0RUh2M3RVMmYyZVZVWXVxM1hzNHpxOGRmLTM4RTE5ckXSAYwBQVVfeXFMUFNqYmVfLWhMUnFvUHczTWZvR3FvcF9oNWRPdk92SlUzN0lxcEJnUFpCVHlxaVJkVDRhTTdMR3A5UkRyZVlWdlRYcGlTX2hUeW1BaWRDQ0p4a00wWEd6SE16ZmRzUTR6R3dRRHlyVl9sQTA0bUl5SUZmeG1EVWtMLWp4WG1xVWZERXNHYng?oc=5",
+   "resumen": "San Luis va por la revancha: inicia las semifinales ante Recoleta en el Ascenso Cooperativa",
+   "publicada": "2026-12-02T12:17:56+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "0299381e39eb72f9",
    "feed": "gn-df",
    "fuente": "Diario Financiero",
@@ -13188,6 +13404,18 @@
    "resumen": "El Presidente cuestionó la demora en la comisión, presidida por el senador Vlado Mirosevic, y pidió agilizar la tramitación de proyectos de seguridad e inmigración con \"la rapidez que los chilenos demandan\". The post Kast arremete contra la Comisión de Constitución del Senado por",
    "publicada": "2026-12-02T12:25:27+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "a9ae6e9aa21ab418",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre henna negra - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE40aDk1dUNPcnludVJSck5nOG1Rd2E0U2NrNnpaalIzcmE4NU0xMHo3YkNOZjduNW4zYXg2R2RrcXBfZmtMek5kZmZ5NWcxQnFS?oc=5",
+   "resumen": "Todo sobre henna negra Teletrece",
+   "publicada": "2026-12-02T12:26:43+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "3d338f505570a88e",
@@ -13622,6 +13850,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "383ae7c328a082bb",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Mujeres en Chile mantienen menor deuda y morosidad que hombres pero enfrentan brechas en montos de crédito - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRTdOYnd0dzdhakdWa09nNnNzWWlKbG16RF8wLUF3eFAwam1nWTRfTms0ekNiNXZuN2lUanZvLTV2WnFRZ0MycXJXS1B5OWZpNDd3WWlsS2o3X1lFLUk0dEdTYXJDemNycktvWGRzYm9vRlc5WEdYb29zQkhPck1vWFlfdTJocVB2X1NnLUMyMmdjRktaM1VLckNGbi13cE5PeFdwQlFRMzQ?oc=5",
+   "resumen": "Mujeres en Chile mantienen menor deuda y morosidad que hombres pero enfrentan brechas en montos de crédito 24horas",
+   "publicada": "2026-12-02T13:07:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "5bd9e2c867624453",
    "feed": "gn-t13",
    "fuente": "T13",
@@ -13790,6 +14030,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "846b441978cd4365",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "El Festival de La Serena regresa a la TV tras 7 años: revisa la parrilla de artistas - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPc0tnalNhVlVBOUJhVzU3c1FSQ011RFdlYUw3NXFyWjVjNTB3dF9WeUFDbVU5OWM2SHl2TUZsX1NuM1Z2Y25EcDg5TXIzWVBHZXkyWGJYOFoyYkZLMHczYXI3WXNHOWNXMndTXzZKTXhXMTZiTEp1Z2d1VTducldHblRZdDE1LXlzTW9LM3M0SlBDZkJ6ZjRCM0JhYXMxMnFJM0pkbVFtMzBOeDk0RGRiLTZxSURIU19kN0lUaEQybk5FaDhpR0JRcERKRW9kUkhuVU1HV3l6OFZGenRYd25QRnNJSFVDN2lpLWJXaFZn?oc=5",
+   "resumen": "El Festival de La Serena regresa a la TV tras 7 años: revisa la parrilla de artistas BioBioChile",
+   "publicada": "2026-12-02T13:24:54+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "19b56c0004069a6f",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -13910,6 +14162,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "d640139c9e316def",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Presidio perpetuo simple a hombre que mató con más de 60 puñaladas a vendedor de joyas en Panguipulli - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPemdVbkYzTXhZZmsycjdaS0FyWDBrNlg0bnItY3IzdUtqakl0ZDhwT3RNM3d5blRMQ3FjZHZfWWltdUpKenBmVVlQUlk1dFlIWEtGdE5XSktsVzBSVGxNVmhuajFpdExxbU9QRlltTjh3d1FLbzZFYmNEbWR3aDA3X0V4c3BsVmV1SUhSM2JUZTh0OXYycUJsQzBWMUdfd3UtdldJckFpaXJZU2NYQ1lnMFM1RVV1Z3pqZUZ3VXh3NGdZQUVRS3ItcVllbHlKMjM5Z0k2cDdZM0d4NDJoZGkwOXdKcDlfMHJrMnAyRWpyd21SN0xsMHYyR1I4V3hIZkhWS25SNWJfTUxrN3dXTkNV?oc=5",
+   "resumen": "Presidio perpetuo simple a hombre que mató con más de 60 puñaladas a vendedor de joyas en Panguipulli BioBioChile",
+   "publicada": "2026-12-02T13:33:32+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "13e32b2da749a119",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -13958,6 +14222,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "a9c625562d650121",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "\"Nuestro hijo le tiene miedo\": Christina Ricci pide orden de alejamiento contra su exmarido - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOeXMxcHoxdE9FTjJkUi1VanV4YUpoWXI2Z1VvNzM3aUljSEJtRHlSa1pLbDd3eHhSRXJWM0NDcmFBYTJjbDNfQUFNUFhYZGx4emhnZDBBSzJmTFlSTmEtZGxKOW8wR09XdUYtVFFpd2M4bG5XcnlGZl9keHctWGZ0eF9iYUY1cnlZVHVLajBuZ3duMWJnYWlFdzdMUHBiclg5ZlJqSVM3b0lzTjR2YXp2YmYyaUYyeGI5ajBMQlNPM1k5bUlrcGJJTnhvTGFzTmx1YzEyM1VsRmZWRkFRd1JzbktmbUE0Z2FPOGNwaEpycm56eTFQSEVNUUczSFVaeHFONnc?oc=5",
+   "resumen": "\"Nuestro hijo le tiene miedo\": Christina Ricci pide orden de alejamiento contra su exmarido BioBioChile",
+   "publicada": "2026-12-02T13:42:15+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "414238172cad882e",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -13968,6 +14244,18 @@
    "resumen": "Kast se anota su victoria más personal: La apuesta del Presidente por la permanencia de Rabat Emol",
    "publicada": "2026-12-02T13:42:23+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "21ed72d2b20d484d",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Kast acusó a Mirosevic de \"obstruir\" la agenda de seguridad en el Senado - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQZUwxX2tSN2hJTHoyZjVrUWluU1FndXZUSUJ1RHdvT0JqSTRyaXhtZGI2RHBfV2FER3JFM0ptSTFBeE0zZnZUQ2JNSElGM2ZGVzZBS2Z1alhiM2hZbWVRU0pBWXVCUFVwSkdBX3BKRGZDbjROd1ZBeDF2akVpMU15VTdvejB2TGVxRk1lVV8zQVBwT0NSZHBobFB1ODhweDUwZ2d0NWh1YzZfenJrdnh2eGsybjNXWEpaSzh6eTRhWlhaTERqeHZsLWNYY3NZb0xPTmhWcFZ0ODgxSU95aF9LTHd3RU7SAYwBQVVfeXFMT29nZmtRdWhpb3BsSm1fNzVqVDdtZzJNNlZZNXVYRlZxalZxMUpaMHlYM1NtajJKSGY1UGdiQmpWU2xMSnRKNkxKTUJkdWgtOHhKZkViSzQwQ0RMNnJEcHBraThiZGF5QkU5LVFXLXduQ0hpRlZRckVKV21rMmxCUmZVN1FjemdhLUNNMWQ?oc=5",
+   "resumen": "Kast acusó a Mirosevic de \"obstruir\" la agenda de seguridad en el Senado Cooperativa",
+   "publicada": "2026-12-02T13:44:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "df7c6fe4597c4cf7",
@@ -14016,6 +14304,18 @@
    "resumen": "Fiscalía apela a libertad vigilada concedida a Karen Rojo y busca su regreso a la cárcel Emol",
    "publicada": "2026-12-02T13:47:14+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "9aa75603d7b50ca6",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NZHJoaDhrdTBGalpfNXltX3E5SFE3bkpDcjNIYzRid2Y0S1VnVUc1bVozUmNmX3lOcXB6Zkh6V1FsZkdWakM2MWdWaFBNM0tmUGhrRGpLOF9Bbm5JUTFDSmdUeU9LTjRzM0pWcnVkMUJLUQ?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T13:47:41+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "6f6860fa1e39ecf6",
@@ -14126,6 +14426,30 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "2a6b2fe2adf4fddf",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Chile no puede reactivar su economía endeudando más a las familias - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORk9WWEN1b0xHckV3R2tBMG5KUUlNT2hBaUwwdW9rWW9wUzVKRngzTXhMZFJIVVYyQ29tSXBIaEJsS3FBYi1vdWdTOVdRZGQtS05HM1lTbmtDQ1pLbXlMVU9kNmVDUHBJZ21pUkluRGU0akNFaW5pRUJqRFRUV0FsSjlyMlhQS0h1QUgtMHBxUlFBa29nVDJodDVaQXU0QXViUjh6dVoxalYtUHlmTzQya0VEUEI5NnprVnpyek5OOFdjRjB0d0VvLTRkMFBSd28?oc=5",
+   "resumen": "Chile no puede reactivar su economía endeudando más a las familias BioBioChile",
+   "publicada": "2026-12-02T13:59:04+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "2acde910d19b3cc5",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "El Mostrador - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMickFVX3lxTE11cHJkYnc2b2lnZzl6RVd1WERmTDd1V001N1dmWWhNcFNPbVpMWHg0QzIyQWlFd2FObzF3VE1YdW1DbWRPVXJfeTI0QjJyM0VUb0I0QXNPcW14Qnc1NlU3cERSVHFIci1XVlh5eG9xZW4xUQ?oc=5",
+   "resumen": "El Mostrador El Mostrador",
+   "publicada": "2026-12-02T13:59:33+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "7910a53c982992fe",
    "feed": "gn-24horas",
    "fuente": "24 Horas",
@@ -14148,6 +14472,18 @@
    "resumen": "YouTube Shopping se estrena en Chile junto a Falabella y Mercado Libre: los creadores podrán vender productos en sus videos Diario Financiero",
    "publicada": "2026-12-02T14:00:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "d5a299fe41032eb1",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Tour Innovación - UCM: Proyecto FIC detecta oportunidades para el riego eficiente de cerezos con sensores remotos e Inteligencia Artificial - Emol TV",
+   "enlace": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNRDB6RGxjWkRlUDhvUk50X09UaHFIdUlXeGlYY0tzamF1M1VxMEdmZ2l4c3BPblZMNEI3Q3dnTWxMRnR2alN0b240OVowTF9wR2NSV09SZ2JCY21mRGJzbTJZYXRfUzhEVkNWRGhOOXJXQnpBNWR0TWlvRDM5S3NhNkZ5ek5VQlZLa3FvaG9IN1NpRF9TQWNQSUljZzRnUGtobngwY0hmMmdNTzRvb09XcVVqMEhIYnkxMW03WVFhQS1WM0NzSkZDSEhfNG04R0hXdG5yc0NzTHZvalllU1FuNXFVM1Z3a1FjRER4OXI2WFNJWmhWZmNrR0h0RzNvb3NfbDFmZEhsUl8yMlpaMlE?oc=5",
+   "resumen": "Tour Innovación - UCM: Proyecto FIC detecta oportunidades para el riego eficiente de cerezos con sensores remotos e Inteligencia Artificial Emol TV",
+   "publicada": "2026-12-02T14:00:58+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "7aca4e004bf67209",
@@ -14234,6 +14570,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "3846d3d06f57e2d2",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Todo sobre mochila viral - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1EWm1jRVZSR0t3b2NTa2tXUlRuZVdzMW13T0RXd3I1WGFvdnpHeGViSkN2TUsxbWV3S0Z1bFVhdnJzNTJMallfemFPNDF2UkhhdHZR?oc=5",
+   "resumen": "Todo sobre mochila viral Teletrece",
+   "publicada": "2026-12-02T14:09:19+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "37bc8b94fc513c53",
    "feed": "gn-emol",
    "fuente": "Emol",
@@ -14256,6 +14604,18 @@
    "resumen": "VIDEO | Trataron de bloquearle el paso: el registro clave del accidente que provocó muerte de carabinero en Lampa Teletrece",
    "publicada": "2026-12-02T14:10:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "4f3973cca2b6d399",
+   "feed": "gn-biobio",
+   "fuente": "BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "’Vértigo’ confirma sus invitados y anuncia sorpresas para el bloque de humor - BioBioChile",
+   "enlace": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTlNMYml0Q0lJRE9vc3NzUEJLTVVJT1hweVhySkJmUVpFX18teG9MUVkzTjJLVjdqMUVEVFpoY2JhdTRDNXFiYzIwa2lzVWxjOVVNWEVrSy0tRnFOcVpNRHlINUFXYm53cy13RTVxMnl0bDNEMmF1UnRsTXNqM3hDc3FmMEZ2YWZRUVFfbURoYmZGeTV4Mlg3ejd3TmZ1Z2FwYlFkYmI0MG1UMkFIa1pZRGZGa3hURk5KMXZWMVBlYkNLTWxFLUJVNVRSenFqT28ySlE?oc=5",
+   "resumen": "’Vértigo’ confirma sus invitados y anuncia sorpresas para el bloque de humor BioBioChile",
+   "publicada": "2026-12-02T14:14:23+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "7dd8b7fb67bc5ad8",
@@ -14378,6 +14738,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "64d8797fff1e7433",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Columna de Andrés Kogan Valderrama : Denuncias falsas: ¿Padres separados unidos contra las mujeres? - Opinión - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeWd4VGlqalNieDVpbjl4cDY5aVE0aW5iYkhwM2w3N3NXLW5SOUxUTFRaMlMyRUNqVjhlZHpGY1JvdHZmeGJMOGsxeTh5ZmQtWEZ2eXhHMWNZU2pFeWNmcGtEekZadXJCNFdPSmdLZzhaQ3NnQ3IxdkxKUTkxZGw4cjZrUnVES1lsNXZxcC1iSnJIZGZXeDNVVEtrNU9BSGZWOWJKS0N4UnhBaGVFZVZJTnFIRGFMcDh0MU1IUDU5MnFJajNkUnJUQWRn?oc=5",
+   "resumen": "Columna de Andrés Kogan Valderrama : Denuncias falsas: ¿Padres separados unidos contra las mujeres? Opinión - Cooperativa",
+   "publicada": "2026-12-02T14:23:24+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "80e96a4a76c42508",
    "feed": "gn-cooperativa",
    "fuente": "Cooperativa",
@@ -14426,6 +14798,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "8930b4b6dca5f384",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Detienen después de un año a madre adolescente que habría permitido agresión a su bebé - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTnZjeDVmYmE4YXh0NlhxQU5iS2FyVzhOa3ZCT2tpOWoxREx0WDIxNFFqa2hGNVpTd0JNVEVXNktyQXFUc2cxMDdIQWdTbXJVVVFyRGdMQjcxZk9ZWTlhVEFfNWVVWnVvVGpkZHZYQW5oM19VTTZYYUxWd0J1a2FzYU5iRDFIaGJhTDdoMVVubll5aEtzYjFWeWZ0N0xaVzJoeHg2RkNZcWZRcnZvMEhjeXV4V3JZaWRf?oc=5",
+   "resumen": "Detienen después de un año a madre adolescente que habría permitido agresión a su bebé Teletrece",
+   "publicada": "2026-12-02T14:25:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "b3a3168693afbd74",
    "feed": "gn-df",
    "fuente": "Diario Financiero",
@@ -14436,6 +14820,18 @@
    "resumen": "Ahora en DF | Chile firma acuerdos de seguridad fronteriza con Estados Unidos: “Somos el principal socio estratégico en los temas que más preocupan a los chilenos” Diario Financiero",
    "publicada": "2026-12-02T14:26:00+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "5a44847072456b86",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "\"Emily in Paris\" presenta trailer de su sexta y última temporada - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcmZZc05zdWI3QVg4VWtjSGVVX0pwbmd2YzNuYnh2MlFLQUlEUFpCc0duc3hXUzBXdnRJMldTX3RKbmFnSl9xb2NGTi1SeUYwS2JOWHhHRmswRnQ2YnJrMnJxblVIMGpCcE9MeVNSMldPY2F5aVFlYjB1b2tzYkpQZExpalZCWlpaUEJabl9fLUJ3R1hpVUttc185YmYzVG9LbmRrSnp0cW5zRzZTZE5JZnMtalBsSy1SdmVNakIyd3FpTUhOUDhkbUFGTHVHbUF3MlZyekxwNNIBjAFBVV95cUxPeVlrS3pMSWZfOWVfVWxxbVpNeUUtV3VtZ2VsSDFWcHl2ck9saXRCdENPeTJxZVkzZG1OZmoyby1NNGJmSE1HZXFmb3M3eUJqMW5XeEloSVFlN0dzcklLbHZCN3hKdmNYOWYxT1FBU3pjT05xQnl6bU9ZLXRWMFRjTlFKWHZnRTN5Y0liUg?oc=5",
+   "resumen": "\"Emily in Paris\" presenta trailer de su sexta y última temporada Cooperativa",
+   "publicada": "2026-12-02T14:27:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "3f2430870d1d7f32",
@@ -14498,6 +14894,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "62e8a8f675b484fa",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Bolsa chilena vuelve a caer mientras Wall Street opera mixto con miras a los datos de empleo que se publicarán este viernes - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13MDZYWWowd0I4UWRuLUYxaVIxNUs2WWNlYTdHSWY4UmlDSW4zd0RIMkNRYjJLaTJ2QmttMUJmOFVoQTlaUENOaWUwU0dYM09jRW91SXJ4Qk9Eb1lyb3pSNDJIOHRCZksx?oc=5",
+   "resumen": "Bolsa chilena vuelve a caer mientras Wall Street opera mixto con miras a los datos de empleo que se publicarán este viernes Diario Financiero",
+   "publicada": "2026-12-02T14:36:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "688d94d992ba3e03",
    "feed": "latercera-pulso",
    "fuente": "La Tercera (Pulso)",
@@ -14508,6 +14916,18 @@
    "resumen": "El gremio exportador estima que los envíos de cereza serán menores en un 30% frente a sus primeras estimaciones para la temporada.",
    "publicada": "2026-12-02T14:36:42+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "c53e2677ec55eabd",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Aumento de amenazas de espionaje contra las gigantes tecnológicas: 'NYT'",
+   "enlace": "https://www.france24.com/es/programas/revista-de-prensa/20261202-aumento-de-amenazas-de-espionaje-contra-las-gigantes-tecnol%C3%B3gicas-nyt",
+   "resumen": "El escándalo de Jensen Huang, de Nvidia, por espionaje es uno de los varios casos que han preocupado a los oficiales de inteligencia y las gigantes tecnológicas, según el 'New York Times'. Hay una modalidad en aumento conocida como trampas de miel: agentes encubiertos que buscan ",
+   "publicada": "2026-12-02T14:37:08+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   },
   {
    "id": "5059eb30bf85e164",
@@ -14522,6 +14942,18 @@
    "detectada": "2026-12-02T14:45:30+00:00"
   },
   {
+   "id": "fe5893dc0e17b21a",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Mirosevic responde a críticas del Presidente Kast contra la comisión de Constitución - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxObGs1TkRCRHVDQWlRdkVRSmpFRXJTdVRreWlLS2EtRmQ0SmJnYVM0QlFQcnlnbHg3RzFOVHBCME0xTVJnalhnN25wSEI4Y09aR0EwdFVNRkJtbjRxVnBBdDdtUHZsSHU3aUxwUXJRZlVBYjR0cUZhS1dIVHc5S2pEU2JkdENEZ0QwVlRRc0pxeXhXR3dWT0k5OVlOQXVzb1pDbHdtWk02YVloTm1HYTdJdXhKVmxpUQ?oc=5",
+   "resumen": "Mirosevic responde a críticas del Presidente Kast contra la comisión de Constitución Teletrece",
+   "publicada": "2026-12-02T14:40:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
    "id": "9f4373a9a100819c",
    "feed": "lanacion-cl",
    "fuente": "La Nación (Chile)",
@@ -14532,6 +14964,510 @@
    "resumen": "Una médico rusa de 42 años murió tras ser atacada por un hipopótamo mientras caminaba junto a su marido en un complejo turístico de safari en Sudáfrica. La Policía abrió una investigación para esclarecer las circunstancias del hecho. El ataque ocurrió la noche del sábado, cuando ",
    "publicada": "2026-12-02T14:40:54+00:00",
    "detectada": "2026-12-02T14:45:30+00:00"
+  },
+  {
+   "id": "d25896fd9417ce99",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Alvarado detalla revocación de 232 pensiones de gracia y apunta a que recursos públicos \"se utilicen de verdad\" - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUDdMc1dCd21pLXlpRHEyUjNxX2VqNlF2UFctU1Y5bHBWbnpVVXBaQUxLZnJvWS1jODVKUGNSZlRWVF8wMFEyLV84S3VEX2pKamVDc05ldVFTZFhKYXNFZHJDQ0FKZ3VyTXhFOU1zNzBuS1lOa1l4YkpTZTVJSUpVclVDVDhSbEN5OGNNMmVmNHRsdXF5TzRXTVpmSVcwYmJveXc?oc=5",
+   "resumen": "Alvarado detalla revocación de 232 pensiones de gracia y apunta a que recursos públicos \"se utilicen de verdad\" Emol",
+   "publicada": "2026-12-02T14:41:29+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "8ca11429ac3ecf59",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Enap analiza con española Ignis abastecimiento de energía a data centers en Magallanes",
+   "enlace": "https://www.latercera.com/pulso/noticia/enap-analiza-con-espanola-ignis-abastecimiento-de-energia-a-data-centers-en-magallanes",
+   "resumen": "La compañía estatal firmó un acuerdo que permitirá ver la factibilidad técnico-económica de un proyecto para proveer de energía mediante generación eólica y térmica a partir de gas natural.",
+   "publicada": "2026-12-02T14:44:03+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "5517e7effb22392d",
+   "feed": "gn-df",
+   "fuente": "Diario Financiero",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Industria naval de Los Lagos y Los Ríos crece casi 10 veces en dos décadas y astilleros alistan inversiones para nueva fase de expansión - Diario Financiero",
+   "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSUt6dmZ5R0dFS2xHdm1OTGlfb2lrQjAwN2NGZk53eWwwN1J1RE9RenhScHdrVlRTSVVlQkFaZ0htUXVFQkxGTHFrczFBNS1NYVU4WTUyLVNuQmdVTDNPT3FQeV9yRzRQU2ZtWG13cG9rMlRfeXl5T0JKWWdlT0NobnR4OTZoMTV2MVF6elRGaURCY3NKekJrNmNmWHB3QmM0V1h3?oc=5",
+   "resumen": "Industria naval de Los Lagos y Los Ríos crece casi 10 veces en dos décadas y astilleros alistan inversiones para nueva fase de expansión Diario Financiero",
+   "publicada": "2026-12-02T14:45:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "46e39126b31ae8c6",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "“Crueldad sin límites éticos”: nietos del empresario Jaime Santa Cruz lanzan nueva ofensiva contra sus tíos por herencia",
+   "enlace": "https://www.latercera.com/pulso/noticia/crueldad-sin-limites-eticos-nietos-del-empresario-jaime-santa-cruz-lanzan-nueva-ofensiva-contra-sus-tios-por-herencia",
+   "resumen": "El litigio por la herencia del fallecido empresario Jaime Santa Cruz López, cofundador de firmas como Lipigas, ABCDin y Blumar, entró en su recta final tras el cierre de la etapa probatoria.",
+   "publicada": "2026-12-02T14:46:35+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "7bbb7ea511d7566b",
+   "feed": "bbc-mundo",
+   "fuente": "BBC Mundo",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Cómo el fallecido magnate Warren Buffett se convirtió en el \"inversor más exitoso del mundo\" (y por qué donó parte de su fortuna)",
+   "enlace": "https://www.bbc.com/mundo/articles/cm0rk94lpqv2o?at_medium=RSS&at_campaign=rss",
+   "resumen": "El filántropo estadounidense apodado el \"Sabio de Omaha\", por su perspicacia en las inversiones, instó a sus colegas multimillonarios a donar gran parte de su fortuna.",
+   "publicada": "2026-12-02T14:49:39+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "dd19446f5f784620",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "TDLC ordena suspender nuevos cobros de Mastercard a otros dos procesadores",
+   "enlace": "https://www.latercera.com/pulso/noticia/tdlc-ordena-suspender-nuevos-cobros-de-mastercard-a-otros-dos-procesadores",
+   "resumen": "Los nuevos cobros de la marca de tarjeta asociados a pagos internacionales estaban programados para comenzar a regir este lunes 30 de noviembre. Pero la semana pasada el TDLC dictó esta medida cautelar solicitada por Ebanx y ProntoPaga; y ahora también se sumaron los PSP transfro",
+   "publicada": "2026-12-02T14:50:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "baeb879b8b0d1d95",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Las estrategias de inversión de Warren Buffett en algunas de sus frases",
+   "enlace": "https://www.latercera.com/pulso/noticia/las-estrategias-de-inversion-de-warren-buffett-en-algunas-de-sus-frases",
+   "resumen": "El inversionista murió este martes a los 96 años, dejando tras de sí una fortuna de casi US$160 mil millones.",
+   "publicada": "2026-12-02T14:50:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "3ef05a252732e739",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "\"El Presidente falta a la verdad\": la respuesta de Mirosevic a Kast tras emplezamiento por proyectos de seguridad - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOeHJNNHQ0Zl9uQmZYVUhibWxpVXgxdzkzU1hJcWZxODc5MXFfeUhzNlNaNzdZU2pNams1NXBYU2s2NGN4emVZX1M2TTNsREJQWHJ3ZVNxeGFqX2JtMlZIcGMwZVp3aDhrMU5fZmRaY0NwNm5vd01DTzlhWGZGdW9ReHRlZFdwcmk2NVA0SzhWYnTSAZYBQVVfeXFMTWlVc0p5Rlotc0VDMFRqUUphbjJCZ1JlZVZlYnc4M2NOdUN6QmdleHFKSlFES1U0c214WWR0YTZxbHN4ZmdMeE5abEREZDhKQkduUmNiYnQzNUFmY3lnQmtTRGI5V3R3a0k5ekpXTkdlUW5zSjdPRUhwYWVRTnhDaXA1Ym9nQmtaM1B3LVNsdFFtU0tORThB?oc=5",
+   "resumen": "\"El Presidente falta a la verdad\": la respuesta de Mirosevic a Kast tras emplezamiento por proyectos de seguridad 24horas",
+   "publicada": "2026-12-02T14:52:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "0fc26c4d50c1378d",
+   "feed": "dw-es",
+   "fuente": "DW Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Marco Rubio: la guerra de Ucrania puede \"metastatizarse\"",
+   "enlace": "https://www.dw.com/es/marco-rubio-la-guerra-de-ucrania-puede-metastatizarse/a-80118984?maca=spa-rss-sp-all-1122-rdf",
+   "resumen": "La OTAN debate derribar misiles rusos sobre Ucrania. El secretario de Estado de Estados Unidos, Marco Rubio, alertó de que la guerra en Ucrania puede llegar a afectar incluso a miembros de la OTAN.",
+   "publicada": "2026-12-02T14:53:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "5ab633ae97604ae0",
+   "feed": "lanacion-cl",
+   "fuente": "La Nación (Chile)",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Comienza el pago del Aguinaldo de Navidad para pensionados: Revisa los montos y requisitos",
+   "enlace": "https://www.lanacion.cl/comienza-el-pago-del-aguinaldo-de-navidad-para-pensionados-revisa-los-montos-y-requisitos",
+   "resumen": "Con la llegada del mes de diciembre, el Instituto de Previsión Social (IPS) dio inicio al proceso de pago del tradicional Aguinaldo de Navidad para pensionados. De acuerdo a lo informado por el IPS, el aporte beneficiará a más de 2.880.000 personas pensionadas. La ayuda económica",
+   "publicada": "2026-12-02T14:54:50+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "992ad98dbc8c4c63",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Ecuador vota dividido en las locales: ¿pierde impulso político Daniel Noboa?",
+   "enlace": "https://www.france24.com/es/programas/el-debate/20261202-ecuador-vota-dividido-en-las-locales-pierde-impulso-pol%C3%ADtico-daniel-noboa",
+   "resumen": "Más de 13 millones de ecuatorianos acudieron a las urnas el domingo en unas elecciones locales que dejaron un mapa político fragmentado. Los resultados ponen a prueba el alcance real del poder del presidente Daniel Noboa frente a un correísmo que, pese a competir sin las siglas d",
+   "publicada": "2026-12-02T14:55:51+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "44207cc2d76eab41",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Rosario Navarro por mensaje del Presidente al empresariado: “El trabajo político está lejos de haber terminado”",
+   "enlace": "https://www.latercera.com/pulso/noticia/rosario-navarro-por-mensaje-del-presidente-al-empresariado-el-trabajo-politico-esta-lejos-de-haber-terminado",
+   "resumen": "Aunque aseguró que \"la inversión no ocurre por decreto\", la representante gremial destacó la necesidad de continuar avanzando en medidas laborales y de permisos ambientales.",
+   "publicada": "2026-12-02T14:56:18+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "68ebe68d74159ce0",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Redes que Unen: San Nicolás - Emol TV",
+   "enlace": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5ZR1Q0cUoxS0ZEUWo2MTJjMzg4V25VZTgyVlNBcjkzWG44TDdMR2NKTDRIaGlpbHVjUGpGd2ZVQ05jaWwxUDVWLVRYWklXNU81aC1JSmZwUVV1ZEFfWXI1aVNRY28wdTRMOFhiX2gwV1lDZk1SbTFwVmtvRQ?oc=5",
+   "resumen": "Redes que Unen: San Nicolás Emol TV",
+   "publicada": "2026-12-02T14:56:30+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "9abfe926a345684b",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "OTAN, dividida sobre derribar misiles rusos en Ucrania; Rubio teme que la guerra se extienda",
+   "enlace": "https://www.france24.com/es/video/20261202-otan-dividida-sobre-derribar-misiles-rusos-en-ucrania-rubio-teme-que-la-guerra-se-extienda",
+   "resumen": "La Organización del Tratado del Atlántico Norte (OTAN) sigue dividida sobre derribar misiles rusos en espacio aéreo ucraniano: Polonia y Lituania apoyan estudiarlo, mientras que Alemania y Suecia piden cautela. Por su parte, el secretario de Estado de Estados Unidos, Marco Rubio,",
+   "publicada": "2026-12-02T14:57:53+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "2272fa427273d5df",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Directo París y las propuestas de los candidatos presidenciales Le Pen y Mélenchon de dejar la OTAN",
+   "enlace": "https://www.france24.com/es/video/20261202-directo-par%C3%ADs-y-las-propuestas-de-los-candidatos-presidenciales-le-pen-y-m%C3%A9lenchon-de-dejar-la-otan",
+   "resumen": "La participación de Francia en la Organización del Tratado del Atlántico Norte (OTAN) hace parte de los temas de debate en las campañas presidenciales de 2027. Los dos candidatos favoritos en las encuestas, Marine Le Pen y Jean-Luc Mélenchon, proponen alejarse o salir de la alian",
+   "publicada": "2026-12-02T14:58:33+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "be657f1637115e03",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "Nathalie Cabrol, la científica que explora el desierto de Atacama para buscar vida en Marte - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOb0Y4VEJ6Zlg4bXRObFFnZVNxN2VqeGtnMWxYWktXNVVWaVNJZ2p3bWhzWHpNcHdqUWVoUjNPSmZQZEdpa0s2UVpZWnRPdEc1NW1mLTlkUG9pUS16RXUzYjh2a0tFNzUzeUFCQjB0aGxNNHBaLTRKTnFyVXdZc3pCOGQwajN3VG5EbFR0ckZnS3N2V0JzMkU2eXVKbEtwczZ5cWFjMG9HYkpuZzRHMTRwQjBiQTdacmFLa0lHVUlQYmw0NTJnSXBhcmpJcXpKS194T0piLVRjOG4xSG1OYkE?oc=5",
+   "resumen": "Nathalie Cabrol, la científica que explora el desierto de Atacama para buscar vida en Marte El Mostrador",
+   "publicada": "2026-12-02T14:59:07+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "7f2bcd0fa5bae407",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Se acaba la era del “Cachorro” Díaz como el todopoderoso dirigente sindical de Enap",
+   "enlace": "https://www.latercera.com/pulso/noticia/se-acaba-la-era-del-cachorro-diaz-como-el-todopoderoso-dirigente-sindical-de-enap",
+   "resumen": "Hoy se llevaba a cabo una asamblea de los sindicatos de la petrolera estatal, en la que se elegirá al nuevo representante de los trabajadores en el directorio de la empresa, cargo que ocupaba desde 2023 Nolberto Díaz, quien también fue presidente de la federación sindical de Enap",
+   "publicada": "2026-12-02T14:59:10+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "4d5a16a3462dce69",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Seguidores de Netanyahu se manifiestan en Israel por posible formación de Gobierno de Eisenkot",
+   "enlace": "https://www.france24.com/es/video/20261202-seguidores-de-netanyahu-se-manifiestan-en-israel-por-posible-formaci%C3%B3n-de-gobierno-de-eisenkot",
+   "resumen": "En Israel, el centrista Gadi Eisenkot, rival del primer ministro saliente, Benjamin Netanyahu, asegura estar a punto de formar Gobierno tras alcanzar acuerdos de coalición con los partidos de su sector político. Sin embargo, esta posibilidad suscita el rechazo de partidarios de N",
+   "publicada": "2026-12-02T14:59:55+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "3b9a6c0128c661c6",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Jensen Huang, de Nvidia, niega ante el Congreso de EE. UU. haber sabido de desvíos de chips a China",
+   "enlace": "https://www.france24.com/es/video/20261202-jensen-huang-de-nvidia-niega-ante-el-congreso-de-ee-uu-haber-sabido-de-desv%C3%ADos-de-chips-a-china",
+   "resumen": "Jensen Huang, director ejecutivo de Nvidia, compareció el 1 de diciembre en su primer día de audiencia ante el Congreso de Estados Unidos. Los legisladores estadounidenses le preguntaron sobre su relación con una supuesta espía china y el posible desvío de chips hacia el rival as",
+   "publicada": "2026-12-02T15:02:46+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "b3a4252e20996138",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Columna de Margarita Ducci Budge : COP31: la oportunidad después del fracaso - Opinión - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMGNWem5BMmpEUTkzWkE5ZEpmMDh5N3pJZ2RLVi1hUFlVbkNGTkdVb0VOaGttNXZRamU4M3lLNnlDUFF5bVJRS1MxME5oWkxrMGxhYkpwZ1dXQ2FxT0NVR2diQmtWZm1YaXMxcEEydVB5XzdFMndmUzQ1OXAxSlZMTVNEbVJETnZIZTdwUnBnLV9oamdrY1RfMEZ2UjljZGtKZ2pRTkozaTBEZzl3Vm9zd002Q0VNX0Vt?oc=5",
+   "resumen": "Columna de Margarita Ducci Budge : COP31: la oportunidad después del fracaso Opinión - Cooperativa",
+   "publicada": "2026-12-02T15:04:08+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "e31439941c4c0f9e",
+   "feed": "lanacion-cl",
+   "fuente": "La Nación (Chile)",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Motoristas que trasladaban a detenido por muerte de cabo 1° Camilo Jara chocaron entre ellos",
+   "enlace": "https://www.lanacion.cl/motoristas-que-trasladaban-a-detenido-por-muerte-de-cabo-1-camilo-jara-chocaron-entre-ellos",
+   "resumen": "Dos motoristas de Carabineros que apoyaban el traslado del único detenido por la muerte del cabo 1° Camilo Jara chocaron entre ellos en la comuna de Santiago. Uno de los funcionarios resultó con fractura expuesta.Ambos colisionaron en el sector de avenida Manuel Rodríguez con cal",
+   "publicada": "2026-12-02T15:04:34+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "0c0da5fb238265ad",
+   "feed": "theclinic",
+   "fuente": "The Clinic",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Estos son los ocho restaurantes chilenos reconocidos en el ranking de los 100 mejores de Latinoamérica: por primera vez una chef mujer se queda con el primer lugar",
+   "enlace": "https://www.theclinic.cl/2026/12/02/ocho-restaurantes-chilenos-reconocidos-en-el-ranking-de-los-100-mejores-de-latinoamerica-por-primera-vez-una-chef-mujer-se-queda-con-el-primer-lugar",
+   "resumen": "La edición 2026 de Latin America’s 50 Best Restaurants incluyó a ocho restaurantes chilenos entre los 100 mejores de la región. Boragó volvió a liderar la representación nacional, mientras que Kjolle, de Lima. The post Estos son los ocho restaurantes chilenos reconocidos en el ra",
+   "publicada": "2026-12-02T15:05:46+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "f326ac3eb4f041b1",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Dan por muertos a 224 migrantes desaparecidos tras naufragio de embarcación que salió de Senegal a las Canarias - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNmU5UHB6eHQ4ZFFYc3lOX0tpNXBvaEpxYV91Yk9GUFZFbDY3UHUxTnprbHNicWVWeUc0LUVOSUpXcEliR2RFRjgwZDRYV0toLV9GUjlxOWowcURvVXI1WE9pQlpJdWxfcXl2ZG0xZlJjcHZFUDB5ZnlJSE9Ud3pNVGVJSGt2X0JIZldkcHlvbmk1R0NXS3hrTjFIdVhsekRzWTQ1eUJmamZSN09mX3g5bjh3?oc=5",
+   "resumen": "Dan por muertos a 224 migrantes desaparecidos tras naufragio de embarcación que salió de Senegal a las Canarias Emol",
+   "publicada": "2026-12-02T15:07:17+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "5ab15d51e2f425bf",
+   "feed": "gn-t13",
+   "fuente": "T13",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Alvarado defiende revocación de 232 pensiones de gracia del estallido social - Teletrece",
+   "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVUxraVd3WmJsc2xzdUVTSDdoWEZ0Z2U0bnJUMHdhbWpOY25LbzVSMFA5SWZ5VHVTTE5QN0w5UTFsYUZsUEl5RHJsS1JRbGFiZllfVG1neWdGVjlPQnRvTGM4cTBWS1B0TWlYX3dZZHVvYjJGU3NaSmxfRDNjNGFWZ3hxRUczZVVLRzJtZm1yYnpWbmVaZzJfeXZGVkJkNkhnY2pjelJqdGlUNkNZYVJGMFRUUU83Ylk?oc=5",
+   "resumen": "Alvarado defiende revocación de 232 pensiones de gracia del estallido social Teletrece",
+   "publicada": "2026-12-02T15:10:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "b4ffa287de15878a",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Los hutíes de Yemen: de insurgencia local a actor clave de desestabilización en Medio Oriente",
+   "enlace": "https://www.france24.com/es/programas/expreso-de-oriente/20261202-los-hut%C3%ADes-de-yemen-de-insurgencia-local-a-actor-clave-de-desestabilizaci%C3%B3n-en-medio-oriente",
+   "resumen": "Hasta 2023, los hutíes eran vistos principalmente como una insurgencia local confinada al conflicto en Yemen. Sin embargo, tras el inicio de la ofensiva militar de Israel en Gaza, el movimiento dio un salto estratégico que lo proyectó fuera de sus fronteras y culminó en 2026 con ",
+   "publicada": "2026-12-02T15:10:10+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "2cc70df30b3ea32f",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Arraigo, pago de $50 millones y disculpas públicas: Formalizaron a 14 extranjeros por daños al Gigante de Tarapacá - Emol",
+   "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPalU3M1BaUkhERkdSLV9mNzZaanRxQlNJZkwtTkRZdmY4dGRtdUhCeEJ2YjBqcTE2amVPQklmT0wyZ1JwWGJZa3ZTdXl5MTFadk1xak1wVi1FamlhS041TVF0emJzNlNSVXpicnVnUnZJU2VMU3NxZHNDdXVmUnVXbzJVSk40R0JIbDA0NlpLZno4UHlTbm9NNWRfT3NtZnFzSWc?oc=5",
+   "resumen": "Arraigo, pago de $50 millones y disculpas públicas: Formalizaron a 14 extranjeros por daños al Gigante de Tarapacá Emol",
+   "publicada": "2026-12-02T15:11:30+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "684524cb7d48a8c4",
+   "feed": "gn-24horas",
+   "fuente": "24 Horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Claudia Castañeda, secretaria ejecutiva de Fundación Trascender: \"El voluntariado genera cohesión social\" - 24horas",
+   "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSFRtbHlseW5uZ0dac2F3cTNXaFJkOUFkODN3UWtrWmVqOFVaOElPQk5qbndLbkpMTGVnajJZOV9DUXVyNGF6OXZ5TnJjX0xxOHBleXhhRGl2TUJPcVduUHowcVhldGI2T0VGUUtJdUpFYWZ1T3lQWWVTTTgzT2g2bG5xNUVIZ20tY0dYN0o5NnBhUFRNV0p0YXVqY1pPQWY3aUdBN1hkQThGLURJTGJkOURlUmY?oc=5",
+   "resumen": "Claudia Castañeda, secretaria ejecutiva de Fundación Trascender: \"El voluntariado genera cohesión social\" 24horas",
+   "publicada": "2026-12-02T15:13:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "5dce962345ae9551",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "A un mes de la tragedia de Jesús de Miguel: Arquero Owono volvió a entrenar con el grupo en Andorra - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNT0ZXWWhHVUlLTXRTdTZyR1VxVmQ2VDlTdkRiYjRBSFFaWjFoNWNoc0ZZanNlRmJEdHlLcWdvcjh6bjNHVUlIQXUzVy1FZC1ST1dnN0ZWN1VsbDBYYkNmQlFqNEtOaEFocXBWMW5MWVJNRzh4Q2FoMWVrdjZLUXRFbE5YZDg2MnNFeFBIZGpMV3RPODRWNHJGeDBXOWE4UkFudU5LVHV1bFNCaEM3UkNfVFJLX1B4aTF1aHJQMGhva1NaR3NUTkN4cXF6djNSTnFTckdHb3J1SDZZeXhodjFQSWF1b1IwclJmcVHSAYwBQVVfeXFMTWhzRmZXNmpxTVlQNFZUeFdRMG5TU2JzZWFXYUtwRzFISFp6Y01fbzlMZmZQeDQ5T3BOVFo1VVNra0dKWEttWEhCX3VEOUkteXFlUUhhN0FNM1RiSTYwSENBQ0w2T2xUWVFCMzNIVTV4RS00QjJXcHVrVU5HTmtmU1dEZ2lVZ3R1UzdvTlM?oc=5",
+   "resumen": "A un mes de la tragedia de Jesús de Miguel: Arquero Owono volvió a entrenar con el grupo en Andorra Cooperativa",
+   "publicada": "2026-12-02T15:14:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "6822c54df30a6c95",
+   "feed": "theclinic",
+   "fuente": "The Clinic",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "De las teleseries de Canal 13 a Hollywood: cómo Cristóbal Montt se convirtió en el primer chileno en actuar en “Grey’s Anatomy”",
+   "enlace": "https://www.theclinic.cl/2026/12/02/de-las-teleseries-de-canal-13-a-hollywood-como-cristobal-montt-se-convirtio-en-el-primer-chileno-en-actuar-en-greys-anatomy",
+   "resumen": "El intérprete chileno, con trayectoria en teleseries y series estadounidenses, se integrará como invitado a la temporada 23 del drama médico. En conversación con The Clinic, repasa su llegada a Los Ángeles, el rodaje y su recorrido profesional. \"Me costó un montón cachar qué tipo",
+   "publicada": "2026-12-02T15:15:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "66eddc74a4413b37",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Es tan corto el amor y tan largo el olvido…",
+   "enlace": "https://www.latercera.com/opinion/noticia/es-tan-corto-el-amor-y-tan-largo-el-olvido",
+   "resumen": "",
+   "publicada": "2026-12-02T15:15:38+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "ca5d332b82fb2327",
+   "feed": "gn-elmostrador",
+   "fuente": "El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "titulo": "Mirosevic acusa a Kast de faltar a la verdad y rechaza críticas por tramitación de leyes de segurida - El Mostrador",
+   "enlace": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOOHhFREFpcXVlWGpZT1dkSDBUQzFOWkF6ejFzNzB6aEFrNXFvTENrSWpnOTZHS3BpOGUxN0hIWkpGcWw5a0lhcmY2QU4tZ1VDWFJmb0NQbHFFR3pRd2tkWVFka2VGak0wZUNBRnNSNF93Q1Zxb04yX1M4TkFUSW45Y1U3NDVLN21yUVpaajlCdmpMU2JsSHlOS05EZ2N6Q2tEajZRMzJxTXViMEFQZlRUNnlZRkk3dnhJNWpyX1lJSDlzNzdlU2Nzc2lTU21aZ0g4OUc1V21CckVNLUpkX2JlVWlYOWVoVUpV?oc=5",
+   "resumen": "Mirosevic acusa a Kast de faltar a la verdad y rechaza críticas por tramitación de leyes de segurida El Mostrador",
+   "publicada": "2026-12-02T15:16:57+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "5961028f3320f8c5",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Sin acuerdo en la OTAN mientras se intensifican los ataques rusos en Ucrania",
+   "enlace": "https://www.france24.com/es/europa/20261202-la-otan-discute-en-bruselas-los-pr%C3%B3ximos-pasos-en-ucrania-ante-una-amenaza-de-met%C3%A1stasis-de-la-guerra",
+   "resumen": "",
+   "publicada": "2026-12-02T15:17:41+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "86124bc58f0d79d8",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "Beneficio tributario para donaciones ya no exigirá acreditar todo el patrimonio del donante",
+   "enlace": "https://www.latercera.com/pulso/noticia/beneficio-tributario-para-donaciones-ya-no-exigira-acreditar-todo-el-patrimonio-del-donante",
+   "resumen": "El procedimiento abierto por 12 meses, y que permitirá pagar la mitad de los tributos fijados en la ley, ya no considera acreditar “el porcentaje del patrimonio total del donante que se dona a cada asignatario\", según una propuesta del gobierno. Aquello, según los expertos, ya no",
+   "publicada": "2026-12-02T15:19:22+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "b2e9151415693af0",
+   "feed": "theclinic",
+   "fuente": "The Clinic",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Con minutas y video: Vlado Mirosevic se enfrenta a Kast y desmiente supuesta intención de “obstruir” agenda de seguridad del Gobierno",
+   "enlace": "https://www.theclinic.cl/2026/12/02/con-minutas-y-video-vlado-mirosevic-se-enfrenta-a-kast-y-desmiente-supuesta-intencion-de-obstruir-agenda-de-seguridad-del-gobierno",
+   "resumen": "El Presidente José Antonio Kast y el timonel del Partido Republicano, Arturo Squella, emplazaron al senador liberal por el supuesto estancamiento de los proyectos de seguridad en la Comisión de Constitución del Senado, instancia que preside desde fines de octubre. Ante las acusac",
+   "publicada": "2026-12-02T15:19:24+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "3de2523115899fe6",
+   "feed": "lanacion-cl",
+   "fuente": "La Nación (Chile)",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Espacio, creatividad y fantasía: la ruta que espera a los ganadores de “Haz que Despeguen” en Estados Unidos",
+   "enlace": "https://www.lanacion.cl/espacio-creatividad-y-fantasia-la-ruta-que-espera-a-los-ganadores-de-haz-que-despeguen-en-estados-unidos",
+   "resumen": "El 20 de enero de 2027, 17 niñas y niños de las distintas regiones de Chile viajarán a Estados Unidos tras alcanzar el desafío de “Haz que Despeguen”: lograr un 90% o más de asistencia a la educación parvularia durante el primer semestre de 2026. Como reconocimiento a ese logro, ",
+   "publicada": "2026-12-02T15:20:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "1923961ca05aedc9",
+   "feed": "latercera-pulso",
+   "fuente": "La Tercera (Pulso)",
+   "ambito": "chile",
+   "tema": "economia",
+   "titulo": "No solo oro: la empresa más antigua de Chile empieza a vender plata por primera vez en 283 años",
+   "enlace": "https://www.latercera.com/pulso/noticia/casa-moneda-empresa-mas-antigua-vendera-plata-ademas-de-oro",
+   "resumen": "La compañía, fundada en 1743, lanzó la Onza Huemul, una pieza de plata ley 900 con un precio de $69.990, y suma este metal a sus barras de oro de 24 quilates, que van desde $500.000 hasta poco más de $5 millones.",
+   "publicada": "2026-12-02T15:20:45+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "f21bba37b3a797f4",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Frente Amplio rechazó acusación a Mirosevic: \"Kast sigue creyendo que está en la oposición\" - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd0pOazB3d0ZlLXJzanJiM0kyNmxBZ3N3TnpiMUhVX2xMMFFJTkZ5cVJxNXpDOTFqUG5aSEFQT0VYSmdKbXBHLUtnMTV0TV9meE5LM252SmUyYlB3RUJJbEFSNFF1SlRPSHpPeHk5aEVkMl9CZlI3Q3R4RHRRMVBkMkxwYldDV3VMSEZGU0tSSWxERERwRVlRYXQ4d0p1THFReXpYVVkwS2NSSnRtdzRrUHV0WHhXYi11R3dYV0ZLZnJFeEpzRXlBWkFkVHJCaWhkR2Q0NWxLdW9tTFYxVUFFaNIBjAFBVV95cUxNbFl3YW5UZWE4ZXlJcGNvYmkyQmdnUkUtR2ZEa0dCbmtGcEtWQU5lRTRMeW45Wjk0NXNmazE5cEx3TXJoWVRVZTlKYmI0a2xfTjFiR24tNjBVRFZQVnpGUTJrRXN5eXpQNXJvajZPSmw3WGhDako0VVFnaTU5R3dmSUF2UExHZDliY3N6UA?oc=5",
+   "resumen": "Frente Amplio rechazó acusación a Mirosevic: \"Kast sigue creyendo que está en la oposición\" Cooperativa",
+   "publicada": "2026-12-02T15:21:00+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "c05f2e676c18d915",
+   "feed": "lanacion-cl",
+   "fuente": "La Nación (Chile)",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "VIDEO: León XIV pide garantizar a los palestinos la libertad religiosa y poder vivir en paz",
+   "enlace": "https://www.lanacion.cl/video-leon-xiv-pide-garantizar-a-los-palestinos-la-libertad-religiosa-y-poder-vivir-en-paz",
+   "resumen": "El Papa León XIV pidió este miércoles que se reconozca y garantice a los cristianos y a todos los palestinos la libertad religiosa. Así como el derecho a vivir en paz y con dignidad en su propia tierra, tras los ataques contra iglesias en Cisjordania. Durante su audiencia general",
+   "publicada": "2026-12-02T15:23:12+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "ff137821b2e7f445",
+   "feed": "gn-emol",
+   "fuente": "Emol",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "EN VIVO: Exministro Ricardo Solari analiza la contingencia política y nacional - Emol TV",
+   "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcXhBMmdjU3QxcUptajNFWEZDYl9XMUpBam5veFgwUXBqT21JVTI2N3RycjItN2RnRGpqUHFPRnZWOXhqWGkyQmdScEpVcHNGUExjVUh5dl9oNWt2bGNHVVBXV2xSZWtOd3o1OWxkQkJhdy01bE5IbVdfcEpPSE1Sb2w3VXk3QXgzYXhScHJjUnMwVGdXUl9OcTRjbkFhaDNRX2dfSVhYdjBkdGlJZFM4djBmWTkzLVVGY1BBMm5Sbw?oc=5",
+   "resumen": "EN VIVO: Exministro Ricardo Solari analiza la contingencia política y nacional Emol TV",
+   "publicada": "2026-12-02T15:25:16+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "852fca16b294cdc9",
+   "feed": "ciper",
+   "fuente": "CIPER Chile",
+   "ambito": "chile",
+   "tema": "investigacion",
+   "titulo": "Consultora que asesora a pesqueras industriales se adjudicó fondo para modificar el sistema de fiscalización de la Ley de Pesca",
+   "enlace": "https://www.ciperchile.cl/2026/12/02/consultora-que-asesora-a-pesqueras-industriales-se-adjudico-fondo-para-modificar-el-sistema-de-fiscalizacion-de-la-ley-de-pesca",
+   "resumen": "La entrada Consultora que asesora a pesqueras industriales se adjudicó fondo para modificar el sistema de fiscalización de la Ley de Pesca se publicó primero en CIPER Chile .",
+   "publicada": "2026-12-02T15:25:36+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "f4eb771113aa2a24",
+   "feed": "france24-es",
+   "fuente": "France 24 Español",
+   "ambito": "internacional",
+   "tema": "internacional",
+   "titulo": "Hospitales, escuelas y 20.000 tiendas de campaña, golpeadas por las inundaciones en Gaza",
+   "enlace": "https://www.france24.com/es/medio-oriente/20261202-hospitales-escuelas-y-20-000-tiendas-de-campa%C3%B1a-golpeadas-por-las-inundaciones-en-gaza",
+   "resumen": "Lluvias torrenciales en la Franja de Gaza inundan miles de tiendas de campaña de los refugiados por la guerra y anegan salas de hospitales y escuelas con agua fangosa, debido al deterioro de las infraestructuras de alcantarillado por los ataques israelíes. Este escenario comprome",
+   "publicada": "2026-12-02T15:27:33+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
+  },
+  {
+   "id": "dc00c5b6b67d910b",
+   "feed": "gn-cooperativa",
+   "fuente": "Cooperativa",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "titulo": "Columna de Rodrigo Montero Pérez : Hoy no se crece, ¿mañana sí? - Opinión - Cooperativa",
+   "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSVZvWXA1aldLd3Nmc2ZBY0FIV1pqeWJ4Zlo5ODRiVnV6bkZVZ0gxZFFSd25HYlBNaUQwWnFuYk5qUVJQdTRYN1JhYXhsSGxnOExRbnpGOFlWMFFGLWdsWlNSZ0hUOGJFRTQ2RG5URmpUNnZGRXcyQUFlQ2NyY2s2UHhRQ2pGSWZweUYxU1ZHRTFvbTZLZE9kQnF3WmI?oc=5",
+   "resumen": "Columna de Rodrigo Montero Pérez : Hoy no se crece, ¿mañana sí? Opinión - Cooperativa",
+   "publicada": "2026-12-02T15:28:42+00:00",
+   "detectada": "2026-12-02T15:29:50+00:00"
   }
  ]
 }
