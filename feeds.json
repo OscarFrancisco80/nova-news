@@ -1,12 +1,19 @@
 {
-  "_nota": "Edita esta lista para agregar o quitar fuentes. 'estado' es solo informativo: el monitor registra en data/status.json si cada feed respondió de verdad.",
+  "_nota": "Edita esta lista para agregar o quitar fuentes. El monitor registra en data/status.json si cada feed respondió.",
   "feeds": [
-    {"id": "latercera-pulso", "nombre": "La Tercera (Pulso)", "url": "https://www.latercera.com/arc/outboundfeeds/rss/category/pulso/?outputType=xml", "ambito": "chile", "tema": "economia", "estado": "encontrado en directorio"},
-    {"id": "ciper", "nombre": "CIPER Chile", "url": "https://www.ciperchile.cl/feed/", "ambito": "chile", "tema": "investigacion", "estado": "encontrado en directorio"},
-    {"id": "theclinic", "nombre": "The Clinic", "url": "https://www.theclinic.cl/feed/", "ambito": "chile", "tema": "actualidad", "estado": "por verificar"},
-    {"id": "lanacion-cl", "nombre": "La Nación (Chile)", "url": "https://www.lanacion.cl/feed/", "ambito": "chile", "tema": "actualidad", "estado": "por verificar"},
-    {"id": "bbc-mundo", "nombre": "BBC Mundo", "url": "https://feeds.bbci.co.uk/mundo/rss.xml", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"},
-    {"id": "dw-es", "nombre": "DW Español", "url": "https://rss.dw.com/xml/rss-es-all", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"},
-    {"id": "france24-es", "nombre": "France 24 Español", "url": "https://www.france24.com/es/rss", "ambito": "internacional", "tema": "internacional", "estado": "por verificar"}
+    {"id": "latercera-pulso", "nombre": "La Tercera (Pulso)", "url": "https://www.latercera.com/arc/outboundfeeds/rss/category/pulso/?outputType=xml", "ambito": "chile", "tema": "economia"},
+    {"id": "ciper", "nombre": "CIPER Chile", "url": "https://www.ciperchile.cl/feed/", "ambito": "chile", "tema": "investigacion"},
+    {"id": "theclinic", "nombre": "The Clinic", "url": "https://www.theclinic.cl/feed/", "ambito": "chile", "tema": "actualidad"},
+    {"id": "lanacion-cl", "nombre": "La Nación (Chile)", "url": "https://www.lanacion.cl/feed/", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-biobio", "nombre": "BioBioChile", "url": "https://news.google.com/rss/search?q=site:biobiochile.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-cooperativa", "nombre": "Cooperativa", "url": "https://news.google.com/rss/search?q=site:cooperativa.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-emol", "nombre": "Emol", "url": "https://news.google.com/rss/search?q=site:emol.com%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-t13", "nombre": "T13", "url": "https://news.google.com/rss/search?q=site:t13.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-24horas", "nombre": "24 Horas", "url": "https://news.google.com/rss/search?q=site:24horas.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "actualidad"},
+    {"id": "gn-df", "nombre": "Diario Financiero", "url": "https://news.google.com/rss/search?q=site:df.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "economia"},
+    {"id": "gn-elmostrador", "nombre": "El Mostrador", "url": "https://news.google.com/rss/search?q=site:elmostrador.cl%20when:1d&hl=es-419&gl=CL&ceid=CL:es-419", "ambito": "chile", "tema": "politica"},
+    {"id": "bbc-mundo", "nombre": "BBC Mundo", "url": "https://feeds.bbci.co.uk/mundo/rss.xml", "ambito": "internacional", "tema": "internacional"},
+    {"id": "dw-es", "nombre": "DW Español", "url": "https://rss.dw.com/rdf/rss-sp-all", "ambito": "internacional", "tema": "internacional"},
+    {"id": "france24-es", "nombre": "France 24 Español", "url": "https://www.france24.com/es/rss", "ambito": "internacional", "tema": "internacional"}
   ]
 }
