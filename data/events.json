@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T15:32:07+00:00",
+ "actualizado": "2026-12-02T15:38:29+00:00",
  "eventos": [
   {
    "evento_id": "5fd06f13ea8018c8",
@@ -1081,6 +1081,106 @@
    ]
   },
   {
+   "evento_id": "a876f580e5857dfd",
+   "titulo": "Del azúcar al salmón: la controvertida reconversión de los remolacheros - El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "primera_publicacion": "2026-12-02T15:30:35+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:35+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "El Mostrador"
+   ],
+   "enlaces": [
+    {
+     "fuente": "El Mostrador",
+     "titulo": "Del azúcar al salmón: la controvertida reconversión de los remolacheros - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZkYwenQ5MzVwZnF0QzhLSHMyWXlPWUlSN09lbkllWEJzeTQtRHZiR2l2Rmh2eFpvR245Y0ltU3NURl9ybVlsM3d4Vk1yNk83b0RKaG1kU05LVGFHaFJyaXlHaEFJenlhLXdaeVNuVzNBVFBCLTRNU1llb3lsS3dPNVZlVTlXdlE2b0RiZFR4UklWcnpyY2REdV96M0dZLURNQzNVMkVrQWFld2pWNnlKY3F1bzBmRHlRakczNA?oc=5",
+     "publicada": "2026-12-02T15:30:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "9c226c8785612d51",
+   "titulo": "Seminario “IA Responsable por diseño: el punto de encuentro entre GovTech y los Gobiernos Locales” - El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "primera_publicacion": "2026-12-02T15:30:27+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:27+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "El Mostrador"
+   ],
+   "enlaces": [
+    {
+     "fuente": "El Mostrador",
+     "titulo": "Seminario “IA Responsable por diseño: el punto de encuentro entre GovTech y los Gobiernos Locales” - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNVW9wbGtWNTViQ1pGS0xXb2hLdUVKTVNqUzFUSVN0Um55NXhZdm04dVhtWHpBdWZrV1BGV1ZTTXZfYU1fLTNGbTdtQmJ1WGZFT2RPSnllZXg5c3BZSE1XZldJYUpZUDZtOXB1S2Z6YWplYUczaTR1THVadEZYMVZ6dkhzZnRKSWd2bDcycjJtNVhiQktPbWlGNjJzTXRuQ2R4Tmg5QU5ZR2xjZ2UxUGNhTFlUU040MGpMaFBLdzRWb2FSM3hUY3ZjeDBWYlpWbGFnSnBNbHE2Unlsb2ZfaDBsaEc0SQ?oc=5",
+     "publicada": "2026-12-02T15:30:27+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "e787cb4bae81f437",
+   "titulo": "Roberto Farías encarna a tres sospechosos: últimas funciones de “El prestamista” en Mori Bellavista - El Mostrador",
+   "ambito": "chile",
+   "tema": "politica",
+   "primera_publicacion": "2026-12-02T15:30:12+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:12+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "El Mostrador"
+   ],
+   "enlaces": [
+    {
+     "fuente": "El Mostrador",
+     "titulo": "Roberto Farías encarna a tres sospechosos: últimas funciones de “El prestamista” en Mori Bellavista - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNV2hYZ05icEdEQmdJOUR6UG5oY2JVa3o5V2pSVkpyWllUa3BEdXM4S1k5bklmSVlKSXhYcXBhS0trcGlIZm9BaHMxdk1mUGZsQnYyXzFscDMzSFZtYXN0cVJtUXhEaGxYa2FhU2U3NndqS1ZCUERadm9VQlFTaVdJOEdnY1BGQ2dVVUEtVkdmVURCbjdCd3ZhNDdxOEt2UUxiZEVnZHItbU1FOEI2dEtuaTNWamh0U0hna2JsRm82akdQOGliSGZTTVFYQlNtWjQ3dE5WREY2MV9DQVE?oc=5",
+     "publicada": "2026-12-02T15:30:12+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "93ebb0ac57042872",
+   "titulo": "Arraigo y pago de $50 millones: Liberan a 14 franceses por daños al Gigante de Tarapacá - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:30:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Arraigo y pago de $50 millones: Liberan a 14 franceses por daños al Gigante de Tarapacá - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOS2lZb1pRYlZKdHo5X3E5SWFDdTdReEI0VnYtV3h0SVc5TlJEZ1IxdE9CMmE5blpYQTA2NDlzZXFrelNCUVF6d3phY29aUmdwWTZjR3VmbXEyeXZ3UkJ6cWliWnduWGhCYjkyczlEVUcweXc4TEZLbkppNllPakpEcnNqeld2ZVpjQWs2eno4MTI4WmUyOFB3N1Z6dHVSRk1KMWpZSlBLT2ZxVXJQdGNtYk5uU3BoOUhKeW9J?oc=5",
+     "publicada": "2026-12-02T15:30:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "e1b32ef268fedea2",
+   "titulo": "Fallece luchador de MMA tras pasar casi un mes en coma por lesiones sufridas en un combate - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:30:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:30:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Fallece luchador de MMA tras pasar casi un mes en coma por lesiones sufridas en un combate - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVXUzdGt2UGIxWmhhRURLcDVIbWVBNUFZWjNNbXFmbUF4bTY5R2NOSFlOa2xFckpKT3gyV3JxRlAwMGVxemhIU3hmWjNVS2c4elc5OTJlX21WbW9pbGFmc1ZxRUg0QUNMeEVOOGtIdGliR2pRaVQwbmp6M2xIZUt4d3R4N1U2a3N0MnlDekVHOHpRQkNwSzhraDMtV0R2QURsNmfSAacBQVVfeXFMTnRiLW1zOTU3QnJhYUl5cGJ2a19jX2tUYjVqQTFYcnZqLVN4QzhIcU1zdTAwRVZFd3htSVFlUTg3QWxwT01tTjlMZTlJY3dabHJoQnBGeFVFZHplVDZyYW1MWjVyeWJkRmR4UmZnUGFxckhtUjhnWngzSXBmZjdsUHpZQ2ZHTGhTdFY1Zk8zQ1k3dE5XZy1xVGlfTUJYLU9uLWN6M0JLWEU?oc=5",
+     "publicada": "2026-12-02T15:30:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "dc00c5b6b67d910b",
    "titulo": "Columna de Rodrigo Montero Pérez : Hoy no se crece, ¿mañana sí? - Opinión - Cooperativa",
    "ambito": "chile",
@@ -1117,6 +1217,26 @@
      "titulo": "Hospitales, escuelas y 20.000 tiendas de campaña, golpeadas por las inundaciones en Gaza",
      "enlace": "https://www.france24.com/es/medio-oriente/20261202-hospitales-escuelas-y-20-000-tiendas-de-campa%C3%B1a-golpeadas-por-las-inundaciones-en-gaza",
      "publicada": "2026-12-02T15:27:33+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "cdfdf052a9e477e6",
+   "titulo": "\"Es más frecuente entre los 20 y 40 años\": el desconocido tumor que puede tener pelo y dientes - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:26:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:26:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "\"Es más frecuente entre los 20 y 40 años\": el desconocido tumor que puede tener pelo y dientes - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaFhDZ1BZM2FUNDJsZHZDRjk4TVhqQUVVYUdtVDdPcklwTm9sTjFzVDZqRmM5UnU3LTBxY3E3bFZvS3pubE5UQlg2VFREOWhDMWV6Tk50dmNKS2t6RWFzNjB0UERPRzFUa1JCckxYajVQU21Sd1A1X25vNGxVVmxsT3k4VlBJUzJreGoxTExiV1A1QdIBlwFBVV95cUxOTTBQbnBaclY1d0EyM3lmY3lrb2x4VzR1QnVaNW52anh6OHg3LXJneC1uc01uT09WMzcxc0dpTUN5OGtfdm5PbGg1d3BJX29vTzJzRUs4V2l6VTlidmJwejVTM3ZlSEJod052VUVIdlkybXVvVzJPZEF5UWI4Z0V3WVVMZFh3RnJFZFNRV0hxMmhUNElSVjBJ?oc=5",
+     "publicada": "2026-12-02T15:26:00+00:00"
     }
    ]
   },
@@ -1196,6 +1316,12 @@
      "fuente": "Cooperativa",
      "titulo": "Frente Amplio rechazó acusación a Mirosevic: \"Kast sigue creyendo que está en la oposición\" - Cooperativa",
      "enlace": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd0pOazB3d0ZlLXJzanJiM0kyNmxBZ3N3TnpiMUhVX2xMMFFJTkZ5cVJxNXpDOTFqUG5aSEFQT0VYSmdKbXBHLUtnMTV0TV9meE5LM252SmUyYlB3RUJJbEFSNFF1SlRPSHpPeHk5aEVkMl9CZlI3Q3R4RHRRMVBkMkxwYldDV3VMSEZGU0tSSWxERERwRVlRYXQ4d0p1THFReXpYVVkwS2NSSnRtdzRrUHV0WHhXYi11R3dYV0ZLZnJFeEpzRXlBWkFkVHJCaWhkR2Q0NWxLdW9tTFYxVUFFaNIBjAFBVV95cUxNbFl3YW5UZWE4ZXlJcGNvYmkyQmdnUkUtR2ZEa0dCbmtGcEtWQU5lRTRMeW45Wjk0NXNmazE5cEx3TXJoWVRVZTlKYmI0a2xfTjFiR24tNjBVRFZQVnpGUTJrRXN5eXpQNXJvajZPSmw3WGhDako0VVFnaTU5R3dmSUF2UExHZDliY3N6UA?oc=5",
+     "publicada": "2026-12-02T15:21:00+00:00"
+    },
+    {
+     "fuente": "Cooperativa",
+     "titulo": "Frente Amplio rechazó acusación a Mirosevic: \"Kast sigue creyendo que está en la oposición\" - Cooperativa",
+     "enlace": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd0pOazB3d0ZlLXJzanJiM0kyNmxBZ3N3TnpiMUhVX2xMMFFJTkZ5cVJxNXpDOTFqUG5aSEFQT0VYSmdKbXBHLUtnMTV0TV9meE5LM252SmUyYlB3RUJJbEFSNFF1SlRPSHpPeHk5aEVkMl9CZlI3Q3R4RHRRMVBkMkxwYldDV3VMSEZGU0tSSWxERERwRVlRYXQ4d0p1THFReXpYVVkwS2NSSnRtdzRrUHV0WHhXYi11R3dYV0ZLZnJFeEpzRXlBWkFkVHJCaWhkR2Q0NWxLdW9tTFYxVUFFaA?oc=5",
      "publicada": "2026-12-02T15:21:00+00:00"
     }
    ]
@@ -1277,6 +1403,46 @@
      "titulo": "Beneficio tributario para donaciones ya no exigirá acreditar todo el patrimonio del donante",
      "enlace": "https://www.latercera.com/pulso/noticia/beneficio-tributario-para-donaciones-ya-no-exigira-acreditar-todo-el-patrimonio-del-donante",
      "publicada": "2026-12-02T15:19:22+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "6588fb59df808167",
+   "titulo": "Turistas franceses deberán pagar $50 millones por daños al Gigante de Tarapacá - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:19:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:19:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Turistas franceses deberán pagar $50 millones por daños al Gigante de Tarapacá - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONHVMZkUzLTBreHc3SXNSM2huNURuUDgwYWUxZG5DSHhMVTBHX04zd1ZIaEtvX2MyY3RwMVdDcmxrOWIxZXJDaE54bGxLMU0xNXpGcjZqVkk3d01iSVVoMjhudjNOMHRkOG1Ja0ZoVVQ3UDdXLVFmQXZtTVVXd3NoNVotSlQ2VGk0TU9fM1QwTFVIQ3BzQS01dEhEZUXSAaIBQVVfeXFMUG9lSjFZTTF5MGxNSzhjUlFidTh2aWp1Q3NqM2U1akU1QU5TREljSWdld2JPaWQxeVh2T1JabjV3NjBDeWFYWVhhZFVXblloV2VTejNLb3p2Qk9Kc3hvdElTWHhoTm12ekRGZ2FpbXVnY3E2cno3MDJyOXVQNU1SOGNDam5OVF94WWM1b29YUGhEakhTeDNJbElVNkdmVFBTajlB?oc=5",
+     "publicada": "2026-12-02T15:19:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "c9588e3275f2efd4",
+   "titulo": "CDE presenta querella criminal contra 14 franceses por daños al Gigante de Tarapacá - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T15:19:00+00:00",
+   "ultima_publicacion": "2026-12-02T15:19:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "CDE presenta querella criminal contra 14 franceses por daños al Gigante de Tarapacá - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNai1XclgzWldXemR3UFhRN2RpczZ3di1HZmFEaG9WT09xSTZuSkJ3X21Cbm8taDBKbVhlWmlXUmV6MlpOakp6OU50LVFGelJfOENRRGFfcDZVSDFnN1M5X3RKZjdrdTB0ZDVoUUhXU0pHaXNSbmRlSUZjUFpUUmR2eDlmS2xfUEZfX2NkZC1RYWE3T1BNUnNMS0R4S1E2UTQwZWfSAacBQVVfeXFMTVlaTHZBV2xOUVRCQkF4M3ZzN013NVZmQWdZbXlrdFI4Z3B3bUtSeDRwRGZ3VVpPclVIMEVGcWtkcDdXUmY0OW9hTm55VkI3bUE0aE5sYmRkX0pnODdkcnpQWTdJZG9lOEtnWjBnZk5lcU94V0hnWHZXaEpsVnhvcHdSRWxxQkNpcGE3dWU3LVNkd2RyeVlCbWNibGlhTjJ4YXBoaTZ0aVU?oc=5",
+     "publicada": "2026-12-02T15:19:00+00:00"
     }
    ]
   },
@@ -2041,6 +2207,32 @@
    ]
   },
   {
+   "evento_id": "94c4bdd3c7c2ba5b",
+   "titulo": "24 Horas Central Red Maule 16 de Agosto - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T07:25:17+00:00",
+   "ultima_publicacion": "2026-12-02T14:32:08+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "24 Horas Central Red Maule 16 de Agosto - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUi1PWTA2cFRlMFBhOWVWNEdtdHJVRW9kaUFKRTBHS0Y0Nk1kWkJldU1ON3hUdExMME5oSVZVc3ROdEhaT0VjdUI5Y3dLMkxkUEFieGF6RHNoYWlITnFMWWVLaTRYMDhUanduNHQ5TmtPbUlUbWx5V3VjbjhpWmVzZzJvYkJmb05SSXBwOG11bW8ySWdYZ0JHYQ?oc=5",
+     "publicada": "2026-12-01T07:25:17+00:00"
+    },
+    {
+     "fuente": "24 Horas",
+     "titulo": "24 Central Red Maule - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQWZCVW9BQzJGdEpJQTVnaHdYYkhpOUU4aWJueGdXYkJrSEs3S0t3bGF1QjR5NmRmS2U0dHJRN3YtZ0pKdWhSWGxXRnFiZzN0SWxxODAwYy15SWo3UGdoek1TRUhJUDI5bmZ1cHE4WjlmQUJja0hpdFVvbkJJd2JLaUJIYTJ5SlE?oc=5",
+     "publicada": "2026-12-02T14:32:08+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "4cb4f493cbaa85ef",
    "titulo": "ISP alertó riesgo de los tatuajes con henna negra: pueden producir horribles ampollas y sensibilidad crónica - Cooperativa",
    "ambito": "chile",
@@ -2189,6 +2381,12 @@
     {
      "fuente": "El Mostrador",
      "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUNUFWNHc0cFhEaGdWR3ZqZ1RWYldrRVhGOTJmQUxZRHUtOFBxc3lVYm5tR0s5MWZNYVM2aEdaTnA2SENFRk9xYVRPTkUyWWpTZ0NDRXZybGVhUjhjanNTZXpIRG1McHZManRJczRWQXVlNDFERkFZUw?oc=5",
+     "publicada": "2026-12-02T01:11:47+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
      "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBFSlZ4VkxDUVlCY1g0V29SYllfY3ZsNzc5N0JSRFZyX3B3QW5kWXgwaUx0d2F2QVRlelBWOXdtbndnX3dwbTRheDR1YWlEV0toVVI2ZERyZEJ3bS1UOF9fM0xLOC0tTENadVpJLWIzNTk?oc=5",
      "publicada": "2026-12-02T01:23:58+00:00"
     },
@@ -2215,6 +2413,12 @@
      "titulo": "Ana Palacio - El Mostrador",
      "enlace": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wcUdXbkx2NnN1ZXl5YnZKTEs1cDJ3cS00a0VTdmluZnEyVzFENHdxYmU5ZGlsbG14Q0ZzSWRMdUdqdV85eVNLZzFWeWZfLUo4ZFRjRjVFR2g?oc=5",
      "publicada": "2026-12-02T04:15:18+00:00"
+    },
+    {
+     "fuente": "El Mostrador",
+     "titulo": "El Mostrador - El Mostrador",
+     "enlace": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1yd1dRMEdzWWhlZ2RPek9aSTZOYTg4b2NmUERqZ3FsMFdJTGNjbWR6VDljQVVOcEUzaTdaOVc4WmlsTVJoTkxoWXlTeFRLYkJtWjZiYXc5WUc4dkFPblhKX0YyYw?oc=5",
+     "publicada": "2026-12-02T05:19:23+00:00"
     },
     {
      "fuente": "El Mostrador",
@@ -2297,6 +2501,26 @@
      "titulo": "Ahora en DF | Chile firma acuerdos de seguridad fronteriza con Estados Unidos: “Somos el principal socio estratégico en los temas que más preocupan a los chilenos” - Diario Financiero",
      "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQXzJPM0pzcGNrWEMxWjBPZlkwa1JQbFJhMFlVRlZmZnNxSFh5YzB4bDZ1X2trU3B0WG9KTzhMZERDRnlCR0JOWEtnUEd1REUxR3kzVzA5YWZQVXdoOHpZdDhibmxxNW9QeU9PdG9kekpMQlZ1cmdVeS0tSDlyWVJWd0p0clRkczZ6c2ZDU0F2UjVUU0FTcVdpN3gxTEh2YkZwSi1HNk5n?oc=5",
      "publicada": "2026-12-02T14:26:00+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "3946d8146ead745f",
+   "titulo": "Juan Andrés Salfate deja Mega tras 3 años: no renovaron contrato - BioBioChile",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:25:47+00:00",
+   "ultima_publicacion": "2026-12-02T14:25:47+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "BioBioChile"
+   ],
+   "enlaces": [
+    {
+     "fuente": "BioBioChile",
+     "titulo": "Juan Andrés Salfate deja Mega tras 3 años: no renovaron contrato - BioBioChile",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNT2xFSzFLeDVCdWZGckcwN3QwdW5WVjlUbVVHcFEtaXgxSXhxd1ZycmVjNXVXZnY0N0toR2RKeEVTVFh1Nm5vZEZkeG94cXhLc2Jha3dEUVZSOFo0OXVDZTdEYTNRVE5CY3QtYVFGOTI3QkdxTkhBZ3Q5S3I3VjM2V0J6YXJnUFdGRVR2QXc5VmtCOGJ1UWlZRTlUNkZjM1pHTUpaeExLQVFzRW1uM1VKNUd0ZGFybFFoN09DZUd3NnBTT2praEpCV0cwcmYyRlZyVWxV?oc=5",
+     "publicada": "2026-12-02T14:25:47+00:00"
     }
    ]
   },
@@ -2621,6 +2845,26 @@
    ]
   },
   {
+   "evento_id": "421600fb7ced60be",
+   "titulo": "Madre de 17 años es detenida por presunto homicidio frustrado contra su hijo - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:14:00+00:00",
+   "ultima_publicacion": "2026-12-02T14:14:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Madre de 17 años es detenida por presunto homicidio frustrado contra su hijo - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPT2Zka1RJY0pkVFBfcDNSU3F0YTFzOWtrT09NdTVEM0dNeW5iQlM4ZUVLQkkycVU2ek1kNGxXNEgyNC1mdE80UlFhbzRDQkVWVWJIRU5TbTRrUHlMamg0TGNSWWp0M3U3OEhhelZldG9CWFFyUTA5YVRudThUdzhacUJ3a2tBdkZrV202SG0welJ0WGhBNXV4ejNfZ0RYckhuZDZHVUdSZ9IBrAFBVV95cUxQdXI3OU53NEJ4Q2pVS3dzbGUwTno4a0dBWUtfazhMcF9MWmh4T196TWNubmJnU256ZlFoU20zSUhZS3RjX0pjNVRCbFRjYXhCMkppd3VSaXdrQWptQ3RON3dBdUhBSXN3VDUzTG4zVjhRZUN4VlBjVTNBQ1hmcVZUZkhKWU56Szk5b1NFcFFFeTZpT1JySnljeVRQSXVRSXVHMmp0ZUhjV3hTUGxW?oc=5",
+     "publicada": "2026-12-02T14:14:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "a3ca4a424038ac45",
    "titulo": "VIDEO | Trataron de bloquearle el paso: el registro clave del accidente que provocó muerte de carabinero en Lampa - Teletrece",
    "ambito": "chile",
@@ -2676,6 +2920,26 @@
      "fuente": "T13",
      "titulo": "Todo sobre mochila viral - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1EWm1jRVZSR0t3b2NTa2tXUlRuZVdzMW13T0RXd3I1WGFvdnpHeGViSkN2TUsxbWV3S0Z1bFVhdnJzNTJMallfemFPNDF2UkhhdHZR?oc=5",
+     "publicada": "2026-12-02T14:09:19+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "809f4431f355373c",
+   "titulo": "Todo sobre aerolíneas chilenas - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:09:19+00:00",
+   "ultima_publicacion": "2026-12-02T14:09:19+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre aerolíneas chilenas - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oWGMyQjI4U1d3UVVXYzgxMXRreE1IVE9xT09fMjM1WnFLc19jdjRSYTZQUHZKaHo3V295cWRCenZYYllhbmlfQm9abUdta0t1bzN5ZkU5ZWlyd28?oc=5",
      "publicada": "2026-12-02T14:09:19+00:00"
     }
    ]
@@ -2817,6 +3081,26 @@
      "titulo": "Expertos dicen que repunte económico en 2027 no está completamente garantizado - BioBioChile",
      "enlace": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZ0pBMWVMd1l5Y3ctTnQ3MFpLN3VqYkpyWTM3cEpsSVJ0aVpIQVNTQmYwQ1NHLVJoM3FqYnhSOEFQdWFUTmQwZDJiT0ttQzc2SGVleE1icC1Kc0ZTUk44amJZemlHUHQ3R1BlQjhYOEY0Z1JGbUdaTGJrc0JJWmw4Ymg1VzcxYnF2S0hhZmd5Y0x4UHdwZDJlTVp6SU5qU0tfWnlTdXVMMU1ReFJQMmRSOXlWVlpDTVZqejQtVV9tYUFncWVRTGh4em1lQl93UjNSWUM0UVVGT3pnZWc5Y1JnTjFhZTNqRm5fZ21CbWZXbmNaM00?oc=5",
      "publicada": "2026-12-02T14:01:19+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f03cd2760b71bee5",
+   "titulo": "VIDEO: Surfista chileno protagoniza heroico rescate de persona que se ahogaba en Maitencillo - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T14:01:00+00:00",
+   "ultima_publicacion": "2026-12-02T14:01:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "VIDEO: Surfista chileno protagoniza heroico rescate de persona que se ahogaba en Maitencillo - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOazJ4c1BUZjFOTl84TG14ck1WQ2pCYllZMzA4TFU4cXcxYXdvYk1TTUt5VUgxSW93MmJJRWM4YW9tS3BRZ1A4emZsYUpLajlrMFBtcUE1N1I3TnFEdlZDcVhMbGwwZXBHRGxWcVpqN1dwUUFzV3p5Tm1KZVp1M3hBcDYza0NjMzZOWnROVEhfVFc4QUI1ODZXZ0p5dkFLSE9acVdUMXJhbTRNQVBiMEhCUnZ5b9IBuAFBVV95cUxNblV3ZFc2Yzd4bGpxNDZvUExzMlhJaENTUDhKVFNqOUd5N0JEM3JmTHZ6cnNDTVJ0VUVjZVlHcjhpazhHUXJJOUJwejJPMUlhNGNONnBlblNqUUFLaDVTVm1tUUM3dUlxRzFfa2h3SjhtMHBFMmdWQTBiUGxlN2JUWWswOFhGRnZuZ2djam9IX2tuQXlBN0pWbmgtTE5FNzIwM3ROSW1Ta3lSVTJTMlZTRE05S0Y2TkFX?oc=5",
+     "publicada": "2026-12-02T14:01:00+00:00"
     }
    ]
   },
@@ -5045,6 +5329,26 @@
    ]
   },
   {
+   "evento_id": "83d3c99c63d3005f",
+   "titulo": "Eliminación del IVA a viviendas nuevas: cuánto se puede ahorrar y requisitos - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T12:00:00+00:00",
+   "ultima_publicacion": "2026-12-02T12:00:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Eliminación del IVA a viviendas nuevas: cuánto se puede ahorrar y requisitos - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW5QZEpXTFVOODlObVB6VFc2eTZuS3YtWlIxcEE1am9SbWdyU29PeEc5U1hoQllvdWk1LWdSQ09sb2ZiTWVJT1JxS2F2S0VsN1NFeTN1QUFMVFhQRWdPLUxuQy1PYmlRclN5c0RVd1ZrS1FnRkJFYmR2RkxkNHl1R2dvamJNaEVkdnZ3eGhqUGVXbC1IcWJoVDctWjg4SS1QWDUteXFiMFN0MllqaXJDRtIBtgFBVV95cUxQeGVXRXFvcl9Xck5aSFRfOGxBeGQ2SDRnX191VHllSjE0X3dPcncxYmdHZHVkVzVJY0JEMl9YVTdCblJKcTBsSkNyU1NZQm1VU0psNXFwZEJBTUFsYWFpQm5XRWYtZmF0OVRLU184eHR5SjlTS0JvNGk1bDNtUnZjZVBQSnZKUDFYS3JUWDZPbFVuT3A5WUFmQ2U0WkJuSEo2NFJqZjMxX2ZMZG5yYl92TUFCT1NtQQ?oc=5",
+     "publicada": "2026-12-02T12:00:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "ff06bbb3b73c2c38",
    "titulo": "Turba atacó a jóvenes esta madrugada en Santiago: dos víctimas resultaron apuñaladas",
    "ambito": "chile",
@@ -5491,11 +5795,11 @@
    ]
   },
   {
-   "evento_id": "880c3690868db29b",
-   "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
+   "evento_id": "2b9e0164bc1df22c",
+   "titulo": "Departamento en Venta en Curicó 2 dormitorios 2 baños 6.200 UF - Emol",
    "ambito": "chile",
    "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T11:10:45+00:00",
+   "primera_publicacion": "2026-12-02T07:37:06+00:00",
    "ultima_publicacion": "2026-12-02T11:28:08+00:00",
    "n_fuentes": 1,
    "fuentes": [
@@ -5504,75 +5808,9 @@
    "enlaces": [
     {
      "fuente": "Emol",
-     "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWmM5ZTZyNFZMcS1zQkxJNXd5eGc4bmFaREVVNkVCRGhRRHEyYnFNc0JkbmlXeTF5b2JBRWRYME1pbDVNeW1VMnBCMmNvVHhuVXM3ZGpuX2tnb1hGNU1sTFFVcHZvSW1oV3hVcGNyWTN0REJjd3IxdFR0MTMyMHlnQXVUdFB6WmlWRDdUeGM5ZnlYZnM2Zy1WbzRrdHdfSXdnVHRtem9zeFdDc05ZNlZuU3MxT092b1dhY1RfeWZWMERaQUVsNUlEbV9yVQ?oc=5",
-     "publicada": "2026-12-01T11:10:45+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Concón 2 dormitorios 1 baño - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUUtJZWNuYWN6OC05UWZWTk9JeVg2SHdUSXg4X0JLUVR3WlVxS0Y5QTN0YjVrcnJURFc4UmlWRlRRMmhDRllhTkIyLXI1RENYUzN3SUN4ZEc5X1JNLXhvQy1Nc29YUWhLTkZrNjlOM2lmMFBHTWhBMHVjNl8yRUFhZTdOUmplMTFzc0lRUkRwV3JGX0lGX0Y0WVUzdHl2MWgwUmhlTTJzY3EwaGJtVVdvWFh3TUxWTzRPQ1lweXJaaUpIbHVJcEhnUmN3?oc=5",
-     "publicada": "2026-12-01T11:10:47+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNFdqYkFINVQ4WXVTbVpwOC0yS1lnSHZ2VjlKRkRGUDhoZDlMNTMwd3hsS0puYVFmeFhmcUJObFNaS3FBTzktaTlSTjZxTlhRZE1xWVExbHV4Z1Q3ODNjQmx3ekQ4cWU3NjhXdmpxVVQ0SV92eGhDdllMdURlRjJ1Nnd0YXlka3NRX2trYXlEd1BQQkJyWVViQVR3Ync3NW9OSlhULU1hNThwdjNWT1V6OWF1T0lhcWZpOGZVRGdLNjY2dlZSS0tzS2x1Qi1CN1E?oc=5",
-     "publicada": "2026-12-01T11:10:49+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 3 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNlVPd0Y5aUttdzBUR1hlWUF5S0N1SHI3NmljNWxnMHRMeTVpN1JfTGVqR3lFYW9WdlFhNzZxcEVSV0ZaVW1rUWdSRG5wRllmaVBrNkhtdTZ5bWh5bGx3Q09jZHlqYjgyTjNDRzF3TVdvRE9vZGs4TmxBZzIwWmFNSHp1Z2l3TUpKeFVJUTR1djZsc0NkTDN5cVB1R0wyWWE1dHhjTlg5YTBNU1dZNTVIMUpCTDJ0bk9pVVJCSVk3VVJYbTFNZWlFQ19oVEVqelJISzc4?oc=5",
-     "publicada": "2026-12-01T11:12:58+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOUzRGRU43d2ZhMGhZN3pNWExOZUxyWWJ3OEVQbjFVa1ZSb2xGVm9LZkNkVkZrRzBhZW9TZU1OeWZEQ2loREQ1M3cyc2c4aUtON09ONzhDdXBSbGVJaDhrZS1ITmowOEE3MHl4cUx1cmEyYk8yc1NoSzItb1c2RnU1ZWRhVG5MMm1UakJNbUc1cmxJOWM4R3MzbmZnUFV3aGE1MHZudk5zVW9BNFVzUk80bHhOMzQ2N3VtWjBkZnNyTlZwZmRnd3JzUnZ6M3JEVE1GczAw?oc=5",
-     "publicada": "2026-12-01T11:13:00+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM3VFTjVIQjE5M2JtUEVRQ0hqTUstajRETXVNQUVQbmJNUURVSzVyRzFIXzVqSTZuSVVZNnNYWkZTZU56YjgtVFJaalJFQ29xT01YTHo2OWdJdDJVSmRHdm40c0JIUGMwdDd3VnR0OFVKQ1J4TDFWSjh6TTZia1VZQjBhUWdaUVpaVUZ2NTlHLThXWFFReXFSN3h5ZWhhRWJUd19hcmRWcnNZSUMtVnJ2OTJZY3JwbEpXY3hwYXdIRTBtQWx1RVpLWW9Xc05PZ0R6Smk0?oc=5",
-     "publicada": "2026-12-01T11:13:01+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObkppQWk4M2RMQVoyLTNQQ1EtUE9qRUlPbjlZYjJDMXU5dWg3Uk53VzJENEVSdVpzYjBJT29EWC1Wa2FKNTZwZzRyV09hZzkwTmY1TmpaRDFlN01fY0V2UTdJY29UVTRpUEJfUmcyTXJqU3hOZzBZeVB2WVNuOVpEd25jTWlQZjNZUDl5SGt6ajFSeThiZmJBM2lRVFJTOXpob19XUThBVWpvcGRkNkJxeWt0WDVvblRFTWRQMzZSc2Q3M1JVaG44M0JaaU1idGZWbnBr?oc=5",
-     "publicada": "2026-12-01T11:13:03+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcHNwbGNwYVloRFdhY1BwMEhjczJYWEpiSkQ4aGxzUE4wSFJ0U1FvZDdCUFczbWNTWDk3Uk1ERi1wZS15ZUtBSkxRX0s5a3U2NmxnU2FIa3RnTmt1OXBsMGFFODlGaWZSWkQ1UjFaM0h2WGJPSGNtaFJQTE5tUkZTTFNtOTZzT25YUUxGNTVVSUp3RElCcnNWNGNLeEJaNnBqWGU4TlBfTDZrSkY0b1g0RXN3Q0tUN0dvZUFabmo3eVVFZ2JVRk83OEZwZjUtb18tQUZVUg?oc=5",
-     "publicada": "2026-12-01T17:32:45+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQmYwZm4wM3ZBbTRMZmlYRlNWY180aUktWmFpUXk2OVJreDdZaHR1YkVaLWMtbzY1M3kxTEQyVENiNjlfV3VDdmhiazY4NlNaTi1WWXBwdDhGRnladVJoUGpUYThib3V6VTJramZVcFFVQURXTjNyTWg3Tl9NWG9vT3U2RnN4VnYzdmZLQjJhUnh5WUNSQ0FmVHJsN3VZdmtFZmtGa1pZbHBMWHZrRVl1d0txd09HcDhHNzBOcllyV0xsdW13dmZPZVpYeEYySzBOWEdr?oc=5",
-     "publicada": "2026-12-02T11:13:41+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMEdpRFNMM0t6bFpzYnFLRHVIM1F3U19LcGtKR1M4RDFibGk4LVpHbU1YdXJyc2FkOURDX2ZlaUhjWW1fWHpVc1FnMXlneU5icmRoZ2ktSE9rMEZfWmwzRWVJQ3IwcnVVZ3ZvM1F2YWFkTU5MdUtZVUpaSlJDdU11dHZfbjJLdnF2NVpEYlJURVVNdExxZWlwajV1RHJ1dFhRdkRPY3hWbmFpa2RXN092VklhOUx3cTZ2SEIzd1ZsbzlCdTc0dW5FVnhLYnJvUzR6ZjVJ?oc=5",
-     "publicada": "2026-12-02T11:15:45+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNMElLMDF0RjdDNUw5LWFGVHBidElMemdnRGhpMzBCd2V1T2preGwwYm9sUlR1WVIyay1nd2tnUE1odmdLXzE4LUVrYkJOc0ZoRzNEdFlHX0ViUTBYU2E4OXotT0dkbGJiY1BBSEo1Z2d5ZlYtUV9tcUdYSkhkNVQ0WXRLaEY0VzJEenE5R2NvQk85eDlOdV9zUkFTWWVzb1hGQXpmY1lxeTdLSkdZVUF4T2NvbHRWQVoxV0o0YlFmODVkUkU3OTczQXNsOGg3YU5OalNv?oc=5",
-     "publicada": "2026-12-02T11:16:09+00:00"
-    },
-    {
-     "fuente": "Emol",
-     "titulo": "Departamento en Venta en Puerto Varas 3 dormitorios 2 baños - Emol Propiedades",
-     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZXVtWEJ3OThQQ2xfUENYcHNFakdWaGtPVGtxbG5ibzI1VnFPdENjN2liMHZBNHlnbHJ5bzRDQmU3TWdzNGlvZFJYNnBYeFllaFlaeF9fU0RqLVpjYkN4WWt4NkdIT3QxTXU3UlNBXzhzbks4TWp3SjFCeUJ1ekwyOXBKZTZYWmRTMjBjOWpiQS01cVg2NXFBb21md21XY3JzNFEwbzBndnRITzdRNEthRDBWTnVwZUxOZzJNQm1Qakh1MTFEQ0lTN2l0M3M0Tk12R0NN?oc=5",
-     "publicada": "2026-12-02T11:17:42+00:00"
+     "titulo": "Departamento en Venta en Curicó 2 dormitorios 2 baños 6.200 UF - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9WdmFsODBwSVc0Zk5mOGtucGJaVHJZOWdpbndUc1ZUbk1QMmluX1RlNURzc2xBcGlnUVNmOElCYWZZMVRZcHFfMXhoVGVabTE0RlZxUTBrRlVTRDVmZWw2TFByb3AxcmJtSjIzSTNqSG0?oc=5",
+     "publicada": "2026-12-02T07:37:06+00:00"
     },
     {
      "fuente": "Emol",
@@ -5775,6 +6013,92 @@
      "titulo": "Conozca las alternativas que hay en Calama para los más pequeños de la casa en vacaciones - 24horas",
      "enlace": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOanpCYWFCdGVyLUF1VzJzcV9sNVh6LU1LcGhTdFhKdS02eDYwZVRub2t0cjFxdm8yRkNuTzBVVUxiMFhSRDdqb2FiQ2pNU3dzMzB6MXdYX1dIaElTX014QS1sTVdkRGRZTWlfdlFJclVldDBjcU1TQmRXU25qb1lFX2dZS2ZXRE1QaVU3Mkx1dEptUDF6N1RSeUlZYUpXcWx0dEsxU0x6MkNES0hyYTFqRkZjeFcxVm56bENVX3ZuUHRfcE5xcTFBSQ?oc=5",
      "publicada": "2026-12-02T11:17:55+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "880c3690868db29b",
+   "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T11:10:45+00:00",
+   "ultima_publicacion": "2026-12-02T11:17:42+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "Emol"
+   ],
+   "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWmM5ZTZyNFZMcS1zQkxJNXd5eGc4bmFaREVVNkVCRGhRRHEyYnFNc0JkbmlXeTF5b2JBRWRYME1pbDVNeW1VMnBCMmNvVHhuVXM3ZGpuX2tnb1hGNU1sTFFVcHZvSW1oV3hVcGNyWTN0REJjd3IxdFR0MTMyMHlnQXVUdFB6WmlWRDdUeGM5ZnlYZnM2Zy1WbzRrdHdfSXdnVHRtem9zeFdDc05ZNlZuU3MxT092b1dhY1RfeWZWMERaQUVsNUlEbV9yVQ?oc=5",
+     "publicada": "2026-12-01T11:10:45+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Concón 2 dormitorios 1 baño - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUUtJZWNuYWN6OC05UWZWTk9JeVg2SHdUSXg4X0JLUVR3WlVxS0Y5QTN0YjVrcnJURFc4UmlWRlRRMmhDRllhTkIyLXI1RENYUzN3SUN4ZEc5X1JNLXhvQy1Nc29YUWhLTkZrNjlOM2lmMFBHTWhBMHVjNl8yRUFhZTdOUmplMTFzc0lRUkRwV3JGX0lGX0Y0WVUzdHl2MWgwUmhlTTJzY3EwaGJtVVdvWFh3TUxWTzRPQ1lweXJaaUpIbHVJcEhnUmN3?oc=5",
+     "publicada": "2026-12-01T11:10:47+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Concón 3 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNFdqYkFINVQ4WXVTbVpwOC0yS1lnSHZ2VjlKRkRGUDhoZDlMNTMwd3hsS0puYVFmeFhmcUJObFNaS3FBTzktaTlSTjZxTlhRZE1xWVExbHV4Z1Q3ODNjQmx3ekQ4cWU3NjhXdmpxVVQ0SV92eGhDdllMdURlRjJ1Nnd0YXlka3NRX2trYXlEd1BQQkJyWVViQVR3Ync3NW9OSlhULU1hNThwdjNWT1V6OWF1T0lhcWZpOGZVRGdLNjY2dlZSS0tzS2x1Qi1CN1E?oc=5",
+     "publicada": "2026-12-01T11:10:49+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 3 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNNlVPd0Y5aUttdzBUR1hlWUF5S0N1SHI3NmljNWxnMHRMeTVpN1JfTGVqR3lFYW9WdlFhNzZxcEVSV0ZaVW1rUWdSRG5wRllmaVBrNkhtdTZ5bWh5bGx3Q09jZHlqYjgyTjNDRzF3TVdvRE9vZGs4TmxBZzIwWmFNSHp1Z2l3TUpKeFVJUTR1djZsc0NkTDN5cVB1R0wyWWE1dHhjTlg5YTBNU1dZNTVIMUpCTDJ0bk9pVVJCSVk3VVJYbTFNZWlFQ19oVEVqelJISzc4?oc=5",
+     "publicada": "2026-12-01T11:12:58+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOUzRGRU43d2ZhMGhZN3pNWExOZUxyWWJ3OEVQbjFVa1ZSb2xGVm9LZkNkVkZrRzBhZW9TZU1OeWZEQ2loREQ1M3cyc2c4aUtON09ONzhDdXBSbGVJaDhrZS1ITmowOEE3MHl4cUx1cmEyYk8yc1NoSzItb1c2RnU1ZWRhVG5MMm1UakJNbUc1cmxJOWM4R3MzbmZnUFV3aGE1MHZudk5zVW9BNFVzUk80bHhOMzQ2N3VtWjBkZnNyTlZwZmRnd3JzUnZ6M3JEVE1GczAw?oc=5",
+     "publicada": "2026-12-01T11:13:00+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQM3VFTjVIQjE5M2JtUEVRQ0hqTUstajRETXVNQUVQbmJNUURVSzVyRzFIXzVqSTZuSVVZNnNYWkZTZU56YjgtVFJaalJFQ29xT01YTHo2OWdJdDJVSmRHdm40c0JIUGMwdDd3VnR0OFVKQ1J4TDFWSjh6TTZia1VZQjBhUWdaUVpaVUZ2NTlHLThXWFFReXFSN3h5ZWhhRWJUd19hcmRWcnNZSUMtVnJ2OTJZY3JwbEpXY3hwYXdIRTBtQWx1RVpLWW9Xc05PZ0R6Smk0?oc=5",
+     "publicada": "2026-12-01T11:13:01+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObkppQWk4M2RMQVoyLTNQQ1EtUE9qRUlPbjlZYjJDMXU5dWg3Uk53VzJENEVSdVpzYjBJT29EWC1Wa2FKNTZwZzRyV09hZzkwTmY1TmpaRDFlN01fY0V2UTdJY29UVTRpUEJfUmcyTXJqU3hOZzBZeVB2WVNuOVpEd25jTWlQZjNZUDl5SGt6ajFSeThiZmJBM2lRVFJTOXpob19XUThBVWpvcGRkNkJxeWt0WDVvblRFTWRQMzZSc2Q3M1JVaG44M0JaaU1idGZWbnBr?oc=5",
+     "publicada": "2026-12-01T11:13:03+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Montt 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcHNwbGNwYVloRFdhY1BwMEhjczJYWEpiSkQ4aGxzUE4wSFJ0U1FvZDdCUFczbWNTWDk3Uk1ERi1wZS15ZUtBSkxRX0s5a3U2NmxnU2FIa3RnTmt1OXBsMGFFODlGaWZSWkQ1UjFaM0h2WGJPSGNtaFJQTE5tUkZTTFNtOTZzT25YUUxGNTVVSUp3RElCcnNWNGNLeEJaNnBqWGU4TlBfTDZrSkY0b1g0RXN3Q0tUN0dvZUFabmo3eVVFZ2JVRk83OEZwZjUtb18tQUZVUg?oc=5",
+     "publicada": "2026-12-01T17:32:45+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQmYwZm4wM3ZBbTRMZmlYRlNWY180aUktWmFpUXk2OVJreDdZaHR1YkVaLWMtbzY1M3kxTEQyVENiNjlfV3VDdmhiazY4NlNaTi1WWXBwdDhGRnladVJoUGpUYThib3V6VTJramZVcFFVQURXTjNyTWg3Tl9NWG9vT3U2RnN4VnYzdmZLQjJhUnh5WUNSQ0FmVHJsN3VZdmtFZmtGa1pZbHBMWHZrRVl1d0txd09HcDhHNzBOcllyV0xsdW13dmZPZVpYeEYySzBOWEdr?oc=5",
+     "publicada": "2026-12-02T11:13:41+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMEdpRFNMM0t6bFpzYnFLRHVIM1F3U19LcGtKR1M4RDFibGk4LVpHbU1YdXJyc2FkOURDX2ZlaUhjWW1fWHpVc1FnMXlneU5icmRoZ2ktSE9rMEZfWmwzRWVJQ3IwcnVVZ3ZvM1F2YWFkTU5MdUtZVUpaSlJDdU11dHZfbjJLdnF2NVpEYlJURVVNdExxZWlwajV1RHJ1dFhRdkRPY3hWbmFpa2RXN092VklhOUx3cTZ2SEIzd1ZsbzlCdTc0dW5FVnhLYnJvUzR6ZjVJ?oc=5",
+     "publicada": "2026-12-02T11:15:45+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 2 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNMElLMDF0RjdDNUw5LWFGVHBidElMemdnRGhpMzBCd2V1T2preGwwYm9sUlR1WVIyay1nd2tnUE1odmdLXzE4LUVrYkJOc0ZoRzNEdFlHX0ViUTBYU2E4OXotT0dkbGJiY1BBSEo1Z2d5ZlYtUV9tcUdYSkhkNVQ0WXRLaEY0VzJEenE5R2NvQk85eDlOdV9zUkFTWWVzb1hGQXpmY1lxeTdLSkdZVUF4T2NvbHRWQVoxV0o0YlFmODVkUkU3OTczQXNsOGg3YU5OalNv?oc=5",
+     "publicada": "2026-12-02T11:16:09+00:00"
+    },
+    {
+     "fuente": "Emol",
+     "titulo": "Departamento en Venta en Puerto Varas 3 dormitorios 2 baños - Emol Propiedades",
+     "enlace": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZXVtWEJ3OThQQ2xfUENYcHNFakdWaGtPVGtxbG5ibzI1VnFPdENjN2liMHZBNHlnbHJ5bzRDQmU3TWdzNGlvZFJYNnBYeFllaFlaeF9fU0RqLVpjYkN4WWt4NkdIT3QxTXU3UlNBXzhzbks4TWp3SjFCeUJ1ekwyOXBKZTZYWmRTMjBjOWpiQS01cVg2NXFBb21md21XY3JzNFEwbzBndnRITzdRNEthRDBWTnVwZUxOZzJNQm1Qakh1MTFEQ0lTN2l0M3M0Tk12R0NN?oc=5",
+     "publicada": "2026-12-02T11:17:42+00:00"
     }
    ]
   },
@@ -6687,6 +7011,26 @@
    ]
   },
   {
+   "evento_id": "b6824e73afc80489",
+   "titulo": "Diputada Naranjo tras renunciar a la bancada de la UDI por AC contra Rabat: \"Estos son los costos políticos\" - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T08:48:00+00:00",
+   "ultima_publicacion": "2026-12-02T08:48:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Diputada Naranjo tras renunciar a la bancada de la UDI por AC contra Rabat: \"Estos son los costos políticos\" - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbE9NZFU5RzVPYmNPY3RJalZGM1hFWjZtcEdJb2laVU1yX1hiRjQzVkdtRjAyamZXWHlYUXNpUk15U0lrbndTaEUtcjZPTG1mQkMta2YxSnV5YVlScmgwcy1rY1BTdmxjQUhhaEpwVldLZGUzTVc3VEhaMEdFRUZvQ1puWE1xTWptbHF0X25uQUo3T0JQeF9jRnNCb0djcmdaY2lnaUVub3I2MGNCZW5XMtIBtgFBVV95cUxNUUNsUXFBM1RRQ3FBdlFXRGlFd3VDdG1lZGxreHhJM3lBdnd1MnlrQUE4WjlJVHNUWXA5RFBpeENYeUNLaFpmenRZc2NyMEFkVW9wTnNEem4zdnR2WDRwTnNFYlVBSmh0N0NUUFg5UTF1MlJOZjJPSTVPRUc0RTNwWWdDNVJVMmRLRkV3cG8yWU91ZTIyZDIyaVVNeU5MSVI1NFU4Wi02UTVsZi1FWm1DbmR5SlQwZw?oc=5",
+     "publicada": "2026-12-02T08:48:00+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "38e77b44a6996d69",
    "titulo": "Boxeo - 24horas",
    "ambito": "chile",
@@ -6727,17 +7071,23 @@
    ]
   },
   {
-   "evento_id": "57878c12a50a1bfe",
-   "titulo": "Casa en Venta en Maipú 2 dormitorios 1 baño - Emol",
+   "evento_id": "726e9c34f6bfd3ea",
+   "titulo": "Casa en Venta en Santiago 7 dormitorios 1 baño 8.254,58 UF - Emol",
    "ambito": "chile",
    "tema": "actualidad",
-   "primera_publicacion": "2026-12-02T08:26:33+00:00",
+   "primera_publicacion": "2026-12-02T08:10:07+00:00",
    "ultima_publicacion": "2026-12-02T08:26:33+00:00",
    "n_fuentes": 1,
    "fuentes": [
     "Emol"
    ],
    "enlaces": [
+    {
+     "fuente": "Emol",
+     "titulo": "Casa en Venta en Santiago 7 dormitorios 1 baño 8.254,58 UF - Emol",
+     "enlace": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5pR1BxSVpzNTBpdngxUWlPMXNteUNaRW40MWdQWkpZMkpEc1RqVHQtbzZuV3dtT290VTladHNlMWJvZ1A3MlZIWDFxeXhDZFMwWjhVN19sdTh5OUUyTV9UV2xuZTlSdW4zZHBXNVY2dEFJY2F6T1k5ag?oc=5",
+     "publicada": "2026-12-02T08:10:07+00:00"
+    },
     {
      "fuente": "Emol",
      "titulo": "Casa en Venta en Maipú 2 dormitorios 1 baño - Emol",
@@ -6763,6 +7113,26 @@
      "titulo": "Cuatro restaurantes chilenos figuran entre los 50 mejores de Latinoamérica 2026 - El Mostrador",
      "enlace": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWGZtX2Z2ei1WYURxWDdQeTlaT3M2bmJqLXlYcUxSTjR5UnptTTA4RktJRUhlZlNrZ1VNRGlNZWMxaFpLMFF5Y0ZmVDMwSElZRUhDeEhfcDFtYkhCUzhQV0RvRnllOXFoSHN4cjctQ3JDR3lGRjlYVmRfRGxrRXdyVkxaUjFzQ3N2NjM2b2RGanZpeFJ3MV9STGdWQ01KNmh2emd5djZPR0ZOenppaVRwdllqLWZVR2Q3Tl9INVB6SHNWaWtSYkRWRTZtbEdITGdwck9Sc2NkMmdjSThUR3VJRQ?oc=5",
      "publicada": "2026-12-02T08:25:17+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "957619e1ed324743",
+   "titulo": "4 muertos tras chocar vehículo con encargo por robo - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T08:16:27+00:00",
+   "ultima_publicacion": "2026-12-02T08:16:27+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "4 muertos tras chocar vehículo con encargo por robo - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObW9EUzJ5RXd6NTNWWkhxZ3pwc01fTzJCazdNUzhmYmp5azdIYS1UNzU2N2NXNHBjd3JSaUdta0pHMmRocVVTMkIwVUh1c2FXTmxTV2ZyUEZON1BYRXEzeEF6YlZNM08xUm00UU1rNjN3NEItalVIRXlIZ2RRQzFMcFM1bkdsVXVUX09WdzhsbW9jU0pwMEtCNWwwVVU1UzY0aHVERTBncTI?oc=5",
+     "publicada": "2026-12-02T08:16:27+00:00"
     }
    ]
   },
@@ -6873,6 +7243,26 @@
    ]
   },
   {
+   "evento_id": "2fa2b8e4816daa48",
+   "titulo": "Síntesis 28 de Septiembre | Red Maule - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T07:39:16+00:00",
+   "ultima_publicacion": "2026-12-02T07:39:16+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Síntesis 28 de Septiembre | Red Maule - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPLUtsemdIX2hQNHRmc3BkVmhNWlJpc3o2RDctb3F6SWQwSXdvQk15bFlSYkYyMEM0eUU0amlBSEIzUlI4UUIzVmhNbU54RDR4NGExOXhiTUdDLUlFVnV0SUxpb25DN2F5d2xqRkNtTXFTc05VaWpZM2pUZ3l6TmNxRVpZTnIxQ21TUXlvcEdTWkNXSnM?oc=5",
+     "publicada": "2026-12-02T07:39:16+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "1b46c5bcd318149c",
    "titulo": "Plan de Reconstrucción Nacional - 24horas",
    "ambito": "chile",
@@ -6889,6 +7279,26 @@
      "titulo": "Plan de Reconstrucción Nacional - 24horas",
      "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1WTnllYy1mTmY2X1F4QVYwVDVrZ3BjaFdIRmlpN2w2Y3NoV1RpQ0dib0NOUWg3V05KUmJ0LVJWbWR4djA3Zy12bGlvaktTdmFySVNaZ2dsRGFqcnV4QWVIc21VTks2SlphQ3N1Szk5SVdKYzBIQmVn?oc=5",
      "publicada": "2026-12-02T07:33:35+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "bb1d38c4bc0b9e8e",
+   "titulo": "Ataque armado en Zona 4 de Ciudad de Guatemala deja al menos cinco fallecidos - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T07:20:00+00:00",
+   "ultima_publicacion": "2026-12-02T07:20:00+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Ataque armado en Zona 4 de Ciudad de Guatemala deja al menos cinco fallecidos - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNbHVkREU5YVhCbzdPWWZuU0dJbUtFNl9lMmVrRG9oWXE4d0JpR1dRMDIycmFlamlPMk50Z2M4X0lTV214c0RBdDVXaDRKNmh4R3EzczZWMkVOVUlKRnppOFZzV1puZUhDSHFYQ054Rl9vb05aYUVjUk1qTUV1R1lXSXN4WkFiLXFOQXFxd1QtOVBNdm9yc013c0dzRDd1bzFZbVowazViVHQwczE2V0HSAbMBQVVfeXFMTXVOamV2bS1zei1OamNNX3RJRW9OVXJTTThybTBDOV90Z29LdWtIRnNrcmNRY2RfRjVaaWhqd0lkM2hPemV0NzlXMXIyQzkzSG53cThkb2lwYmp6MldpdEloVkJGWFk0OU9QTGdCdkdfQTdyQ3FNYkZfdXBpYnpvN0I1T0Y5YUh6aGd3QUQ4NGtwWmN2R3R0UWRjZFYxb0tERTF2NlUyZzIzSzdVODhOSXlrVHc?oc=5",
+     "publicada": "2026-12-02T07:20:00+00:00"
     }
    ]
   },
@@ -7275,6 +7685,26 @@
    ]
   },
   {
+   "evento_id": "5a948fc3e745624a",
+   "titulo": "121 años de vida de Rangers - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T05:52:58+00:00",
+   "ultima_publicacion": "2026-12-02T05:52:58+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "121 años de vida de Rangers - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcG5ZbFJVUzhPckR6c3VvSy1tQ2NFZk9sd0pCTGlrUXlOSHNtdUxrMlBseE1MTVZyWW14dTkwMDh2dUUyVnJGOHllb0d0b2l0bmpGUThGc0VPcVhTUlRFMzdLT3ZveDRSZDIzZ1ZpM1M1azZmWlNEVmNaMTBHMlM1SXlmWTV4Sk50?oc=5",
+     "publicada": "2026-12-02T05:52:58+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "146e2a376aae63c3",
    "titulo": "Turistas suizo y neerlandés deberán realizar millonaria donación por uso de cocinillas en Torres del Paine - 24horas",
    "ambito": "chile",
@@ -7431,6 +7861,26 @@
      "titulo": "Bodega Galpón en Venta en Pudahuel $3.316.293.600 - Emol",
      "enlace": "https://news.google.com/rss/articles/CBMifkFVX3lxTE85bkhMMWdrdmpaSkJrT3hCUFdqak4yV184OF9SOUVDNnV3d2VHWjZ4M195NG04Q1J5YzBNeDByUmxfbVZ2MVotTmF1dFduRDJ5Um5qdWZ0ZFZVV2JuaTd2Z1JpcUZtajdQdThNUzhTTFRlY3dWN2RLZXE0ZDc5Zw?oc=5",
      "publicada": "2026-12-02T05:03:38+00:00"
+    }
+   ]
+  },
+  {
+   "evento_id": "f47a499c766aa64e",
+   "titulo": "Sintesis 11 de Agosto - 24horas",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-02T05:03:31+00:00",
+   "ultima_publicacion": "2026-12-02T05:03:31+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "24 Horas"
+   ],
+   "enlaces": [
+    {
+     "fuente": "24 Horas",
+     "titulo": "Sintesis 11 de Agosto - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd2M0emE5NkxMekpYRVYzUXI1eURYWW1EdmFTcjRWMldzUzhYQWxGUVZ1X3NLdko0U1RoSHVabEZJRV9MekVObkFBd3hSOVhtNHhXaTEwY2ZHejJwZ1NLbmdrLXM0a3hTazhPUXhxRUVlbHFabkxXY21PWE9QTndBYw?oc=5",
+     "publicada": "2026-12-02T05:03:31+00:00"
     }
    ]
   },
@@ -12773,6 +13223,32 @@
    ]
   },
   {
+   "evento_id": "ecb956b5dc8d0e40",
+   "titulo": "Todo sobre Cabo Camilo Jara - Teletrece",
+   "ambito": "chile",
+   "tema": "actualidad",
+   "primera_publicacion": "2026-12-01T18:57:19+00:00",
+   "ultima_publicacion": "2026-12-01T20:28:47+00:00",
+   "n_fuentes": 1,
+   "fuentes": [
+    "T13"
+   ],
+   "enlaces": [
+    {
+     "fuente": "T13",
+     "titulo": "Todo sobre Cabo Camilo Jara - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE90dVZUd1JiMzJ5LS1icmhQVWs4RW9wRUlEaTFJWldwUEMySjdMSjc1SmVhVUV3SW9ISmtSOVRadjl5S2xzYWJoUmszeGRHeTJhU3VjRWlvcw?oc=5",
+     "publicada": "2026-12-01T18:57:19+00:00"
+    },
+    {
+     "fuente": "T13",
+     "titulo": "Cabo Camilo Jara - T13 - Teletrece",
+     "enlace": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vSTFaQlZ1SnNKaTdad2tPZkd3V3hUY0N1QWxzVExiUThnMklxQ0YtUU1Oekg0eHl0NGpsMzdHaEhqZXRNTVlhX2ZsY2x5M3NMTXJPd2hVTGRwcS0w?oc=5",
+     "publicada": "2026-12-01T20:28:47+00:00"
+    }
+   ]
+  },
+  {
    "evento_id": "edbfe3b66bd8c3ca",
    "titulo": "Con 186 escaños y la llave en manos de Vox: qué falta para que Feijóo y la derecha gobiernen en España - BioBioChile",
    "ambito": "chile",
@@ -14463,26 +14939,6 @@
    ]
   },
   {
-   "evento_id": "ecb956b5dc8d0e40",
-   "titulo": "Todo sobre Cabo Camilo Jara - Teletrece",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T18:57:19+00:00",
-   "ultima_publicacion": "2026-12-01T18:57:19+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "T13"
-   ],
-   "enlaces": [
-    {
-     "fuente": "T13",
-     "titulo": "Todo sobre Cabo Camilo Jara - Teletrece",
-     "enlace": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE90dVZUd1JiMzJ5LS1icmhQVWs4RW9wRUlEaTFJWldwUEMySjdMSjc1SmVhVUV3SW9ISmtSOVRadjl5S2xzYWJoUmszeGRHeTJhU3VjRWlvcw?oc=5",
-     "publicada": "2026-12-01T18:57:19+00:00"
-    }
-   ]
-  },
-  {
    "evento_id": "1b965082d83e3339",
    "titulo": "Día Mundial de la Lucha contra el Sida: 22% de los diagnosticados en Chile no recibe tratamiento - Cooperativa",
    "ambito": "chile",
@@ -16162,6 +16618,12 @@
      "fuente": "24 Horas",
      "titulo": "Lo que se sabe del violento choque que dejó dos carabineros en riesgo vital en Lampa - 24horas",
      "enlace": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcV94bjBnOHdUQU5ma0Fyd1F1WERIdnFqY04yRzJSVFV2aWY3MWZIdi1yYzZnY2RBRWlsOTNaNU5Sc21TWkdpRkIxbVM2YzJfbzJzdGIyWVRTV0UwV0VxWDJqM2ZFNFFvcndTd29tVExzQXlHVE9CNnBMZDN6V2s0VNIBmgFBVV95cUxPdTJCcjkxa2o1N1hla3RmTk1SMG51eG1nNi1RRmpUZkNFN1RyYXdsUGNMM0MtTmo2ejRDemRGbFFCVEpFMGJ1WHFJSDRNdXpyX1FpbHhpdDBMdlhzTGpwTnFtMkdra2tuTERFejRzdEt3dlY5Z2FicFp2UUsyU25WNHBRMndVQU82eHlFQTBlT2pQVzJTYmtxWnhB?oc=5",
+     "publicada": "2026-12-01T16:38:00+00:00"
+    },
+    {
+     "fuente": "24 Horas",
+     "titulo": "Lo que se sabe del violento choque que dejó dos carabineros en riesgo vital en Lampa - 24horas",
+     "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON2hDMFBQOTlUSVYzUFZ6N1lGUXRlNW5YYTJtTE9qNnBmeTlVdUdCVENyd2xuVjBuMnIwMWpmazRuR05waEZtdHctNVBoRVNaYm5RX0lkSHZsZTF5dk9LVzhXVzlFbjZ5b2hILXJpTDhFaFV5a0lhTDUtSnpsUDlXTFhZR2hLX1pBOGRic1RuZVJkWjJo0gGaAUFVX3lxTE91MkJyOTFrajU3WGVrdGZOTVIwbnV4bWc2LVFGalRmQ0U3VHJhd2xQY0wzQy1OajZ6NEN6ZEZsUUJUSkUwYnVYcUlINE11enJfUWlseGl0MEx2WHNManBOcW0yR2tra25MREV6NHN0S3d2VjlnYWJwWnZRSzJTblY0cFEyd1VBTzZ4eUVBMGVPalBXMlNia3FaeEE?oc=5",
      "publicada": "2026-12-01T16:38:00+00:00"
     }
    ]
@@ -21937,26 +22399,6 @@
      "titulo": "\"No te puedes acercar a la chica de otros\": los códigos que existen en las exclusivas fiestas de narcotraficantes e influencers - Teletrece",
      "enlace": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPT01MTWV2OFlKTEVLUkJuWXRCV3JrZGZBYXdVdEg1V0lkS3pmOTRtUWhHWnB2N2RsOVc1Y25RYk5HZVRPbVNROWR5d2xDSWtNM2g5a05QdXZsdWdacnI4UFpzM2p0dWhwakNCV2FfN2wzclVQa1VfNUN4SDE1R0lrVFhmd2FkT0Fmem5MZ0Y4OFZYRlVQdjJTNURWbFp1bEt4QVc5dlV2dXctWWxtRHh0VXdzX1oycUxCb1ctVldrMmtOa3c?oc=5",
      "publicada": "2026-12-01T07:58:44+00:00"
-    }
-   ]
-  },
-  {
-   "evento_id": "94c4bdd3c7c2ba5b",
-   "titulo": "24 Horas Central Red Maule 16 de Agosto - 24horas",
-   "ambito": "chile",
-   "tema": "actualidad",
-   "primera_publicacion": "2026-12-01T07:25:17+00:00",
-   "ultima_publicacion": "2026-12-01T07:25:17+00:00",
-   "n_fuentes": 1,
-   "fuentes": [
-    "24 Horas"
-   ],
-   "enlaces": [
-    {
-     "fuente": "24 Horas",
-     "titulo": "24 Horas Central Red Maule 16 de Agosto - 24horas",
-     "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUi1PWTA2cFRlMFBhOWVWNEdtdHJVRW9kaUFKRTBHS0Y0Nk1kWkJldU1ON3hUdExMME5oSVZVc3ROdEhaT0VjdUI5Y3dLMkxkUEFieGF6RHNoYWlITnFMWWVLaTRYMDhUanduNHQ5TmtPbUlUbWx5V3VjbjhpWmVzZzJvYkJmb05SSXBwOG11bW8ySWdYZ0JHYQ?oc=5",
-     "publicada": "2026-12-01T07:25:17+00:00"
     }
    ]
   },
