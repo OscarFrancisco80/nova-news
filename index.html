@@ -300,8 +300,12 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   var GUION_LABELS=[["titulo","Título del video"],["gancho","Gancho"],["hecho","Hecho"],["contexto","Contexto"],["datos","Datos"],["pendiente","Pendiente de confirmar"],["cierre","Cierre"],["descripcion","Descripción para publicar"]];
   function keyGet(){try{return localStorage.getItem("novaKey")||""}catch(x){return ""}}
   function guionNode(e){
-    var box=el("div","guion"), btn=el("button","chip go","Generar borrador de guion");btn.type="button";
-    var out=el("div");box.appendChild(btn);box.appendChild(out);
+    var box=el("div","guion"), row=el("div","row"), btn=el("button","chip go","Generar borrador de guion");btn.type="button";
+    var sel=el("select");sel.setAttribute("aria-label","Duración del guion");
+    [["30","Corto · unos 30 s"],["60","Medio · unos 60 s"],["90","Largo · unos 90 s"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if(o[0]==="60")op.selected=true;sel.appendChild(op)});
+    sel.addEventListener("click",function(ev){ev.stopPropagation()});
+    row.appendChild(btn);row.appendChild(sel);
+    var out=el("div");box.appendChild(row);box.appendChild(out);
     function msg(cls,t){out.textContent="";out.appendChild(el("p",cls,t))}
     btn.addEventListener("click",function(ev){
       ev.stopPropagation();
@@ -310,8 +314,8 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       if(!key){msg("err","Guarda primero tu clave del panel (al final de la página).");return}
       btn.disabled=true;btn.textContent="Generando…";out.textContent="";
       var f=fichaOf(e);
-      var payload={titulo:cleanTitle(e.titulo,e.enlaces[0].fuente),estado:f.estado,
-        items:e.enlaces.slice(0,8).map(function(l){return {fuente:l.fuente,titulo:cleanTitle(l.titulo,l.fuente),enlace:l.enlace,publicada:l.publicada}})};
+      var payload={titulo:cleanTitle(e.titulo,e.enlaces[0].fuente),estado:f.estado,duracion:+sel.value,
+        items:e.enlaces.slice(0,8).map(function(l){return {fuente:l.fuente,titulo:cleanTitle(l.titulo,l.fuente),resumen:l.resumen||"",enlace:l.enlace,publicada:l.publicada}})};
       fetch(base+"/guion",{method:"POST",headers:{"content-type":"application/json","x-panel-key":key},body:JSON.stringify(payload)})
         .then(function(r){return r.json().catch(function(){return {ok:false,error:"Respuesta no válida (HTTP "+r.status+")"}})})
         .then(function(j){
@@ -342,7 +346,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
             if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copiado"})}
           });
           out.appendChild(cp);
-          out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+"). Quedan "+j.restantes+" borradores hoy. Nada se publica sin tu aprobación."));
+          out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+", unos "+(j.duracion||"")+" s). Quedan "+j.restantes+" borradores hoy. Si la información disponible no alcanza, el guion queda más corto a propósito. Nada se publica sin tu aprobación."));
         }).catch(function(err){msg("err","No se pudo conectar con el vigía ("+err.message+").")})
         .then(function(){btn.disabled=false;btn.textContent="Generar otro borrador"});
     });
@@ -501,7 +505,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       var of={};c.items.forEach(function(i){if(i.oficial)of[i.fuente]=i.enlace});
       return {oficiales:Object.keys(of).map(function(n){return {fuente:n,enlace:of[n]}}),evento_id:first.enlace,titulo:first.titulo,ambito:first.ambito,
         ultima_publicacion:new Date(c.last).toISOString(),n_fuentes:names.length,fuentes:names,
-        enlaces:c.items.map(function(i){return {fuente:i.fuente,titulo:i.titulo,enlace:i.enlace,publicada:new Date(i.pub).toISOString()}})};
+        enlaces:c.items.map(function(i){return {fuente:i.fuente,titulo:i.titulo,resumen:i.resumen||"",enlace:i.enlace,publicada:new Date(i.pub).toISOString()}})};
     });
   }
   function itemsFromGithub(evs){
@@ -539,7 +543,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       state.workerOn=!!workerBase();
       if(!gh&&!wk) throw new Error("sin datos de GitHub ni del vigía");
       var lists=[];
-      if(wk) lists.push((wk.items||[]).map(function(i){return {fuente:i.fuente,ambito:i.ambito,oficial:!!i.oficial,titulo:i.titulo,enlace:i.enlace,pub:new Date(i.publicada).getTime()}}));
+      if(wk) lists.push((wk.items||[]).map(function(i){return {fuente:i.fuente,ambito:i.ambito,oficial:!!i.oficial,resumen:i.resumen||"",titulo:i.titulo,enlace:i.enlace,pub:new Date(i.publicada).getTime()}}));
       if(gh) lists.push(itemsFromGithub(gh.eventos||[]));
       var items=mergeItems(lists), evs=buildEvents(items);
       var first=state.known===null, prev=state.known||{}, known={}, recent=Date.now()-2*3600000;
