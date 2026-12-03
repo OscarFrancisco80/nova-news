@@ -131,7 +131,13 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   <p class="note">Los eventos se agrupan automáticamente por parecido de titulares. Que varias fuentes cubran un hecho no prueba que sea cierto: antes de producir un video, hay que revisar los enlaces originales.</p>
 
   <footer>
-    <h2>Estado de las fuentes</h2>
+    <h2>Vigía en vivo</h2>
+    <p id="liveSummary" class="sub"></p>
+    <div class="row">
+      <input type="url" id="workerUrl" placeholder="https://nova-vigia-2.tu-cuenta.workers.dev" aria-label="Dirección del vigía">
+      <button class="chip" id="saveWorker" type="button">Guardar</button>
+    </div>
+    <h2 style="margin-top:22px">Estado de las fuentes</h2>
     <p id="feedSummary" class="sub"></p>
     <ul class="feeds" id="feeds"></ul>
   </footer>
@@ -140,6 +146,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 <script>
 (function(){
   "use strict";
+  var WORKER_URL = ""; // opcional: dirección del vigía. También se puede guardar desde el pie de la página.
   var state={events:[],scope:"todo",multi:false,q:"",win:72,sort:"recent",topic:"todo",known:null,dataTime:null,lastOk:null,loading:false};
   var $=function(id){return document.getElementById(id)};
 
@@ -321,29 +328,109 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     $("sort").addEventListener("change",function(){state.sort=this.value;render()});
   }
 
-  function setUpdated(){
-    if(!state.dataTime) return;
-    $("updated").textContent="Monitor actualizado "+ago(state.dataTime)+". Esta pantalla se actualiza sola cada minuto.";
+  function workerBase(){
+    var u="";try{u=localStorage.getItem("novaWorker")||""}catch(e){}
+    return u||WORKER_URL;
   }
+  function getWorker(){
+    var base=workerBase();
+    if(!base) return Promise.resolve(null);
+    return fetch(base+"/recientes?t="+Date.now(),{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.json();
+    });
+  }
+
+  var STOPW={};
+  "para como pero sobre entre desde hasta tras ante bajo segun sera seran fue fueron esta este estos estas esto sus mas menos muy tambien donde cuando quien cual con sin por los las del una unos unas que".split(" ").forEach(function(w){STOPW[w]=1});
+  function tokSet(t){var m=norm(t).match(/[a-z0-9]+/g)||[],o={};m.forEach(function(w){if(w.length>3&&!STOPW[w])o[w]=1});return o}
+  function jac(a,b){var i=0,na=0,nb=0,k;for(k in a){na++;if(b[k])i++}for(k in b)nb++;var u=na+nb-i;return u?i/u:0}
+
+  function mergeItems(lists){
+    var seenLink={},seenT={},out=[];
+    lists.forEach(function(list){list.forEach(function(it){
+      var k2=norm(it.fuente)+"|"+norm(cleanTitle(it.titulo,it.fuente));
+      if(seenLink[it.enlace]||seenT[k2]) return;
+      seenLink[it.enlace]=1;seenT[k2]=1;out.push(it);
+    })});
+    return out;
+  }
+  function buildEvents(items){
+    var limit=Date.now()-168*3600000, W=48*3600000;
+    items=items.filter(function(i){return i.pub>=limit}).sort(function(a,b){return a.pub-b.pub});
+    var all=[],active=[];
+    items.forEach(function(it){
+      var tk=tokSet(cleanTitle(it.titulo,it.fuente)),best=null,bs=0;
+      active=active.filter(function(c){return it.pub-c.last<=W});
+      active.forEach(function(c){var s=jac(tk,c.tk);if(s>bs){bs=s;best=c}});
+      if(best&&bs>=0.5){best.items.push(it);for(var k in tk)best.tk[k]=1;best.last=it.pub}
+      else{var c={tk:tk,items:[it],last:it.pub};all.push(c);active.push(c)}
+    });
+    return all.map(function(c){
+      var fu={};c.items.forEach(function(i){fu[i.fuente]=1});
+      var first=c.items[0], names=Object.keys(fu).sort();
+      return {evento_id:first.enlace,titulo:first.titulo,ambito:first.ambito,
+        ultima_publicacion:new Date(c.last).toISOString(),n_fuentes:names.length,fuentes:names,
+        enlaces:c.items.map(function(i){return {fuente:i.fuente,titulo:i.titulo,enlace:i.enlace,publicada:new Date(i.pub).toISOString()}})};
+    });
+  }
+  function itemsFromGithub(evs){
+    var out=[];
+    evs.forEach(function(e){(e.enlaces||[]).forEach(function(l){
+      out.push({fuente:l.fuente,ambito:e.ambito,titulo:l.titulo,enlace:l.enlace,pub:new Date(l.publicada).getTime()});
+    })});
+    return out;
+  }
+
+  function setUpdated(){
+    var parts=[];
+    if(state.liveTime) parts.push("Vigía en vivo: revisó "+ago(state.liveTime));
+    else if(state.workerOn) parts.push("Vigía en vivo: sin respuesta"+(state.workerErr?" ("+state.workerErr+")":""));
+    else parts.push("Vigía en vivo: sin conectar (abajo)");
+    if(state.githubTime) parts.push("archivo de GitHub: "+ago(state.githubTime));
+    $("updated").textContent=parts.join(" · ")+". Se actualiza sola cada minuto.";
+  }
+  function renderLive(wk){
+    var base=workerBase();
+    $("workerUrl").value=base;
+    if(!base){$("liveSummary").textContent="No conectado. Pega la dirección de tu Worker de Cloudflare para ver las noticias apenas se detectan.";return}
+    if(!wk){$("liveSummary").textContent="Conectado a "+base+", pero no responde"+(state.workerErr?" ("+state.workerErr+")":"")+".";return}
+    var u=wk.ultima_ejecucion||{}, err=(u.errores&&u.errores.length)?" Errores: "+u.errores.slice(0,3).join("; ")+".":"";
+    $("liveSummary").textContent="Última revisión "+ago(wk.ultima_revision)+" · "+(wk.items||[]).length+" titulares recientes."+err;
+  }
+
   function load(manual){
     if(state.loading) return;
     state.loading=true;
     var btn=$("refresh");btn.disabled=true;btn.textContent="Actualizando…";
-    Promise.all([getJSON("events.json"),getJSON("status.json").catch(function(){return null})]).then(function(r){
-      var data=r[0], st=r[1], evs=data.eventos||[];
-      var first=state.known===null, prev=state.known||{};
-      evs.forEach(function(e){e._t=topicOf(e);e._new=!first&&!prev[e.evento_id]});
-      var known={};evs.forEach(function(e){known[e.evento_id]=1});
-      state.known=known;state.events=evs;state.dataTime=data.actualizado;state.lastOk=Date.now();
-      setUpdated();render();
-      if(st) renderStatus(st); else $("feedSummary").textContent="No se pudo leer el estado de las fuentes.";
+    var wkp=getWorker().then(function(w){state.workerErr=null;return w}).catch(function(e){state.workerErr=e.message;return null});
+    Promise.all([getJSON("events.json").catch(function(){return null}),wkp,getJSON("status.json").catch(function(){return null})]).then(function(r){
+      var gh=r[0], wk=r[1], st=r[2];
+      state.workerOn=!!workerBase();
+      if(!gh&&!wk) throw new Error("sin datos de GitHub ni del vigía");
+      var lists=[];
+      if(wk) lists.push((wk.items||[]).map(function(i){return {fuente:i.fuente,ambito:i.ambito,titulo:i.titulo,enlace:i.enlace,pub:new Date(i.publicada).getTime()}}));
+      if(gh) lists.push(itemsFromGithub(gh.eventos||[]));
+      var items=mergeItems(lists), evs=buildEvents(items);
+      var first=state.known===null, prev=state.known||{}, known={}, recent=Date.now()-2*3600000;
+      items.forEach(function(i){known[i.enlace]=1});
+      evs.forEach(function(e){
+        e._t=topicOf(e);
+        e._new=!first&&e.enlaces.some(function(l){return !prev[l.enlace]&&new Date(l.publicada).getTime()>=recent});
+      });
+      state.known=known;state.events=evs;state.lastOk=Date.now();
+      state.githubTime=gh?gh.actualizado:null;
+      state.liveTime=wk?wk.ultima_revision:null;
+      setUpdated();renderLive(wk);render();
+      if(st) renderStatus(st); else $("feedSummary").textContent="No se pudo leer el estado de las fuentes de GitHub.";
     }).catch(function(err){
       if(state.lastOk){
-        $("updated").textContent="No se pudo actualizar ("+err.message+"). Se muestran los últimos datos, de hace "+ago(new Date(state.lastOk).toISOString()).replace("hace ","")+".";
+        $("updated").textContent="No se pudo actualizar ("+err.message+"). Se muestran los últimos datos.";
       }else{
         $("updated").textContent="";
         $("list").textContent="";
-        $("list").appendChild(el("li","error","No se pudieron cargar las noticias ("+err.message+"). Revisa que el monitor haya corrido en la pestaña Actions del repositorio."));
+        $("list").appendChild(el("li","error","No se pudieron cargar las noticias ("+err.message+"). Revisa el monitor en la pestaña Actions de GitHub y la dirección del vigía abajo."));
+        renderLive(null);
       }
     }).then(function(){
       state.loading=false;btn.disabled=false;btn.textContent="Actualizar";
@@ -352,6 +439,14 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 
   bind();
   $("refresh").addEventListener("click",function(){load(true)});
+  $("saveWorker").addEventListener("click",function(){
+    var v=$("workerUrl").value.trim();
+    try{
+      if(v){var u=new URL(v);if(u.protocol!=="https:")throw new Error("x");v=u.origin}
+      localStorage.setItem("novaWorker",v);
+    }catch(e){$("liveSummary").textContent="La dirección no es válida o este navegador no puede guardarla. Debe empezar con https://";return}
+    state.workerErr=null;load(true);
+  });
   load(false);
   setInterval(function(){load(false)},60000);
   setInterval(function(){setUpdated();if(state.events.length)render()},30000);
