@@ -87,6 +87,13 @@ details>summary::-webkit-details-marker{display:none}
 .ficha li{padding:2px 0}
 .ficha .warn{color:var(--single);font-weight:600}
 .ficha .aviso{margin:10px 0 0;color:var(--muted);font-size:13px}
+.guion{border-top:1px solid var(--line);padding:12px 14px 14px;font-size:14px}
+.guion .go{font-weight:500}
+.guion .sec{margin:10px 0 0}
+.guion .sec b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.guion .alert{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:var(--single-bg);color:var(--single)}
+.guion .okmsg{margin:10px 0 0;color:var(--muted);font-size:13px}
+.guion .err{margin:10px 0 0;color:var(--bad)}
 .links{border-top:1px solid var(--line);padding:6px 14px 12px}
 .links li{padding:8px 0;border-bottom:1px solid var(--line)}
 .links li:last-child{border-bottom:0}
@@ -146,6 +153,12 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       <input type="url" id="workerUrl" placeholder="https://nova-vigia-2.tu-cuenta.workers.dev" aria-label="Dirección del vigía">
       <button class="chip" id="saveWorker" type="button">Guardar</button>
     </div>
+    <p class="sub" style="margin-top:16px">Clave del panel (necesaria para generar borradores de guion)</p>
+    <div class="row">
+      <input type="password" id="panelKey" autocomplete="off" placeholder="Pega tu clave" aria-label="Clave del panel">
+      <button class="chip" id="saveKey" type="button">Guardar clave</button>
+    </div>
+    <p id="keyMsg" class="sub"></p>
     <h2 style="margin-top:22px">Estado de las fuentes</h2>
     <p id="feedSummary" class="sub"></p>
     <ul class="feeds" id="feeds"></ul>
@@ -239,7 +252,9 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     else if(e.n_fuentes>=2) estado="Verificado parcialmente";
     else estado="No confirmado";
     if(e.n_fuentes<2) pend.push("Solo un medio lo informa: falta una segunda fuente independiente.");
-    pend.push("Falta revisar si existe un documento o comunicado oficial.");
+    var ofi=e.oficiales||[];
+    if(!ofi.length) pend.push("Falta revisar si existe un documento o comunicado oficial.");
+    else pend.push("Comparar cada dato del guion con el documento o comunicado oficial.");
     pend.push("Cifras, nombres y declaraciones no están contrastados con el texto original.");
     var withNums=its.map(function(i){return {f:i.fuente,n:numsOf(i.titulo)}}).filter(function(x){return x.n.length});
     var contra=null;
@@ -250,7 +265,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
         if(diff){contra="Los titulares muestran cifras distintas ("+withNums[0].f+": "+base.join(", ")+" · "+withNums[k].f+": "+other.join(", ")+"). Revisar los originales.";break}
       }
     }
-    return {estado:estado,principal:principal,comp:comp,pend:pend,contra:contra};
+    return {estado:estado,principal:principal,comp:comp,pend:pend,contra:contra,oficiales:ofi};
   }
   function fichaNode(e){
     var f=fichaOf(e), box=el("div","ficha");
@@ -264,12 +279,73 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     if(href){var a=el("a",null,f.principal.fuente);a.href=href;a.target="_blank";a.rel="noopener noreferrer";pr.appendChild(a)}else pr.textContent=f.principal.fuente;
     pr.appendChild(document.createTextNode(" · "+ago(f.principal.publicada)));
     row("Primer medio detectado",pr);
+    if(f.oficiales.length){
+      var os=el("span");
+      f.oficiales.forEach(function(o,i){
+        if(i)os.appendChild(document.createTextNode(", "));
+        var h=safeHref(o.enlace);
+        if(h){var a2=el("a",null,o.fuente);a2.href=h;a2.target="_blank";a2.rel="noopener noreferrer";os.appendChild(a2)}else os.appendChild(document.createTextNode(o.fuente));
+      });
+      row("Fuente oficial",os);
+    } else row("Fuente oficial","No detectada");
     box.appendChild(dl);
     if(f.contra) box.appendChild(el("p","warn",f.contra));
     var ul=el("ul");
     f.pend.forEach(function(t){ul.appendChild(el("li",null,t))});
     box.appendChild(el("p",null,"Pendiente de revisar:"));box.appendChild(ul);
     box.appendChild(el("p","aviso","Esta ficha se arma automáticamente. Que varios medios coincidan no confirma un hecho: pueden repetir una misma agencia o una misma fuente. La confirmación final es del editor."));
+    return box;
+  }
+
+  var GUION_LABELS=[["titulo","Título del video"],["gancho","Gancho"],["hecho","Hecho"],["contexto","Contexto"],["datos","Datos"],["pendiente","Pendiente de confirmar"],["cierre","Cierre"],["descripcion","Descripción para publicar"]];
+  function keyGet(){try{return localStorage.getItem("novaKey")||""}catch(x){return ""}}
+  function guionNode(e){
+    var box=el("div","guion"), btn=el("button","chip go","Generar borrador de guion");btn.type="button";
+    var out=el("div");box.appendChild(btn);box.appendChild(out);
+    function msg(cls,t){out.textContent="";out.appendChild(el("p",cls,t))}
+    btn.addEventListener("click",function(ev){
+      ev.stopPropagation();
+      var base=workerBase(), key=keyGet();
+      if(!base){msg("err","Conecta primero el vigía (sección Vigía en vivo, al final de la página).");return}
+      if(!key){msg("err","Guarda primero tu clave del panel (al final de la página).");return}
+      btn.disabled=true;btn.textContent="Generando…";out.textContent="";
+      var f=fichaOf(e);
+      var payload={titulo:cleanTitle(e.titulo,e.enlaces[0].fuente),estado:f.estado,
+        items:e.enlaces.slice(0,8).map(function(l){return {fuente:l.fuente,titulo:cleanTitle(l.titulo,l.fuente),enlace:l.enlace,publicada:l.publicada}})};
+      fetch(base+"/guion",{method:"POST",headers:{"content-type":"application/json","x-panel-key":key},body:JSON.stringify(payload)})
+        .then(function(r){return r.json().catch(function(){return {ok:false,error:"Respuesta no válida (HTTP "+r.status+")"}})})
+        .then(function(j){
+          if(!j.ok){msg("err",j.error||"No se pudo generar el borrador.");return}
+          out.textContent="";
+          var plain=[];
+          GUION_LABELS.forEach(function(pair){
+            var v=j.guion[pair[0]];if(!v)return;
+            var sec=el("div","sec");sec.appendChild(el("b",null,pair[1]));sec.appendChild(el("span",null,v));out.appendChild(sec);
+            plain.push(pair[1].toUpperCase()+": "+v);
+          });
+          if(!plain.length){msg("err","La IA respondió en un formato inesperado. Intenta de nuevo.");return}
+          var al=j.alertas||{}, nc=(al.cifras||[]), nn=(al.nombres||[]);
+          if(nc.length||nn.length){
+            out.appendChild(el("p","alert","Revisar antes de usar: aparece en el guion pero NO en los titulares"+(nc.length?" · cifras: "+nc.join(", "):"")+(nn.length?" · nombres: "+nn.join(", "):"")+". Puede ser un dato inventado por la IA."));
+          } else out.appendChild(el("p","okmsg","La revisión automática no encontró cifras ni nombres ajenos a los titulares. Aun así, léelo contra los enlaces originales."));
+          var fu=el("div","sec");fu.appendChild(el("b",null,"Fuentes"));
+          (j.fuentes||[]).forEach(function(x,i){
+            if(i)fu.appendChild(document.createTextNode(" · "));
+            var h=safeHref(x.enlace);
+            if(h){var a=el("a",null,x.fuente);a.href=h;a.target="_blank";a.rel="noopener noreferrer";fu.appendChild(a)}else fu.appendChild(document.createTextNode(x.fuente));
+          });
+          out.appendChild(fu);
+          var cp=el("button","chip","Copiar guion");cp.type="button";cp.style.marginTop="10px";
+          cp.addEventListener("click",function(ev2){
+            ev2.stopPropagation();
+            var txt=plain.join("\n\n");
+            if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copiado"})}
+          });
+          out.appendChild(cp);
+          out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+"). Quedan "+j.restantes+" borradores hoy. Nada se publica sin tu aprobación."));
+        }).catch(function(err){msg("err","No se pudo conectar con el vigía ("+err.message+").")})
+        .then(function(){btn.disabled=false;btn.textContent="Generar otro borrador"});
+    });
     return box;
   }
   function safeHref(u){return /^https?:\/\//i.test(u)?u:null}
@@ -330,7 +406,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
         else it.appendChild(el("span",null,l.titulo));
         ul.appendChild(it);
       });
-      d.appendChild(ul);d.appendChild(fichaNode(e));li.appendChild(d);list.appendChild(li);
+      d.appendChild(ul);d.appendChild(fichaNode(e));d.appendChild(guionNode(e));li.appendChild(d);list.appendChild(li);
     });
   }
 
@@ -422,7 +498,8 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     return all.map(function(c){
       var fu={};c.items.forEach(function(i){fu[i.fuente]=1});
       var first=c.items[0], names=Object.keys(fu).sort();
-      return {evento_id:first.enlace,titulo:first.titulo,ambito:first.ambito,
+      var of={};c.items.forEach(function(i){if(i.oficial)of[i.fuente]=i.enlace});
+      return {oficiales:Object.keys(of).map(function(n){return {fuente:n,enlace:of[n]}}),evento_id:first.enlace,titulo:first.titulo,ambito:first.ambito,
         ultima_publicacion:new Date(c.last).toISOString(),n_fuentes:names.length,fuentes:names,
         enlaces:c.items.map(function(i){return {fuente:i.fuente,titulo:i.titulo,enlace:i.enlace,publicada:new Date(i.pub).toISOString()}})};
     });
@@ -462,7 +539,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       state.workerOn=!!workerBase();
       if(!gh&&!wk) throw new Error("sin datos de GitHub ni del vigía");
       var lists=[];
-      if(wk) lists.push((wk.items||[]).map(function(i){return {fuente:i.fuente,ambito:i.ambito,titulo:i.titulo,enlace:i.enlace,pub:new Date(i.publicada).getTime()}}));
+      if(wk) lists.push((wk.items||[]).map(function(i){return {fuente:i.fuente,ambito:i.ambito,oficial:!!i.oficial,titulo:i.titulo,enlace:i.enlace,pub:new Date(i.publicada).getTime()}}));
       if(gh) lists.push(itemsFromGithub(gh.eventos||[]));
       var items=mergeItems(lists), evs=buildEvents(items);
       var first=state.known===null, prev=state.known||{}, known={}, recent=Date.now()-2*3600000;
@@ -492,6 +569,12 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 
   bind();
   $("refresh").addEventListener("click",function(){load(true)});
+  $("saveKey").addEventListener("click",function(){
+    var v=$("panelKey").value.trim();
+    try{localStorage.setItem("novaKey",v);$("panelKey").value="";$("keyMsg").textContent=v?"Clave guardada en este aparato.":"Clave borrada."}
+    catch(x){$("keyMsg").textContent="Este navegador no permite guardar la clave."}
+  });
+  if(keyGet()) $("keyMsg").textContent="Hay una clave guardada en este aparato.";
   $("saveWorker").addEventListener("click",function(){
     var v=$("workerUrl").value.trim();
     try{
