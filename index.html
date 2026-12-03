@@ -78,6 +78,15 @@ details>summary::-webkit-details-marker{display:none}
 .topic-tec{--tf:var(--t-tec-f);--tb:var(--t-tec-b)} .topic-amb{--tf:var(--t-amb-f);--tb:var(--t-amb-b)}
 .topic-soc{--tf:var(--t-soc-f);--tb:var(--t-soc-b)} .topic-dep{--tf:var(--t-dep-f);--tb:var(--t-dep-b)}
 .topic-cul{--tf:var(--t-cul-f);--tb:var(--t-cul-b)} .topic-gen{--tf:var(--t-gen-f);--tb:var(--t-gen-b)}
+.ficha{border-top:1px solid var(--line);padding:12px 14px 14px;font-size:14px}
+.ficha h3{font:600 16px/1.2 var(--serif);margin:0 0 8px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.ficha dt{color:var(--muted)}
+.ficha dd{margin:0}
+.ficha ul{list-style:disc;padding-left:18px;margin:6px 0 0}
+.ficha li{padding:2px 0}
+.ficha .warn{color:var(--single);font-weight:600}
+.ficha .aviso{margin:10px 0 0;color:var(--muted);font-size:13px}
 .links{border-top:1px solid var(--line);padding:6px 14px 12px}
 .links li{padding:8px 0;border-bottom:1px solid var(--line)}
 .links li:last-child{border-bottom:0}
@@ -219,6 +228,50 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");
     var p=document.createElementNS(ns,"path");p.setAttribute("d",path);svg.appendChild(p);return svg;
   }
+
+  function numsOf(t){return (String(t).match(/\d[\d.,]*/g)||[]).map(function(n){return n.replace(/[.,]+$/,"")}).filter(function(n){return n.replace(/\D/g,"").length>=2})}
+  function fichaOf(e){
+    var its=e.enlaces.slice().sort(function(a,b){return new Date(a.publicada)-new Date(b.publicada)});
+    var principal=its[0], comp=its.slice(1);
+    var mins=(Date.now()-new Date(e.ultima_publicacion).getTime())/60000;
+    var estado, pend=[];
+    if(mins<45 && e.n_fuentes>=2) estado="En desarrollo";
+    else if(e.n_fuentes>=2) estado="Verificado parcialmente";
+    else estado="No confirmado";
+    if(e.n_fuentes<2) pend.push("Solo un medio lo informa: falta una segunda fuente independiente.");
+    pend.push("Falta revisar si existe un documento o comunicado oficial.");
+    pend.push("Cifras, nombres y declaraciones no están contrastados con el texto original.");
+    var withNums=its.map(function(i){return {f:i.fuente,n:numsOf(i.titulo)}}).filter(function(x){return x.n.length});
+    var contra=null;
+    if(withNums.length>=2){
+      var base=withNums[0].n;
+      for(var k=1;k<withNums.length;k++){
+        var other=withNums[k].n, diff=base.some(function(n){return other.indexOf(n)<0})&&other.some(function(n){return base.indexOf(n)<0});
+        if(diff){contra="Los titulares muestran cifras distintas ("+withNums[0].f+": "+base.join(", ")+" · "+withNums[k].f+": "+other.join(", ")+"). Revisar los originales.";break}
+      }
+    }
+    return {estado:estado,principal:principal,comp:comp,pend:pend,contra:contra};
+  }
+  function fichaNode(e){
+    var f=fichaOf(e), box=el("div","ficha");
+    box.appendChild(el("h3",null,"Ficha de verificación (preliminar)"));
+    var dl=el("dl");
+    function row(k,v){dl.appendChild(el("dt",null,k));var dd=el("dd");if(typeof v==="string")dd.textContent=v;else dd.appendChild(v);dl.appendChild(dd)}
+    row("Estado",f.estado);
+    row("Medios que lo informan",String(e.n_fuentes)+" ("+e.fuentes.join(", ")+")");
+    var pr=el("span");
+    var href=safeHref(f.principal.enlace);
+    if(href){var a=el("a",null,f.principal.fuente);a.href=href;a.target="_blank";a.rel="noopener noreferrer";pr.appendChild(a)}else pr.textContent=f.principal.fuente;
+    pr.appendChild(document.createTextNode(" · "+ago(f.principal.publicada)));
+    row("Primer medio detectado",pr);
+    box.appendChild(dl);
+    if(f.contra) box.appendChild(el("p","warn",f.contra));
+    var ul=el("ul");
+    f.pend.forEach(function(t){ul.appendChild(el("li",null,t))});
+    box.appendChild(el("p",null,"Pendiente de revisar:"));box.appendChild(ul);
+    box.appendChild(el("p","aviso","Esta ficha se arma automáticamente. Que varios medios coincidan no confirma un hecho: pueden repetir una misma agencia o una misma fuente. La confirmación final es del editor."));
+    return box;
+  }
   function safeHref(u){return /^https?:\/\//i.test(u)?u:null}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
@@ -277,7 +330,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
         else it.appendChild(el("span",null,l.titulo));
         ul.appendChild(it);
       });
-      d.appendChild(ul);li.appendChild(d);list.appendChild(li);
+      d.appendChild(ul);d.appendChild(fichaNode(e));li.appendChild(d);list.appendChild(li);
     });
   }
 
