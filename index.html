@@ -92,7 +92,7 @@ details>summary::-webkit-details-marker{display:none}
 .guion .sec{margin:10px 0 0}
 .guion .sec b{display:block;font-size:13px;color:var(--muted);font-weight:600}
 .guion .alert{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:var(--single-bg);color:var(--single)}
-.guion .okmsg{margin:10px 0 0;color:var(--muted);font-size:13px}
+.guion .fichah{margin:10px 0 0}.guion .fichah summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px}.guion .fichah ul{list-style:disc;padding-left:18px;margin:4px 0 0}.guion .okmsg{margin:10px 0 0;color:var(--muted);font-size:13px}
 .guion .err{margin:10px 0 0;color:var(--bad)}
 .links{border-top:1px solid var(--line);padding:6px 14px 12px}
 .links li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -297,12 +297,12 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     return box;
   }
 
-  var GUION_LABELS=[["titulo","Título del video"],["gancho","Gancho"],["hecho","Hecho"],["contexto","Contexto"],["datos","Datos"],["pendiente","Pendiente de confirmar"],["cierre","Cierre"],["descripcion","Descripción para publicar"]];
+  var GUION_LABELS=[["titulo","Título del video"],["gancho","Gancho"],["hecho","Hecho"],["contexto","Contexto"],["datos","Datos"],["voces","Qué dicen las partes"],["pendiente","Pendiente de confirmar"],["cierre","Cierre"],["descripcion","Descripción para publicar"]];
   function keyGet(){try{return localStorage.getItem("novaKey")||""}catch(x){return ""}}
   function guionNode(e){
     var box=el("div","guion"), row=el("div","row"), btn=el("button","chip go","Generar borrador de guion");btn.type="button";
     var sel=el("select");sel.setAttribute("aria-label","Duración del guion");
-    [["30","Corto · unos 30 s"],["60","Medio · unos 60 s"],["90","Largo · unos 90 s"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if(o[0]==="60")op.selected=true;sel.appendChild(op)});
+    [["60","Historia breve · unos 60 s"],["90","Historia completa · unos 90 s"],["120","En profundidad · unos 120 s"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if(o[0]==="90")op.selected=true;sel.appendChild(op)});
     sel.addEventListener("click",function(ev){ev.stopPropagation()});
     row.appendChild(btn);row.appendChild(sel);
     var out=el("div");box.appendChild(row);box.appendChild(out);
@@ -328,10 +328,24 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
             plain.push(pair[1].toUpperCase()+": "+v);
           });
           if(!plain.length){msg("err","La IA respondió en un formato inesperado. Intenta de nuevo.");return}
-          var al=j.alertas||{}, nc=(al.cifras||[]), nn=(al.nombres||[]);
-          if(nc.length||nn.length){
-            out.appendChild(el("p","alert","Revisar antes de usar: aparece en el guion pero NO en los titulares"+(nc.length?" · cifras: "+nc.join(", "):"")+(nn.length?" · nombres: "+nn.join(", "):"")+". Puede ser un dato inventado por la IA."));
-          } else out.appendChild(el("p","okmsg","La revisión automática no encontró cifras ni nombres ajenos a los titulares. Aun así, léelo contra los enlaces originales."));
+          var al=j.alertas||{}, nc=(al.cifras||[]), nn=(al.nombres||[]), nq=(al.citas||[]);
+          if(nc.length||nn.length||nq.length){
+            out.appendChild(el("p","alert","Revisar antes de usar: aparece en el guion pero NO en el material de las fuentes"+(nc.length?" · cifras: "+nc.join(", "):"")+(nn.length?" · nombres: "+nn.join(", "):"")+(nq.length?" · citas: «"+nq.join("», «")+"»":"")+". Puede ser un dato inventado por la IA: corrígelo o bórralo."));
+          } else out.appendChild(el("p","okmsg","La revisión automática no encontró cifras, nombres ni citas ajenos al material. Aun así, léelo contra los enlaces originales."));
+          var mt=j.material||{};
+          var mtxt="Material usado: "+(mt.con_texto||0)+" fuente(s) con el texto del artículo · "+(mt.solo_titular||0)+" solo con titular y resumen.";
+          out.appendChild(el("p","okmsg",mtxt));
+          if(!mt.con_texto) out.appendChild(el("p","alert","Ninguna fuente entregó el texto completo, así que el guion se apoya solo en titulares y resúmenes y puede quedar corto. Los medios que leemos por Google Noticias (BioBioChile, Emol, T13…) no permiten leer su texto."));
+          if(mt.detalle&&mt.detalle.length){
+            var dm=el("details","fichah"), sm=el("summary",null,"Qué pasó con cada fuente");
+            dm.appendChild(sm);var ul2=el("ul");
+            mt.detalle.forEach(function(d){ul2.appendChild(el("li",null,d.fuente+": "+d.motivo))});
+            dm.appendChild(ul2);out.appendChild(dm);
+          }
+          if(j.ficha_hechos){
+            var dh=el("details","fichah"), sh=el("summary",null,"Ficha de hechos que usó la IA (revísala)");
+            dh.appendChild(sh);var pre=el("p","okmsg",j.ficha_hechos);pre.style.whiteSpace="pre-wrap";dh.appendChild(pre);out.appendChild(dh);
+          }
           var fu=el("div","sec");fu.appendChild(el("b",null,"Fuentes"));
           (j.fuentes||[]).forEach(function(x,i){
             if(i)fu.appendChild(document.createTextNode(" · "));
@@ -342,7 +356,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
           var cp=el("button","chip","Copiar guion");cp.type="button";cp.style.marginTop="10px";
           cp.addEventListener("click",function(ev2){
             ev2.stopPropagation();
-            var txt=plain.join("\n\n");
+            var txt=plain.concat(["FUENTES: "+(j.fuentes||[]).map(function(x){return x.fuente}).filter(function(v,i,a){return a.indexOf(v)===i}).join(", "),"TEMA: "+e._t]).join("\n\n");
             if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copiado"})}
           });
           out.appendChild(cp);
