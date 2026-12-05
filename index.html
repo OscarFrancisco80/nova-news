@@ -92,7 +92,12 @@ details>summary::-webkit-details-marker{display:none}
 .guion .sec{margin:10px 0 0}
 .guion .sec b{display:block;font-size:13px;color:var(--muted);font-weight:600}
 .guion .alert{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:var(--single-bg);color:var(--single)}
-.guion .fichah{margin:10px 0 0}.guion .fichah summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px}.guion .fichah ul{list-style:disc;padding-left:18px;margin:4px 0 0}.guion .okmsg{margin:10px 0 0;color:var(--muted);font-size:13px}
+.guion .fichah{margin:10px 0 0}.guion .fichah summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px}.guion .fichah ul{list-style:disc;padding-left:18px;margin:4px 0 0}.guion textarea{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font:inherit;color:var(--ink);min-height:44px}
+.guion .esc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 0}
+.guion .esc h4{margin:0 0 6px;font:600 13px var(--sans);color:var(--muted)}
+.guion .esc .v{font-size:15px}.guion .esc .p{margin-top:6px}.guion .esc .vis{color:var(--muted);font-size:13px;margin-top:4px}
+.guion .row{margin-top:10px}
+.guion .okmsg{margin:10px 0 0;color:var(--muted);font-size:13px}
 .guion .err{margin:10px 0 0;color:var(--bad)}
 .links{border-top:1px solid var(--line);padding:6px 14px 12px}
 .links li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -169,7 +174,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
 (function(){
   "use strict";
   var WORKER_URL = "https://nova-vigia-2.oscarguajardoflores.workers.dev"; // opcional: dirección del vigía. También se puede guardar desde el pie de la página.
-  var state={events:[],scope:"todo",multi:false,q:"",win:72,sort:"recent",topic:"todo",known:null,dataTime:null,lastOk:null,loading:false};
+  var state={events:[],scope:"todo",multi:false,q:"",win:72,sort:"recent",topic:"todo",known:null,drafts:{},open:{},inputs:{},busy:{},outs:{},btns:{},sig:"",pending:false,dataTime:null,lastOk:null,loading:false};
   var $=function(id){return document.getElementById(id)};
 
   function bases(){
@@ -297,72 +302,166 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     return box;
   }
 
-  var GUION_LABELS=[["titulo","Título del video"],["gancho","Gancho"],["hecho","Hecho"],["contexto","Contexto"],["datos","Datos"],["voces","Qué dicen las partes"],["pendiente","Pendiente de confirmar"],["cierre","Cierre"],["descripcion","Descripción para publicar"]];
+  function loadDrafts(){try{return JSON.parse(localStorage.getItem("novaDrafts")||"{}")}catch(x){return {}}}
+  function saveDrafts(){
+    try{
+      var keys=Object.keys(state.drafts).sort(function(a,b){return state.drafts[b].ts-state.drafts[a].ts}).slice(0,10), o={};
+      keys.forEach(function(k){o[k]=state.drafts[k]});
+      state.drafts=o;localStorage.setItem("novaDrafts",JSON.stringify(o));
+    }catch(x){}
+  }
   function keyGet(){try{return localStorage.getItem("novaKey")||""}catch(x){return ""}}
+  function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+
+  function fullText(j,e){
+    var g=j.guion||{}, t=[];
+    if(g.titulo)t.push("TÍTULO: "+g.titulo);
+    if(g.portada)t.push("PORTADA: "+g.portada);
+    if(g.ganchos&&g.ganchos.length)t.push("GANCHOS:\n"+g.ganchos.map(function(x,i){return (i+1)+") "+x}).join("\n"));
+    (g.escenas||[]).forEach(function(s){
+      t.push("ESCENA "+s.n+(s.tiempo?" ("+s.tiempo+")":"")+"\nVOZ: "+s.voz+"\nPANTALLA: "+s.pantalla+"\nVISUAL: "+s.visual);
+    });
+    if(!(g.escenas||[]).length&&j.texto)t.push(j.texto);
+    if(g.pendiente)t.push("PENDIENTE: "+g.pendiente);
+    if(g.descripcion)t.push("DESCRIPCIÓN: "+g.descripcion);
+    if(g.hashtags)t.push("HASHTAGS: "+g.hashtags);
+    t.push("FUENTES: "+uniq((j.fuentes||[]).map(function(x){return x.fuente})).join(", "));
+    t.push("TEMA: "+(e&&e._t||"gen"));
+    return t.join("\n\n");
+  }
+  function copyText(txt,btn,okLabel){
+    function done(){btn.textContent=okLabel;setTimeout(function(){btn.textContent=btn.getAttribute("data-label")},2500)}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(x){btn.textContent="No se pudo copiar: usa el texto plano de abajo"}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+  }
+
+  function renderDraft(out,j,e,savedAt){
+    out.textContent="";
+    var g=j.guion||{}, esc=g.escenas||[];
+    function sec(label,text){if(!text)return;var s=el("div","sec");s.appendChild(el("b",null,label));s.appendChild(el("span",null,text));out.appendChild(s)}
+    // Acciones primero: el borrador ya no se cierra solo y el botón queda a la vista
+    var bar=el("div","row");
+    var b1=el("button","chip go","Copiar guion completo");b1.type="button";b1.setAttribute("data-label",b1.textContent);
+    var b2=el("button","chip","Copiar solo la narración");b2.type="button";b2.setAttribute("data-label",b2.textContent);
+    var full=fullText(j,e), narr=esc.map(function(s){return s.voz}).filter(Boolean).join("\n\n")||g.narracion||"";
+    b1.addEventListener("click",function(ev){ev.stopPropagation();copyText(full,b1,"Copiado")});
+    b2.addEventListener("click",function(ev){ev.stopPropagation();copyText(narr,b2,"Copiado")});
+    bar.appendChild(b1);bar.appendChild(b2);out.appendChild(bar);
+    var meta=[];
+    if(g.palabras)meta.push("Narración: "+g.palabras+" palabras (≈"+Math.round(g.palabras/2.6)+" s)");
+    if(esc.length)meta.push(esc.length+" escenas");
+    if(savedAt)meta.push("guardado hace "+ago(new Date(savedAt).toISOString()).replace("hace ",""));
+    if(meta.length)out.appendChild(el("p","okmsg",meta.join(" · ")));
+
+    var al=j.alertas||{}, nc=al.cifras||[], nn=al.nombres||[], nq=al.citas||[];
+    if(nc.length||nn.length||nq.length){
+      out.appendChild(el("p","alert","Revisar antes de usar: aparece en el guion pero NO en el material de las fuentes"+(nc.length?" · cifras: "+nc.join(", "):"")+(nn.length?" · nombres: "+nn.join(", "):"")+(nq.length?" · citas: «"+nq.join("», «")+"»":"")+". Puede ser un dato inventado por la IA: corrígelo o bórralo."));
+    } else out.appendChild(el("p","okmsg","La revisión automática no encontró cifras, nombres ni citas ajenos al material. Aun así, léelo contra los enlaces originales."));
+
+    sec("Título del video",g.titulo);
+    sec("Texto de portada",g.portada);
+    if(g.ganchos&&g.ganchos.length){
+      var gs=el("div","sec");gs.appendChild(el("b",null,"Opciones de gancho (elige una; la escena 1 usa la mejor)"));
+      g.ganchos.forEach(function(x,i){gs.appendChild(el("span",null,String.fromCharCode(65+i)+") "+x));gs.appendChild(document.createElement("br"))});
+      out.appendChild(gs);
+    }
+    esc.forEach(function(s){
+      var c=el("div","esc");
+      c.appendChild(el("h4",null,"Escena "+s.n+(s.tiempo?" · "+s.tiempo:"")));
+      if(s.voz){var v=el("div","v");v.appendChild(el("b",null,"Voz: "));v.appendChild(document.createTextNode(s.voz));c.appendChild(v)}
+      if(s.pantalla){var p=el("div","p");p.appendChild(el("b",null,"En pantalla: "));p.appendChild(document.createTextNode(s.pantalla));c.appendChild(p)}
+      if(s.visual)c.appendChild(el("div","vis","Visual: "+s.visual));
+      out.appendChild(c);
+    });
+    if(!esc.length){
+      out.appendChild(el("p","alert","La IA no respondió con el formato esperado de escenas. Se muestra el texto tal cual; puedes volver a generar."));
+      var raw=el("p","okmsg",j.texto||"");raw.style.whiteSpace="pre-wrap";out.appendChild(raw);
+    }
+    sec("Pendiente de confirmar",g.pendiente);
+    sec("Descripción para publicar",g.descripcion);
+    sec("Hashtags",g.hashtags);
+
+    var fu=el("div","sec");fu.appendChild(el("b",null,"Fuentes"));
+    var fs=(j.fuentes||[]).filter(function(x,i,a){return a.findIndex(function(y){return y.fuente===x.fuente})===i});
+    fs.forEach(function(x,i){
+      if(i)fu.appendChild(document.createTextNode(" · "));
+      var h=safeHref(x.enlace);
+      if(h){var a=el("a",null,x.fuente);a.href=h;a.target="_blank";a.rel="noopener noreferrer";fu.appendChild(a)}else fu.appendChild(document.createTextNode(x.fuente));
+    });
+    (j.antecedentes||[]).forEach(function(w){
+      fu.appendChild(document.createTextNode(" · Contexto: "));
+      var h=safeHref(w.url);
+      if(h){var a=el("a",null,"Wikipedia ("+w.titulo+")");a.href=h;a.target="_blank";a.rel="noopener noreferrer";fu.appendChild(a)}else fu.appendChild(document.createTextNode("Wikipedia ("+w.titulo+")"));
+    });
+    out.appendChild(fu);
+
+    var mt=j.material||{};
+    out.appendChild(el("p","okmsg","Material usado: "+(mt.con_texto||0)+" fuente(s) con el texto del artículo · "+(mt.solo_titular||0)+" solo con titular y resumen"+(mt.antecedentes?" · "+mt.antecedentes+" antecedente(s) de enciclopedia":"")+(mt.notas?" · tus notas":"")+"."));
+    if(!mt.con_texto&&!mt.notas)out.appendChild(el("p","alert","Ninguna fuente entregó el texto completo, así que el guion se apoya solo en titulares y resúmenes y puede quedar corto. Para profundizar, pega abajo (Agregar material propio) enlaces de artículos o tus propios datos y vuelve a generar."));
+    if(mt.detalle&&mt.detalle.length){
+      var dm=el("details","fichah");dm.appendChild(el("summary",null,"Qué pasó con cada fuente"));
+      var ul2=el("ul");mt.detalle.forEach(function(d){ul2.appendChild(el("li",null,d.fuente+": "+d.motivo))});
+      dm.appendChild(ul2);out.appendChild(dm);
+    }
+    if(j.ficha_hechos){
+      var dh=el("details","fichah");dh.appendChild(el("summary",null,"Ficha de hechos que usó la IA (revísala)"));
+      var pre=el("p","okmsg",j.ficha_hechos);pre.style.whiteSpace="pre-wrap";dh.appendChild(pre);out.appendChild(dh);
+    }
+    var dt=el("details","fichah");dt.appendChild(el("summary",null,"Texto plano (para copiar a mano)"));
+    var ta=el("textarea");ta.readOnly=true;ta.value=full;ta.rows=10;ta.addEventListener("focus",function(){ta.select()});
+    dt.appendChild(ta);out.appendChild(dt);
+    out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+", unos "+(j.duracion||"")+" s). Quedan "+j.restantes+" borradores hoy. Si el material no alcanza, el guion queda más corto a propósito. Nada se publica sin tu aprobación."));
+  }
+
   function guionNode(e){
-    var box=el("div","guion"), row=el("div","row"), btn=el("button","chip go","Generar borrador de guion");btn.type="button";
+    var id=e.evento_id, inp=state.inputs[id]||(state.inputs[id]={notas:"",enlaces:"",dur:"90"});
+    var box=el("div","guion"), row=el("div","row"), btn=el("button","chip go","Generar borrador de reel");btn.type="button";
     var sel=el("select");sel.setAttribute("aria-label","Duración del guion");
-    [["60","Historia breve · unos 60 s"],["90","Historia completa · unos 90 s"],["120","En profundidad · unos 120 s"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if(o[0]==="90")op.selected=true;sel.appendChild(op)});
-    sel.addEventListener("click",function(ev){ev.stopPropagation()});
-    row.appendChild(btn);row.appendChild(sel);
-    var out=el("div");box.appendChild(row);box.appendChild(out);
-    function msg(cls,t){out.textContent="";out.appendChild(el("p",cls,t))}
+    [["60","Historia breve · unos 60 s"],["90","Historia completa · unos 90 s"],["120","En profundidad · unos 120 s"]].forEach(function(o){
+      var op=el("option",null,o[1]);op.value=o[0];if(o[0]===inp.dur)op.selected=true;sel.appendChild(op)});
+    sel.addEventListener("change",function(){inp.dur=sel.value});
+    row.appendChild(btn);row.appendChild(sel);box.appendChild(row);
+    var more=el("details","fichah");more.appendChild(el("summary",null,"Agregar material propio (opcional, mejora mucho el guion)"));
+    var ta1=el("textarea");ta1.rows=4;ta1.placeholder="Datos, cifras, citas o antecedentes que tú tengas. Se tratan como material confiable.";ta1.value=inp.notas;
+    ta1.addEventListener("input",function(){inp.notas=ta1.value});
+    var ta2=el("textarea");ta2.rows=3;ta2.placeholder="Enlaces a artículos, uno por línea (hasta 3). Útil para BioBioChile, Emol, T13…";ta2.value=inp.enlaces;
+    ta2.addEventListener("input",function(){inp.enlaces=ta2.value});
+    more.appendChild(ta1);more.appendChild(ta2);box.appendChild(more);
+    var out=el("div");box.appendChild(out);
+    state.outs[id]=out;state.btns[id]=btn;
+
+    var dr=state.drafts[id];
+    if(state.busy[id]){btn.disabled=true;btn.textContent="Generando…";out.appendChild(el("p","okmsg","Leyendo artículos y armando la ficha de hechos… puede tardar hasta un minuto."))}
+    else if(dr){renderDraft(out,dr.j,e,dr.ts);btn.textContent="Generar otro borrador"}
+
     btn.addEventListener("click",function(ev){
       ev.stopPropagation();
       var base=workerBase(), key=keyGet();
-      if(!base){msg("err","Conecta primero el vigía (sección Vigía en vivo, al final de la página).");return}
-      if(!key){msg("err","Guarda primero tu clave del panel (al final de la página).");return}
-      btn.disabled=true;btn.textContent="Generando…";out.textContent="";
+      function msg(t){var o=state.outs[id];if(o){o.textContent="";o.appendChild(el("p","err",t))}}
+      if(!base){msg("Conecta primero el vigía (sección Vigía en vivo, al final de la página).");return}
+      if(!key){msg("Guarda primero tu clave del panel (al final de la página).");return}
+      state.busy[id]=true;btn.disabled=true;btn.textContent="Generando…";
+      out.textContent="";out.appendChild(el("p","okmsg","Leyendo artículos y armando la ficha de hechos… puede tardar hasta un minuto."));
       var f=fichaOf(e);
-      var payload={titulo:cleanTitle(e.titulo,e.enlaces[0].fuente),estado:f.estado,duracion:+sel.value,
+      var links=inp.enlaces.split(/\s+/).filter(function(u){return /^https?:\/\//i.test(u)}).slice(0,3);
+      var payload={titulo:cleanTitle(e.titulo,e.enlaces[0].fuente),estado:f.estado,duracion:+inp.dur,notas:inp.notas,enlaces_extra:links,
         items:e.enlaces.slice(0,8).map(function(l){return {fuente:l.fuente,titulo:cleanTitle(l.titulo,l.fuente),resumen:l.resumen||"",enlace:l.enlace,publicada:l.publicada}})};
       fetch(base+"/guion",{method:"POST",headers:{"content-type":"application/json","x-panel-key":key},body:JSON.stringify(payload)})
         .then(function(r){return r.json().catch(function(){return {ok:false,error:"Respuesta no válida (HTTP "+r.status+")"}})})
         .then(function(j){
-          if(!j.ok){msg("err",j.error||"No se pudo generar el borrador.");return}
-          out.textContent="";
-          var plain=[];
-          GUION_LABELS.forEach(function(pair){
-            var v=j.guion[pair[0]];if(!v)return;
-            var sec=el("div","sec");sec.appendChild(el("b",null,pair[1]));sec.appendChild(el("span",null,v));out.appendChild(sec);
-            plain.push(pair[1].toUpperCase()+": "+v);
-          });
-          if(!plain.length){msg("err","La IA respondió en un formato inesperado. Intenta de nuevo.");return}
-          var al=j.alertas||{}, nc=(al.cifras||[]), nn=(al.nombres||[]), nq=(al.citas||[]);
-          if(nc.length||nn.length||nq.length){
-            out.appendChild(el("p","alert","Revisar antes de usar: aparece en el guion pero NO en el material de las fuentes"+(nc.length?" · cifras: "+nc.join(", "):"")+(nn.length?" · nombres: "+nn.join(", "):"")+(nq.length?" · citas: «"+nq.join("», «")+"»":"")+". Puede ser un dato inventado por la IA: corrígelo o bórralo."));
-          } else out.appendChild(el("p","okmsg","La revisión automática no encontró cifras, nombres ni citas ajenos al material. Aun así, léelo contra los enlaces originales."));
-          var mt=j.material||{};
-          var mtxt="Material usado: "+(mt.con_texto||0)+" fuente(s) con el texto del artículo · "+(mt.solo_titular||0)+" solo con titular y resumen.";
-          out.appendChild(el("p","okmsg",mtxt));
-          if(!mt.con_texto) out.appendChild(el("p","alert","Ninguna fuente entregó el texto completo, así que el guion se apoya solo en titulares y resúmenes y puede quedar corto. Los medios que leemos por Google Noticias (BioBioChile, Emol, T13…) no permiten leer su texto."));
-          if(mt.detalle&&mt.detalle.length){
-            var dm=el("details","fichah"), sm=el("summary",null,"Qué pasó con cada fuente");
-            dm.appendChild(sm);var ul2=el("ul");
-            mt.detalle.forEach(function(d){ul2.appendChild(el("li",null,d.fuente+": "+d.motivo))});
-            dm.appendChild(ul2);out.appendChild(dm);
-          }
-          if(j.ficha_hechos){
-            var dh=el("details","fichah"), sh=el("summary",null,"Ficha de hechos que usó la IA (revísala)");
-            dh.appendChild(sh);var pre=el("p","okmsg",j.ficha_hechos);pre.style.whiteSpace="pre-wrap";dh.appendChild(pre);out.appendChild(dh);
-          }
-          var fu=el("div","sec");fu.appendChild(el("b",null,"Fuentes"));
-          (j.fuentes||[]).forEach(function(x,i){
-            if(i)fu.appendChild(document.createTextNode(" · "));
-            var h=safeHref(x.enlace);
-            if(h){var a=el("a",null,x.fuente);a.href=h;a.target="_blank";a.rel="noopener noreferrer";fu.appendChild(a)}else fu.appendChild(document.createTextNode(x.fuente));
-          });
-          out.appendChild(fu);
-          var cp=el("button","chip","Copiar guion");cp.type="button";cp.style.marginTop="10px";
-          cp.addEventListener("click",function(ev2){
-            ev2.stopPropagation();
-            var txt=plain.concat(["FUENTES: "+(j.fuentes||[]).map(function(x){return x.fuente}).filter(function(v,i,a){return a.indexOf(v)===i}).join(", "),"TEMA: "+e._t]).join("\n\n");
-            if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cp.textContent="Copiado"})}
-          });
-          out.appendChild(cp);
-          out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+", unos "+(j.duracion||"")+" s). Quedan "+j.restantes+" borradores hoy. Si la información disponible no alcanza, el guion queda más corto a propósito. Nada se publica sin tu aprobación."));
-        }).catch(function(err){msg("err","No se pudo conectar con el vigía ("+err.message+").")})
-        .then(function(){btn.disabled=false;btn.textContent="Generar otro borrador"});
+          if(!j.ok){msg(j.error||"No se pudo generar el borrador.");return}
+          state.drafts[id]={j:j,ts:Date.now()};saveDrafts();
+          var o=state.outs[id];if(o)renderDraft(o,j,e);
+        }).catch(function(err){msg("No se pudo conectar con el vigía ("+err.message+").")})
+        .then(function(){
+          state.busy[id]=false;
+          var b=state.btns[id];if(b){b.disabled=false;b.textContent="Generar otro borrador"}
+        });
     });
     return box;
   }
@@ -403,6 +502,8 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       var multi=e.n_fuentes>=2, first=e.enlaces[0];
       var li=el("li","ev "+(multi?"multi":"single")+(e.n_fuentes>=4?" big":""));
       var d=el("details"), s=el("summary");
+      d.open=!!state.open[e.evento_id];
+      (function(det,id){det.addEventListener("toggle",function(){if(det.open)state.open[id]=true;else delete state.open[id]})})(d,e.evento_id);
       var tk=e._t, tp=TOPICS[tk];
       var head=el("div","head topic-"+tk);
       var tile=el("div","tile");tile.appendChild(icon(tp.icon));head.appendChild(tile);
@@ -530,6 +631,10 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     return out;
   }
 
+  function editing(){
+    var a=document.activeElement;
+    return !!(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT"||a.tagName==="SELECT")&&$("list").contains(a));
+  }
   function setUpdated(){
     var parts=[];
     if(state.liveTime) parts.push("Vigía en vivo: revisó "+ago(state.liveTime));
@@ -569,7 +674,12 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
       state.known=known;state.events=evs;state.lastOk=Date.now();
       state.githubTime=gh?gh.actualizado:null;
       state.liveTime=wk?wk.ultima_revision:null;
-      setUpdated();renderLive(wk);render();
+      setUpdated();renderLive(wk);
+      var sig=evs.map(function(x){return x.evento_id+"|"+x.n_fuentes+"|"+x.ultima_publicacion}).join(";");
+      if(sig!==state.sig||!$("list").children.length){
+        state.sig=sig;
+        if(editing())state.pending=true;else render();
+      }
       if(st) renderStatus(st); else $("feedSummary").textContent="No se pudo leer el estado de las fuentes de GitHub.";
     }).catch(function(err){
       if(state.lastOk){
@@ -585,6 +695,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     });
   }
 
+  state.drafts=loadDrafts();
   bind();
   $("refresh").addEventListener("click",function(){load(true)});
   $("saveKey").addEventListener("click",function(){
@@ -603,7 +714,8 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   });
   load(false);
   setInterval(function(){load(false)},60000);
-  setInterval(function(){setUpdated();if(state.events.length)render()},30000);
+  setInterval(setUpdated,30000);
+  $("list").addEventListener("focusout",function(){setTimeout(function(){if(state.pending&&!editing()){state.pending=false;render()}},50)});
   document.addEventListener("visibilitychange",function(){
     if(!document.hidden && (!state.lastOk || Date.now()-state.lastOk>30000)) load(false);
   });
