@@ -12,3 +12,8 @@ Reglas: no se dibujan gráficos con datos inventados; no se usan fotos de archiv
 el cierre indica que la narración es sintética. Ningún video se publica sin aprobación humana.
 
 Prueba local (Mac, con Python y FFmpeg): `pip install -r requirements.txt && bash get_models.sh && python render.py --entrada guion.txt --salida salida`
+
+## Imágenes (nuevo)
+Cada escena puede llevar `IMAGEN:` (archivo de `imagenes/`, enlace con autor y licencia, o término de búsqueda).
+Sin esa línea, el estudio busca una imagen de una institución o lugar nombrado en la narración (máx. 3 por video)
+en Wikimedia Commons, solo con licencias abiertas. Ver `imagenes/LEEME.md`. Salidas nuevas: `manifiesto.json`.

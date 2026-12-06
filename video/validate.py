@@ -49,6 +49,15 @@ if meta_p.exists():
     sha = hashlib.sha256(mp4.read_bytes()).hexdigest()
     chk("Huella del archivo coincide con los metadatos", meta.get("sha256") == sha, sha[:12])
     chk("Tiene fuentes citadas", bool(meta.get("fuentes")), ", ".join(meta.get("fuentes", [])) or "ninguna")
+if meta_p.exists():
+    imgs = meta.get("imagenes", [])
+    if imgs:
+        ok_cred = all((i.get("credito") and i.get("etiqueta")) for i in imgs)
+        chk("Cada imagen tiene crédito y rótulo", ok_cred, f"{len(imgs)} imagen(es)")
+        terceros = [i for i in imgs if i.get("tipo") != "propia"]
+        chk("Imágenes de terceros con autor y licencia", all(i.get("autor") and i.get("licencia") for i in terceros), f"{len(terceros)} de terceros")
+        chk("Créditos incluidos en la descripción", all(i["credito"].split(" · ")[0] in meta.get("descripcion", "") for i in imgs), "descripción")
+    chk("Existe el manifiesto de trazabilidad", (carpeta / "manifiesto.json").exists(), "manifiesto.json")
 chk("Existe la portada", (carpeta / "portada.jpg").exists(), "portada.jpg")
 chk("Existen los subtítulos", (carpeta / "subtitulos.srt").exists(), "subtitulos.srt", grave=False)
 

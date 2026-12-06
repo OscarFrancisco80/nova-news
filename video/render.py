@@ -21,10 +21,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 W, H, FPS = 1080, 1920, 30
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 FONTS = HERE / "fonts"
 MARGEN_X = 80
 ANCHO_UTIL = 860            # deja libre el costado derecho, donde Reels/TikTok ponen sus botones
@@ -124,7 +125,7 @@ def ajustar_lineas(palabras, font, max_ancho, max_lineas=None):
 
 # ------------------------------------------------------------------ lectura del guion
 ETIQUETAS = re.compile(
-    r"(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])(ESCENA\s*\d+(?:\s*\([^)]*\))?|(?:TÍTULO|TITULO|PORTADA|GANCHOS|VOZ|PANTALLA|VISUAL|PENDIENTE|DESCRIPCIÓN|DESCRIPCION|HASHTAGS|FUENTES|TEMA|ESTILO)\s*:)"
+    r"(?<![A-Za-zÁÉÍÓÚÑáéíóúñ])(ESCENA\s*\d+(?:\s*\([^)]*\))?|(?:TÍTULO|TITULO|PORTADA|GANCHOS|VOZ|PANTALLA|VISUAL|IMAGEN|PENDIENTE|DESCRIPCIÓN|DESCRIPCION|HASHTAGS|FUENTES|TEMA|ESTILO)\s*:)"
 )
 
 
@@ -140,9 +141,9 @@ def leer_guion(texto):
         if et.startswith("ESCENA"):
             num = int(re.search(r"\d+", et).group())
             tiempo = re.search(r"\(([^)]*)\)", et)
-            esc = {"n": num, "tiempo": tiempo.group(1) if tiempo else "", "voz": "", "pantalla": "", "visual": ""}
+            esc = {"n": num, "tiempo": tiempo.group(1) if tiempo else "", "voz": "", "pantalla": "", "visual": "", "imagen": ""}
             g["escenas"].append(esc)
-        elif et in ("VOZ", "PANTALLA", "VISUAL"):
+        elif et in ("VOZ", "PANTALLA", "VISUAL", "IMAGEN"):
             if esc is not None:
                 esc[et.lower()] = cont
         else:
@@ -302,6 +303,9 @@ class Estudio:
         self.estilo = estilo_nombre
         self.tema_label = tema_label
         self.fuentes = g["fuentes"]
+        self.imagenes = {}
+        self._img_cache = {}
+        self._mascara = None
         self.bg = self._fondo()
         self.titulo = re.sub(r"\s+", " ", g["titulo"]).strip()
 
@@ -330,6 +334,115 @@ class Estudio:
 
     def post(self, img, t):
         return img
+
+    # --- imágenes, transiciones y créditos
+    PLACA = (MARGEN_X, 400, ANCHO_UTIL, 540)
+    TRANSICION = "fundido"
+    TRANS_DUR = 0.28
+
+    def tratar_imagen(self, im):
+        """Gradación por defecto: mezcla de la foto con un duotono de la paleta, para integrarla al estilo."""
+        e = self.est
+        gris = ImageOps.grayscale(im)
+        duo = ImageOps.colorize(gris, black=e["bg0"], white=mezcla(e["acento"], (255, 255, 255), 0.6)).convert("RGB")
+        return Image.blend(im, duo, 0.42)
+
+    def preparar_imagen(self, n):
+        if n in self._img_cache:
+            return
+        info = self.imagenes[n]
+        im = Image.open(info["ruta"]).convert("RGB")
+        _, _, w, h = self.PLACA
+        k = max(w * 1.25 / im.width, h * 1.25 / im.height)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+        self._img_cache[n] = self.tratar_imagen(im)
+
+    def recorte_imagen(self, n, prog):
+        """Empuje lento (Ken Burns) sobre la imagen ya preparada."""
+        im = self._img_cache[n]
+        _, _, w, h = self.PLACA
+        asp = w / h
+        if im.width / im.height > asp:
+            wh = im.height
+            ww = wh * asp
+        else:
+            ww = im.width
+            wh = ww / asp
+        f = 1.0 - 0.14 * prog
+        ww, wh = ww * f, wh * f
+        cx = im.width / 2 + (prog - 0.5) * 0.06 * im.width
+        cy = im.height / 2
+        x0 = min(max(0, cx - ww / 2), im.width - ww)
+        y0 = min(max(0, cy - wh / 2), im.height - wh)
+        return im.resize((w, h), Image.BILINEAR, box=(x0, y0, x0 + ww, y0 + wh))
+
+    def marco_antes(self, d, x, y, w, h):
+        pass
+
+    def marco_despues(self, d, x, y, w, h):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=26, outline=mezcla(self.est["bg1"], self.est["acento"], 0.7), width=4)
+
+    def etiqueta_imagen(self, d, x, y, info):
+        e = self.est
+        f = F("semi", 24)
+        txt = info["etiqueta"].upper()
+        wt = ancho(f, txt) + 30
+        d.rounded_rectangle([x + 18, y + 18, x + 18 + wt, y + 18 + 42], radius=10, fill=e["panel"])
+        d.text((x + 33, y + 39), txt, font=f, fill=e["ptexto"], anchor="lm")
+
+    def dibujar_imagen(self, img, d, t, esc, texto):
+        e = self.est
+        n = esc["n"]
+        info = self.imagenes[n]
+        self.preparar_imagen(n)
+        x, y, w, h = self.PLACA
+        prog = clamp01((t - esc["ini"]) / max(0.5, esc["fin"] - esc["ini"]))
+        entrada = ease_out(clamp01((t - esc["ini"]) / 0.45))
+        y += int((1 - entrada) * 46)
+        if self._mascara is None:
+            m = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=255)
+            self._mascara = m
+        self.marco_antes(d, x, y, w, h)
+        img.paste(self.recorte_imagen(n, prog), (x, y), self._mascara)
+        self.etiqueta_imagen(d, x, y, info)
+        if texto:
+            ip = self.info_pantalla(t, esc, texto)
+            linea = ip["txt"] if ip else texto
+            fb = F("pop" if self.estilo in ("comic", "manga") else ("serif" if e["serif"] else "bold"), 46)
+            while ancho(fb, linea) > w - 60 and len(linea) > 6:
+                linea = linea[:-2]
+            d.rounded_rectangle([x, y + h - 100, x + w, y + h], radius=26, fill=e["panel"])
+            d.rectangle([x, y + h - 100, x + w, y + h - 60], fill=e["panel"])
+            d.text((x + 30, y + h - 50), linea.upper() if self.estilo in ("comic", "manga") else linea, font=fb, fill=e["acento"] if not (self.estilo == "manga") else e["ptexto"], anchor="lm")
+        self.marco_despues(d, x, y, w, h)
+        fc = F("reg", 24)
+        cred = "Foto: " + info["credito"] if info["tipo"] != "propia" else info["etiqueta"]
+        while ancho(fc, cred) > w and len(cred) > 10:
+            cred = cred[:-2]
+        d.text((x, y + h + 14), cred, font=fc, fill=mezcla(e["bg1"], e["texto"], 0.75))
+
+    def creditos_cierre(self, d, t, t0):
+        textos = []
+        for n in sorted(self.imagenes):
+            c = self.imagenes[n]["credito"]
+            if c and c not in textos:
+                textos.append(c)
+        if not textos:
+            return
+        e = self.est
+        a = ease_out(clamp01((t - t0) / 0.7))
+        f = F("reg", 24)
+        d.text((MARGEN_X, 1468), "Imágenes: " + " | ".join(textos)[:230], font=f, fill=mezcla(e["bg1"], e["texto"], 0.78 * a))
+
+    def _mezclar(self, prev, cur, p):
+        if self.TRANSICION == "empuje":
+            off = int(W * p)
+            lienzo = Image.new("RGB", (W, H))
+            lienzo.paste(prev, (-off, 0))
+            lienzo.paste(cur, (W - off, 0))
+            return lienzo
+        return Image.blend(prev, cur, p)
 
     # --- fondo
     def _fondo(self):
@@ -539,20 +652,38 @@ class Estudio:
         self.texto_fade(d, (MARGEN_X, 1400), MARCA, F("bold", 44), e["acento"], a)
 
     # --- cuadro completo
-    def cuadro(self, t):
-        t_voz_fin = self.escenas[-1]["fin"]
+    def _indice_escena(self, t):
+        return next((k for k, sc in enumerate(self.escenas) if sc["ini"] <= t < sc["fin"]), len(self.escenas) - 1)
+
+    def _cuadro_escena(self, t, i):
         img = self.bg.copy()
         d = ImageDraw.Draw(img)
-        if t >= t_voz_fin:
-            self.cierre(d, t, t_voz_fin)
-            return self.post(img, t)
         self.motivo(d, t)
         self.encabezado(d, t)
-        i = max(0, next((k for k, s in enumerate(self.escenas) if s["ini"] <= t < s["fin"]), len(self.escenas) - 1))
         esc = self.escenas[i]
-        self.pantalla(d, t, esc, pantalla_de_escena(self.escenas, i))
+        texto = pantalla_de_escena(self.escenas, i)
+        if esc["n"] in self.imagenes:
+            self.dibujar_imagen(img, d, t, esc, texto)
+        else:
+            self.pantalla(d, t, esc, texto)
         self.subtitulo(d, t, esc)
         self.pie(d, t)
+        return img
+
+    def cuadro(self, t):
+        t_voz_fin = self.escenas[-1]["fin"]
+        if t >= t_voz_fin:
+            img = self.bg.copy()
+            d = ImageDraw.Draw(img)
+            self.cierre(d, t, t_voz_fin)
+            self.creditos_cierre(d, t, t_voz_fin)
+            return self.post(img, t)
+        i = self._indice_escena(t)
+        img = self._cuadro_escena(t, i)
+        dt = t - self.escenas[i]["ini"]
+        if i > 0 and dt < self.TRANS_DUR:                       # transición de entrada entre escenas
+            previo = self._cuadro_escena(t, i - 1)
+            img = self._mezclar(previo, img, ease_out(dt / self.TRANS_DUR))
         return self.post(img, t)
 
     def portada(self):
@@ -612,6 +743,17 @@ def colorear_palabra(est, estado, claro_gris):
 
 class EstudioComic(Estudio):
     """Pop art: puntos Ben-Day, contornos negros gruesos, globos de diálogo y explosiones."""
+    TRANSICION = "empuje"
+
+    def tratar_imagen(self, im):
+        im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.35)).enhance(1.5)
+        return ImageOps.posterize(im, 3)
+
+    def marco_antes(self, d, x, y, w, h):
+        d.rounded_rectangle([x + 12, y + 12, x + w + 12, y + h + 12], radius=26, fill=self.est["texto"])
+
+    def marco_despues(self, d, x, y, w, h):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=26, outline=self.est["texto"], width=9)
 
     def _fondo(self):
         e = self.est
@@ -734,6 +876,14 @@ class EstudioManga(Estudio):
     """Blanco y negro: trama de puntos, líneas de velocidad, viñetas con borde grueso."""
 
     PANEL = (40, 350, 1040, 1030)
+    TRANSICION = "empuje"
+
+    def tratar_imagen(self, im):
+        gris = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=2)
+        return ImageOps.posterize(gris.convert("RGB"), 2)
+
+    def marco_despues(self, d, x, y, w, h):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=4, outline=self.est["texto"], width=9)
 
     def _fondo(self):
         img = Image.new("RGB", (W, H), self.est["bg0"])
@@ -883,8 +1033,20 @@ class EstudioCine(Estudio):
         self._vig = Image.fromarray((v * 255).astype(np.uint8), "L").convert("RGB")
         self._grano = [Image.effect_noise((W, H), 38).convert("RGB") for _ in range(6)]
 
+    PLACA = (MARGEN_X, 430, ANCHO_UTIL, 500)
+
+    def tratar_imagen(self, im):
+        arr = np.asarray(im, dtype=np.float32)
+        lum = arr.mean(axis=2, keepdims=True) / 255.0
+        frio, calido = np.array([0.80, 1.0, 1.10]), np.array([1.14, 1.0, 0.84])
+        arr = arr * (frio * (1 - lum) + calido * lum)
+        arr = (arr - 128) * 1.12 + 128
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+
+    def marco_despues(self, d, x, y, w, h):
+        d.rectangle([x, y, x + w, y + h], outline=mezcla(self.est["bg1"], self.est["acento"], 0.8), width=3)
+
     def motivo(self, d, t):
-        from PIL import ImageChops
         ox = int(70 + 60 * math.sin(t * 0.22))
         oy = int(80 + (t * 16) % 150)
         luz = self._bokeh.crop((ox, oy, ox + W, oy + H))
@@ -991,6 +1153,14 @@ class EstudioCine(Estudio):
 
 class Estudio3D(Estudio):
     """3D de juguete: suelo con perspectiva, cubos isométricos flotando, texto extruido y tarjetas con relieve."""
+
+    TRANSICION = "empuje"
+
+    def tratar_imagen(self, im):
+        return ImageEnhance.Color(Estudio.tratar_imagen(self, im)).enhance(1.25)
+
+    def marco_antes(self, d, x, y, w, h):
+        d.rounded_rectangle([x + 10, y + 18, x + w + 10, y + h + 18], radius=26, fill=mezcla(self.est["bg0"], (0, 0, 0), 0.7))
 
     def _cubo(self, d, cx, cy, s, base):
         arriba = mezcla(base, (255, 255, 255), 0.35)
@@ -1201,6 +1371,7 @@ def main():
     ap.add_argument("--voz", default="ef_dora")
     ap.add_argument("--velocidad", type=float, default=1.0)
     ap.add_argument("--estilo", help="forzar un estilo: " + ", ".join(sorted(ESTILOS_TODOS)))
+    ap.add_argument("--imagenes", choices=["auto", "ninguna"], default="auto", help="auto: busca imágenes con licencia abierta; ninguna: solo las que indique el guion")
     ap.add_argument("--rehacer-voz", action="store_true")
     ap.add_argument("--solo-voz", action="store_true", help="solo genera el audio de cada escena")
     ap.add_argument("--max-cuadros", type=int, help="solo para pruebas")
@@ -1234,21 +1405,43 @@ def main():
     escribir_srt(escenas, salida / "subtitulos.srt")
 
     print("3/4 Imágenes y codificación…")
+    from imagenes import resolver_imagenes
+    imgs = resolver_imagenes(g, escenas, salida / "trabajo", modo=a.imagenes)
+    print(f"   imágenes en el video: {len(imgs)}" + ("" if imgs else " (se usa el diseño sin imagen)"))
     estudio = CLASES.get(estilo, Estudio)(g, escenas, total, estilo, tema_label)
+    estudio.imagenes = imgs
     estudio.portada().convert("RGB").save(salida / "portada.jpg", quality=90)
     mp4 = salida / "video.mp4"
     n = renderizar(estudio, total, wav, mp4, limite_cuadros=a.max_cuadros)
 
     print("4/4 Metadatos…")
     sha = hashlib.sha256(mp4.read_bytes()).hexdigest()
+    creditos = []
+    for n in sorted(imgs):
+        c = imgs[n]["credito"]
+        if c and c not in creditos:
+            creditos.append(c)
+    desc = g["descripcion"] + (("\n\nImágenes: " + " | ".join(creditos)) if creditos else "")
     meta = {
-        "titulo": g["titulo"], "descripcion": g["descripcion"], "hashtags": g["hashtags"], "fuentes": g["fuentes"],
+        "titulo": g["titulo"], "descripcion": desc, "hashtags": g["hashtags"], "fuentes": g["fuentes"],
+        "imagenes": [{"escena": n, **{k: v for k, v in imgs[n].items() if k != "ruta"}} for n in sorted(imgs)],
         "tema": g["tema"], "estilo": estilo, "variante": estudio.var, "aviso_estilo": aviso, "voz": a.voz, "duracion_s": round(total, 2), "cuadros": n,
         "palabras_narracion": sum(len(e["voz"].split()) for e in g["escenas"]),
         "sha256": sha, "creado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "aviso_ia": "Narración con voz sintética (IA). Requiere aprobación editorial antes de publicar.",
     }
     (salida / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    manifiesto = {
+        "titulo": g["titulo"], "fuentes": g["fuentes"], "tema": g["tema"], "estilo": estilo,
+        "guion_original": texto.strip(),
+        "escenas": [{"n": e["n"], "inicio_s": round(e["ini"], 2), "fin_s": round(e["fin"], 2), "voz": e["voz"], "pantalla": e["pantalla"],
+                     "visual": e["visual"], "imagen": ({k: v for k, v in imgs[e["n"]].items() if k != "ruta"} if e["n"] in imgs else None)} for e in escenas],
+        "recursos": {"voz": a.voz, "motor_de_voz": "Kokoro (ONNX, Apache 2.0)", "tipografias": ["Inter", "Lora", "Poppins"], "musica": None, "imagenes": len(imgs)},
+        "archivo": {"nombre": "video.mp4", "sha256": sha, "duracion_s": round(total, 2)},
+        "revision": {"estado": "pendiente de revisión humana", "aprobado_por": None, "sha256_aprobado": None},
+        "generado": meta["creado"],
+    }
+    (salida / "manifiesto.json").write_text(json.dumps(manifiesto, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Listo:", mp4, f"({mp4.stat().st_size / 1e6:.1f} MB)")
 
 
