@@ -16,6 +16,31 @@ on:
           - ef_dora
           - em_alex
           - em_santa
+      estilo:
+        description: "Estilo visual (auto = lo elige el sistema según el tema)"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - financiero
+          - urgente
+          - institucional
+          - global
+          - digital
+          - editorial
+          - comic
+          - manga
+          - cine
+          - tres_d
+      imagenes:
+        description: "Imágenes (auto = busca con licencia abierta; ninguna = solo las del guion)"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - ninguna
 
 permissions:
   contents: write
@@ -48,7 +73,13 @@ jobs:
       - name: Producir video
         env:
           GUION: ${{ inputs.guion }}
-        run: python video/render.py --salida salida --voz "${{ inputs.voz }}"
+          VOZ: ${{ inputs.voz }}
+          ESTILO: ${{ inputs.estilo }}
+          IMAGENES: ${{ inputs.imagenes }}
+        run: |
+          ARGS=(--salida salida --voz "$VOZ" --imagenes "$IMAGENES")
+          if [ "$ESTILO" != "auto" ]; then ARGS+=(--estilo "$ESTILO"); fi
+          python video/render.py "${ARGS[@]}"
 
       - name: Validar archivo
         id: validar
@@ -62,7 +93,7 @@ jobs:
           TAG="borrador-$(date -u +%Y%m%d-%H%M%S)"
           TITULO=$(python -c "import json;print(json.load(open('salida/metadata.json'))['titulo'])")
           if [ "${{ steps.validar.outcome }}" = "success" ]; then VAL="apto para revisión editorial"; else VAL="NO apto: revisar validacion.json"; fi
-          gh release create "$TAG" salida/video.mp4 salida/portada.jpg salida/subtitulos.srt salida/metadata.json salida/validacion.json \
+          gh release create "$TAG" salida/video.mp4 salida/portada.jpg salida/subtitulos.srt salida/metadata.json salida/manifiesto.json salida/validacion.json \
             --prerelease --title "Borrador: $TITULO" \
             --notes "Borrador sin aprobar. Validación técnica: $VAL. No publicar sin revisión editorial."
           echo "### Video listo: $VAL" >> "$GITHUB_STEP_SUMMARY"
