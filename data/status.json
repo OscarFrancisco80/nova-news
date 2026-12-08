@@ -1,89 +1,89 @@
 {
- "actualizado": "2026-12-08T04:24:59+00:00",
+ "actualizado": "2026-12-08T18:30:25+00:00",
  "feeds": {
   "latercera-pulso": {
    "ok": true,
-   "entries": 33,
-   "nuevas": 17,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "entries": 28,
+   "nuevas": 0,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "ciper": {
    "ok": true,
    "entries": 16,
    "nuevas": 1,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "theclinic": {
    "ok": true,
    "entries": 10,
-   "nuevas": 10,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 5,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "lanacion-cl": {
    "ok": true,
    "entries": 10,
-   "nuevas": 10,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 0,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-biobio": {
    "ok": true,
    "entries": 100,
-   "nuevas": 84,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 55,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-cooperativa": {
    "ok": true,
-   "entries": 98,
-   "nuevas": 74,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "entries": 100,
+   "nuevas": 62,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-emol": {
    "ok": true,
    "entries": 100,
-   "nuevas": 62,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 67,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-t13": {
    "ok": true,
-   "entries": 100,
-   "nuevas": 77,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "entries": 87,
+   "nuevas": 43,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-24horas": {
    "ok": true,
    "entries": 100,
-   "nuevas": 79,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 46,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-df": {
    "ok": true,
-   "entries": 84,
-   "nuevas": 50,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "entries": 39,
+   "nuevas": 18,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "gn-elmostrador": {
    "ok": true,
    "entries": 100,
-   "nuevas": 74,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 71,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "bbc-mundo": {
    "ok": true,
    "entries": 34,
    "nuevas": 7,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "dw-es": {
    "ok": true,
-   "entries": 19,
-   "nuevas": 12,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "entries": 25,
+   "nuevas": 9,
+   "checked": "2026-12-08T18:30:25+00:00"
   },
   "france24-es": {
    "ok": true,
    "entries": 24,
-   "nuevas": 23,
-   "checked": "2026-12-08T04:24:59+00:00"
+   "nuevas": 16,
+   "checked": "2026-12-08T18:30:25+00:00"
   }
  }
 }
