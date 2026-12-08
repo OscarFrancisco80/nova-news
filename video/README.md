@@ -17,3 +17,8 @@ Prueba local (Mac, con Python y FFmpeg): `pip install -r requirements.txt && bas
 Cada escena puede llevar `IMAGEN:` (archivo de `imagenes/`, enlace con autor y licencia, o término de búsqueda).
 Sin esa línea, el estudio busca una imagen de una institución o lugar nombrado en la narración (máx. 3 por video)
 en Wikimedia Commons, solo con licencias abiertas. Ver `imagenes/LEEME.md`. Salidas nuevas: `manifiesto.json`.
+
+## Opciones nuevas (apagadas por defecto)
+`--flujo nuevo` (estilos noticiero y titulares, identidad en `marca.json`, salida separada) y
+`--motor-voz elevenlabs` (voz opcional con respaldo Kokoro; el plan gratuito no tiene licencia comercial).
+Ver `docs/ELEVENLABS_Y_FLUJO_NUEVO.md`.

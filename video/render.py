@@ -210,8 +210,52 @@ def sintetizar(g, salida, voz, velocidad, forzar):
     return resultados
 
 
+
+def sintetizar_eleven(g, salida, cfg, forzar):
+    """Misma estructura que `sintetizar`, pero con ElevenLabs. Cualquier fallo sube como ErrorEleven."""
+    import soundfile as sf
+    import voz_elevenlabs as VE
+    trabajo = salida / "trabajo"
+    trabajo.mkdir(parents=True, exist_ok=True)
+    resultados = []
+    for e in g["escenas"]:
+        wav = trabajo / f"escena_{e['n']:02d}.wav"
+        clave = hashlib.sha1(f"eleven|{cfg['modelo']}|{cfg['voz_id']}|{e['voz']}".encode()).hexdigest()[:12]
+        marca = trabajo / f"escena_{e['n']:02d}.{clave}"
+        if forzar or not (wav.exists() and marca.exists()):
+            audio = VE.sintetizar(normalizar_para_voz(e["voz"]), cfg)
+            sf.write(str(wav), audio, VE.SR)
+            for viejo in trabajo.glob(f"escena_{e['n']:02d}.*"):
+                if viejo.suffix != ".wav":
+                    viejo.unlink()
+            marca.write_text("ok")
+        datos, sr = sf.read(str(wav))
+        resultados.append((wav, len(datos) / sr))
+    return resultados
+
+
+def producir_voz(g, salida, a):
+    """Devuelve (voces, info). Por defecto Kokoro. Con --motor-voz elevenlabs lo intenta y, si falla, vuelve a Kokoro."""
+    info = {"motor": "kokoro", "voz": a.voz, "licencia_comercial": True, "atribucion_requerida": None, "respaldo": False, "motivo_respaldo": None}
+    if a.motor_voz == "elevenlabs":
+        try:
+            import voz_elevenlabs as VE
+            cfg = VE.preparar([normalizar_para_voz(e["voz"]) for e in g["escenas"]])
+            voces = sintetizar_eleven(g, salida, cfg, a.rehacer_voz)
+            info = {"motor": "elevenlabs", "voz": cfg["voz_id"], "modelo": cfg["modelo"], "plan": cfg["plan"],
+                    "licencia_comercial": cfg["comercial"], "atribucion_requerida": None if cfg["comercial"] else "elevenlabs.io",
+                    "creditos_estimados": cfg["creditos_estimados"], "respaldo": False, "motivo_respaldo": None}
+            print(f"   voz: ElevenLabs ({cfg['modelo']}, plan {cfg['plan']}, ≈{cfg['creditos_estimados']} créditos)")
+            return voces, info
+        except Exception as exc:                    # clave, cuota, plan, licencia, red o servicio: el flujo continúa con Kokoro
+            tipo = getattr(exc, "tipo", "inesperado")
+            motivo = getattr(exc, "mensaje", None) or "Error inesperado al usar ElevenLabs."
+            print(f"   ElevenLabs no disponible ({tipo}): {motivo}\n   → se continúa con la voz Kokoro")
+            info["respaldo"], info["motivo_respaldo"] = True, f"{tipo}: {motivo}"
+    return sintetizar(g, salida, a.voz, a.velocidad, a.rehacer_voz), info
+
 # ------------------------------------------------------------------ línea de tiempo
-def trocear_subtitulos(texto, inicio, dur):
+def trocear_subtitulos(texto, inicio, dur, max_pal=6):
     """Cortes de unas 5 palabras, respetando puntuación; el tiempo se reparte por letras."""
     palabras = texto.split()
     trozos, actual = [], []
@@ -219,7 +263,7 @@ def trocear_subtitulos(texto, inicio, dur):
         actual.append(p)
         fin_frase = re.search(r"[.!?…]$", p)
         pausa = re.search(r"[,;:]$", p)
-        if len(actual) >= 6 or fin_frase or (pausa and len(actual) >= 3):
+        if len(actual) >= max_pal or fin_frase or (pausa and len(actual) >= min(3, max_pal)):
             trozos.append(actual)
             actual = []
     if actual:
@@ -1280,7 +1324,337 @@ class Estudio3D(Estudio):
         self.texto_fade(d, (MARGEN_X, 1400), MARCA, F("bold", 44), e["acento"], a)
 
 
-CLASES = {"comic": EstudioComic, "manga": EstudioManga, "cine": EstudioCine, "tres_d": Estudio3D}
+# ------------------------------------------------------------------ FLUJO NUEVO (opcional, desactivado por defecto)
+# Dos estilos de noticiero con la identidad de Noticias Nova (video/marca.json). Diseño propio, inspirado en las
+# convenciones de los noticieros de televisión y en las ideas de Lemo-Opuscar (LemoLab): no se copió código,
+# texto ni medidas de ese proyecto. Solo se activan con --flujo nuevo.
+def cargar_marca():
+    base = {"nombre": "NOVA NEWS", "lema": "", "colores": {"tinta": [11, 19, 43], "azul": [22, 48, 112], "papel": [244, 240, 230],
+                                                           "acento": [255, 92, 56], "acento2": [255, 201, 71]}}
+    try:
+        j = json.loads((HERE / "marca.json").read_text(encoding="utf-8"))
+        base["nombre"] = str(j.get("nombre", base["nombre"]))[:30]
+        for k, v in (j.get("colores") or {}).items():
+            if k in base["colores"] and isinstance(v, list) and len(v) == 3 and all(isinstance(x, int) and 0 <= x <= 255 for x in v):
+                base["colores"][k] = v
+    except (OSError, ValueError):
+        pass
+    return {"nombre": base["nombre"], "c": {k: tuple(v) for k, v in base["colores"].items()}}
+
+
+MARCA_CFG = cargar_marca()
+_C = MARCA_CFG["c"]
+ESTILOS["noticiero"] = dict(bg0=_C["tinta"], bg1=_C["azul"], acento=_C["acento"], acento2=_C["acento2"], texto=_C["papel"], panel=_C["papel"], ptexto=_C["tinta"], claro=False, serif=False)
+ESTILOS["titulares"] = dict(bg0=_C["tinta"], bg1=mezcla(_C["tinta"], _C["azul"], 0.7), acento=_C["acento"], acento2=_C["acento2"], texto=_C["papel"], panel=_C["tinta"], ptexto=_C["papel"], claro=False, serif=False)
+ESTILOS_TODOS |= {"noticiero", "titulares"}
+NUEVOS = {"noticiero", "titulares"}
+MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
+
+
+def placa_marca(d, x, y, h=72, tam=None):
+    """Placa de marca (paralelogramo con barra de tinta). Es el logotipo: se dibuja en código, sin archivos externos."""
+    nombre = MARCA_CFG["nombre"]
+    f = F("bold", tam or int(h * 0.46))
+    w = int(ancho(f, nombre) + h * 1.3)
+    sk = int(h * 0.28)
+    d.polygon([(x + sk, y), (x + w, y), (x + w - sk, y + h), (x, y + h)], fill=_C["acento"])
+    d.polygon([(x + sk, y), (x + sk + int(h * 0.22), y), (x + int(h * 0.22), y + h), (x, y + h)], fill=_C["tinta"])
+    d.polygon([(x + sk + int(h * 0.22), y), (x + sk + int(h * 0.32), y), (x + int(h * 0.32), y + h), (x + int(h * 0.22), y + h)], fill=_C["acento2"])
+    d.text((x + int(h * 0.62) + sk // 2, y + h / 2 + 1), nombre, font=f, fill=_C["tinta"], anchor="lm")
+    return w
+
+
+def hoy_es():
+    from datetime import datetime
+    n = datetime.now()
+    return f"{n.day} {MESES[n.month - 1]} {n.year}"
+
+
+def resaltar(palabra):
+    return bool(re.search(r"\d", palabra))
+
+
+class EstudioTitulares(Estudio):
+    """Titulares primero: subtítulos enormes que "golpean" pantalla, pensados para verse sin sonido."""
+    PLACA = (0, 0, W, H)
+    TRANSICION = "fundido"
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        for e in self.escenas:                      # trozos más cortos (3 a 4 palabras)
+            e["trozos"] = trocear_subtitulos(e["voz"], e["ini"], e["voz_dur"], max_pal=4)
+
+    def motivo(self, d, t):
+        e = self.est
+        for k in range(3):                          # tres filetes diagonales del color de marca, muy sutiles
+            x = int(((t * 40) + k * 420) % (W + 400)) - 200
+            d.polygon([(x, 0), (x + 40, 0), (x - 260, H), (x - 300, H)], fill=mezcla(e["bg1"], e["acento"], 0.07))
+
+    def encabezado(self, d, t):
+        w = placa_marca(d, MARGEN_X, 120, 70)
+        d.text((MARGEN_X + w + 24, 156), self.tema_label.upper(), font=F("semi", 28), fill=mezcla(self.est["bg1"], self.est["texto"], 0.8), anchor="lm")
+
+    def tratar_imagen(self, im):
+        return ImageEnhance.Color(im).enhance(0.85)
+
+    def dibujar_imagen(self, img, d, t, esc, texto):
+        n = esc["n"]
+        self.preparar_imagen(n)
+        prog = clamp01((t - esc["ini"]) / max(0.5, esc["fin"] - esc["ini"]))
+        foto = self.recorte_imagen(n, prog)
+        negro = Image.new("RGB", (W, H), (0, 0, 0))
+        img.paste(Image.blend(foto, negro, 0.58), (0, 0))
+        self.encabezado(d, t)
+        info = self.imagenes[n]
+        f = F("semi", 24)
+        txt = info["etiqueta"].upper()
+        d.rounded_rectangle([MARGEN_X, 232, MARGEN_X + ancho(f, txt) + 30, 274], radius=10, fill=self.est["panel"])
+        d.text((MARGEN_X + 15, 253), txt, font=f, fill=self.est["ptexto"], anchor="lm")
+        self.kicker(d, t, esc, texto)
+        fc = F("reg", 24)
+        cred = ("Foto: " + info["credito"]) if info["tipo"] != "propia" else info["etiqueta"]
+        while ancho(fc, cred) > ANCHO_UTIL and len(cred) > 10:
+            cred = cred[:-2]
+        d.text((MARGEN_X, 1436), cred, font=fc, fill=mezcla(self.est["bg1"], self.est["texto"], 0.8))
+
+    def kicker(self, d, t, esc, texto):
+        if not texto:
+            return
+        ip = self.info_pantalla(t, esc, texto)
+        if not ip:
+            return
+        e = self.est
+        a = ip["a"]
+        if ip["kind"] == "cifra":
+            ft = F("bold", 210 if ip["largo"] <= 4 else 160)
+            con_trazo(d, (MARGEN_X, 330 + ip["dy"]), ip["txt"], ft, e["acento"], e["bg0"], 6)
+        else:
+            f = F("semi", 44)
+            linea = ip["txt"].upper()
+            while ancho(f, linea) > ANCHO_UTIL - 40 and len(linea) > 6:
+                linea = linea[:-2]
+            d.rectangle([MARGEN_X, 330, MARGEN_X + 12, 330 + 56], fill=e["acento"])
+            self.texto_fade(d, (MARGEN_X + 30, 358 + ip["dy"] * 0.4), linea, f, e["texto"], a, "lm")
+
+    def pantalla(self, d, t, esc, texto):
+        self.kicker(d, t, esc, texto)
+
+    def subtitulo(self, d, t, esc):
+        e = self.est
+        trozo = self.trozo_activo(t, esc)
+        if not trozo:
+            return
+        local = clamp01((t - trozo["inicio"]) / 0.14)
+        escala = 1 + 0.16 * (1 - ease_out(local))                      # el texto "golpea" la pantalla
+        palabras = [p.upper() for p, _, _ in trozo["palabras"]]
+        tam = int((112 if sum(len(p) for p in palabras) <= 22 else 92) * escala)
+        f = F("bold", tam)
+        lineas = ajustar_lineas(palabras, f, ANCHO_UTIL)
+        alto_l = int(tam * 1.08)
+        y = 1000 - (len(lineas) * alto_l) / 2
+        idx = 0
+        for ln in lineas:
+            anchos = [ancho(f, p) for p in ln]
+            esp = ancho(f, " ")
+            x = MARGEN_X + (ANCHO_UTIL - (sum(anchos) + esp * (len(ln) - 1))) / 2
+            for p, w in zip(ln, anchos):
+                est = self.estado_palabra(trozo, idx, t)
+                col = e["acento2"] if resaltar(p) else (e["texto"] if est >= 1 else mezcla(e["bg0"], e["texto"], 0.55))
+                if est == 1 and not resaltar(p):
+                    col = e["acento"]
+                d.text((x, y), p, font=f, fill=col, stroke_width=7, stroke_fill=e["bg0"])
+                x += w + esp
+                idx += 1
+            y += alto_l
+        self.chip_fuente(d, t, esc, trozo)
+
+    def chip_texto(self, d, activa, local):
+        e = self.est
+        f = F("semi", 28)
+        txt = f"FUENTE: {activa[1]}".upper()
+        w = int(ancho(f, txt) + 60)
+        x = MARGEN_X - (1 - ease_out(local)) * 140
+        d.polygon([(x + 14, 1390), (x + w, 1390), (x + w - 14, 1444), (x, 1444)], fill=e["acento"])
+        d.text((x + 34, 1417), txt, font=f, fill=e["bg0"], anchor="lm")
+
+    def pie(self, d, t):
+        e = self.est
+        pie_una_linea(self, d, mezcla(e["bg1"], e["texto"], 0.7), y=1470)
+        barra_progreso(self, d, t, mezcla(e["bg1"], e["texto"], 0.2), e["acento"], y=1512)
+
+    def cierre(self, d, t, t0):
+        e = self.est
+        a = ease_out(clamp01((t - t0) / 0.5))
+        d.rectangle([0, 0, W, H], fill=e["bg0"])
+        self.motivo(d, t)
+        placa_marca(d, MARGEN_X, 330, 96)
+        self.texto_fade(d, (MARGEN_X, 520), "FUENTES", F("bold", 100), e["texto"], a)
+        y = 660
+        for f in self.fuentes[:6] or ["Citadas en la descripción"]:
+            d.rectangle([MARGEN_X, y + 10, MARGEN_X + 10, y + 56], fill=e["acento"])
+            self.texto_fade(d, (MARGEN_X + 34, y), f, F("semi", 54), e["texto"], a)
+            y += 80
+        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 30), ANCHO_UTIL)):
+            self.texto_fade(d, (MARGEN_X, 1260 + k * 42), " ".join(ln), F("reg", 30), e["texto"], a * 0.75)
+
+
+class EstudioNoticiero(Estudio):
+    """Paquete de noticiero: placa de marca, tarjeta con un dato por pantalla, pestaña de categoría y franja inferior."""
+    PLACA = (MARGEN_X, 370, ANCHO_UTIL, 530)
+    TRANSICION = "empuje"
+
+    def motivo(self, d, t):
+        e = self.est
+        for k in range(5):
+            x = int((k * 260 + t * 18) % (W + 200)) - 100
+            d.rectangle([x, 0, x + 60, H], fill=mezcla(e["bg1"], e["acento"], 0.04))
+
+    def encabezado(self, d, t):
+        e = self.est
+        placa_marca(d, MARGEN_X, 120, 70)
+        f = F("reg", 26)
+        d.text((W - MARGEN_X - 60, 155), hoy_es(), font=f, fill=mezcla(e["bg1"], e["texto"], 0.75), anchor="rm")
+
+    def marco_despues(self, d, x, y, w, h):
+        d.rectangle([x, y, x + w, y + 8], fill=self.est["acento"])
+
+    def tarjeta(self, d, t, esc, texto):
+        e = self.est
+        info = self.info_pantalla(t, esc, texto)
+        if not info:
+            return
+        x, y, w, h = MARGEN_X, 370 + int(info["dy"]), ANCHO_UTIL, 560
+        d.rectangle([x, y, x + w, y + h], fill=mezcla(e["bg0"], e["bg1"], 0.5))
+        d.rectangle([x, y, x + w, y + 8], fill=e["acento"])
+        if info["kind"] == "cifra":
+            ft = F("bold", 250 if info["largo"] <= 4 else 190)
+            d.text((x + w / 2, y + h / 2), info["txt"], font=ft, fill=e["texto"], anchor="mm")
+            d.rectangle([x + w / 2 - 90, y + h - 90, x + w / 2 + 90, y + h - 80], fill=e["acento"])
+            return
+        txt = ("“" + info["txt"] + "”") if info["kind"] == "cita" else info["txt"]
+        fh = F("bold", 84 if len(txt) <= 26 else 66)
+        lineas = ajustar_lineas(txt.split(), fh, w - 100, 5)
+        total = len(lineas) * fh.size * 1.18
+        yy = y + (h - total) / 2
+        for ln in lineas:
+            d.text((x + 50, yy), " ".join(ln), font=fh, fill=e["texto"])
+            yy += fh.size * 1.18
+
+    def pantalla(self, d, t, esc, texto):
+        self.tarjeta(d, t, esc, texto)
+        self._franja(d, t, esc)
+
+    def dibujar_imagen(self, img, d, t, esc, texto):
+        Estudio.dibujar_imagen(self, img, d, t, esc, "")
+        self._franja(d, t, esc)
+
+    def _texto_franja(self, idx):
+        for j in range(idx, -1, -1):
+            if self.escenas[j]["pantalla"]:
+                return self.escenas[j]["pantalla"]
+        return self.titulo
+
+    def _franja(self, d, t, esc):
+        e = self.est
+        i = self.escenas.index(esc)
+        # pestaña de categoría
+        ft = F("bold", 28)
+        etiqueta = self.tema_label.upper()
+        wt = int(ancho(ft, etiqueta) + 50)
+        d.rectangle([MARGEN_X, 1130, MARGEN_X + wt, 1178], fill=e["acento"])
+        d.text((MARGEN_X + 25, 1154), etiqueta, font=ft, fill=e["bg0"], anchor="lm")
+        # franja de papel con titular que "voltea" al cambiar de escena
+        x0, y0, w, h = MARGEN_X, 1178, ANCHO_UTIL, 100
+        franja = Image.new("RGB", (w, h), e["panel"])
+        fd = ImageDraw.Draw(franja)
+        fh = F("bold", 40)
+
+        def linea(txt, dy):
+            txt = re.sub(r"\s+", " ", txt)
+            while ancho(fh, txt) > w - 150 and len(txt) > 6:
+                txt = txt[:-2]
+            fd.text((28, h / 2 + dy), txt, font=fh, fill=e["ptexto"], anchor="lm")
+        p = clamp01((t - esc["ini"]) / 0.32)
+        actual = self._texto_franja(i)
+        if i > 0 and p < 1:
+            linea(self._texto_franja(i - 1), -h * ease_out(p))
+            linea(actual, h * (1 - ease_out(p)))
+        else:
+            linea(actual, 0)
+        fd.rectangle([w - 100, 0, w, h], fill=e["bg0"])
+        fd.text((w - 50, h / 2), "N", font=F("bold", 52), fill=e["acento"], anchor="mm")
+        d._image.paste(franja, (x0, y0))
+        f2 = F("reg", 26)
+        if self.fuentes:
+            txt = "FUENTE: " + " · ".join(self.fuentes)
+            while ancho(f2, txt) > w and len(txt) > 12:
+                txt = txt[:-2]
+            d.text((x0 + w, y0 + h + 14), txt, font=f2, fill=mezcla(e["bg1"], e["texto"], 0.75), anchor="ra")
+
+    def subtitulo(self, d, t, esc):
+        e = self.est
+        trozo = self.trozo_activo(t, esc)
+        if not trozo:
+            return
+        f = F("semi", 48)
+        pal = [p for p, _, _ in trozo["palabras"]]
+        lineas = ajustar_lineas(pal, f, ANCHO_UTIL - 30)
+        alto_l = 62
+        y = 965 + (2 - min(2, len(lineas))) * alto_l / 2
+        idx = 0
+        for ln in lineas:
+            anchos = [ancho(f, p) for p in ln]
+            esp = ancho(f, " ")
+            x = MARGEN_X + 15 + (ANCHO_UTIL - 30 - (sum(anchos) + esp * (len(ln) - 1))) / 2
+            for p, w in zip(ln, anchos):
+                est = self.estado_palabra(trozo, idx, t)
+                col = e["texto"] if est == 2 else (e["acento2"] if est == 1 else mezcla(e["bg0"], e["texto"], 0.55))
+                d.text((x, y), p, font=f, fill=col, stroke_width=3, stroke_fill=e["bg0"])
+                x += w + esp
+                idx += 1
+            y += alto_l
+
+    def chip_fuente(self, d, t, esc, trozo):
+        return                                      # la fuente ya está en la franja
+
+    def pie(self, d, t):
+        e = self.est
+        barra_progreso(self, d, t, mezcla(e["bg1"], e["texto"], 0.2), e["acento"], y=1512)
+
+    def post(self, img, t):
+        """Entrada del canal: la placa aparece grande y se disuelve (primer segundo y medio)."""
+        if t >= 1.4:
+            return img
+        e = self.est
+        a = 1 - ease_out(clamp01((t - 0.7) / 0.7))
+        cubierta = Image.new("RGB", (W, H), e["bg0"])
+        d = ImageDraw.Draw(cubierta)
+        s = 1.0 + 0.25 * (1 - ease_out(clamp01(t / 0.5)))
+        h = int(150 * s)
+        wmarca = int(ancho(F("bold", int(h * 0.46)), MARCA_CFG["nombre"]) + h * 1.3)
+        placa_marca(d, (W - wmarca) // 2, 800, h)
+        return Image.blend(img, cubierta, a)
+
+    def cierre(self, d, t, t0):
+        e = self.est
+        a = ease_out(clamp01((t - t0) / 0.5))
+        d.rectangle([0, 0, W, H], fill=e["bg0"])
+        self.motivo(d, t)
+        placa_marca(d, MARGEN_X, 330, 96)
+        d.rectangle([MARGEN_X, 520, MARGEN_X + 860, 528], fill=e["acento"])
+        self.texto_fade(d, (MARGEN_X, 560), "Fuentes", F("bold", 96), e["texto"], a)
+        y = 700
+        for f in self.fuentes[:6] or ["Citadas en la descripción"]:
+            self.texto_fade(d, (MARGEN_X, y), f, F("semi", 54), e["texto"], a)
+            y += 80
+        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 30), ANCHO_UTIL)):
+            self.texto_fade(d, (MARGEN_X, 1260 + k * 42), " ".join(ln), F("reg", 30), e["texto"], a * 0.75)
+
+
+CLASES = {"comic": EstudioComic, "manga": EstudioManga, "cine": EstudioCine, "tres_d": Estudio3D,
+          "noticiero": EstudioNoticiero, "titulares": EstudioTitulares}
 
 # Estilos "sobrios": los únicos permitidos cuando la noticia trata de víctimas, violencia, guerra o emergencias.
 SOBRIOS = {"editorial", "cine", "institucional", "urgente", "global", "financiero"}
@@ -1301,18 +1675,29 @@ def es_sensible(g):
     return g["tema"] in ("seg",) or bool(SENSIBLE.search(texto))
 
 
-def elegir_estilo(g, forzado=None):
-    """Devuelve (estilo, aviso). Respeta el estilo pedido salvo que sea inadecuado para un tema sensible."""
+def elegir_estilo(g, forzado=None, flujo="actual"):
+    """Devuelve (estilo, aviso). El flujo "actual" es el predeterminado y nunca usa los estilos del flujo nuevo."""
     sensible = es_sensible(g)
+    semilla = int(hashlib.sha1(g["titulo"].encode()).hexdigest(), 16)
+    if flujo == "nuevo":
+        if forzado in NUEVOS:
+            return forzado, ""
+        opciones = ["noticiero"] if sensible else ["noticiero", "titulares"]
+        aviso = "Flujo nuevo: solo existen los estilos 'noticiero' y 'titulares'." if forzado else ""
+        return opciones[semilla % len(opciones)], aviso + (" Tema sensible: se usa el estilo sobrio 'noticiero'." if sensible else "")
+    if forzado in NUEVOS:
+        forzado = None
+        aviso_nuevo = "Los estilos 'noticiero' y 'titulares' pertenecen al flujo nuevo (desactivado): usa --flujo nuevo. Se elige un estilo del flujo actual. "
+    else:
+        aviso_nuevo = ""
     if forzado and forzado in ESTILOS_TODOS:
         if sensible and forzado not in SOBRIOS:
             return "cine", f"Tema sensible: no se usa el estilo '{forzado}' (cómic/manga/3D son poco adecuados). Se usa 'cine'."
         return forzado, ""
-    opciones = CANDIDATOS.get(g["tema"], CANDIDATOS["gen"])
+    opciones = [o for o in CANDIDATOS.get(g["tema"], CANDIDATOS["gen"]) if o not in NUEVOS]
     if sensible:
         opciones = [o for o in opciones if o in SOBRIOS] or ["editorial"]
-    semilla = int(hashlib.sha1(g["titulo"].encode()).hexdigest(), 16)
-    return opciones[semilla % len(opciones)], ("Tema sensible: solo estilos sobrios." if sensible else "")
+    return opciones[semilla % len(opciones)], aviso_nuevo + ("Tema sensible: solo estilos sobrios." if sensible else "")
 
 
 
@@ -1372,6 +1757,8 @@ def main():
     ap.add_argument("--velocidad", type=float, default=1.0)
     ap.add_argument("--estilo", help="forzar un estilo: " + ", ".join(sorted(ESTILOS_TODOS)))
     ap.add_argument("--imagenes", choices=["auto", "ninguna"], default="auto", help="auto: busca imágenes con licencia abierta; ninguna: solo las que indique el guion")
+    ap.add_argument("--flujo", choices=["actual", "nuevo"], default="actual", help="actual (predeterminado) o nuevo (estilos noticiero y titulares)")
+    ap.add_argument("--motor-voz", choices=["kokoro", "elevenlabs"], default="kokoro", help="kokoro (predeterminado, gratuito y con uso comercial) o elevenlabs (opcional)")
     ap.add_argument("--rehacer-voz", action="store_true")
     ap.add_argument("--solo-voz", action="store_true", help="solo genera el audio de cada escena")
     ap.add_argument("--max-cuadros", type=int, help="solo para pruebas")
@@ -1387,11 +1774,11 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
 
     tema_label = TEMAS.get(g["tema"], TEMAS["gen"])[1]
-    estilo, aviso = elegir_estilo(g, a.estilo or g.get("estilo") or None)
+    estilo, aviso = elegir_estilo(g, a.estilo or g.get("estilo") or None, a.flujo)
     print(f"Guion: {len(g['escenas'])} escenas · tema {g['tema']} · estilo {estilo}" + (f" · {aviso}" if aviso else ""))
 
     print("1/4 Voz…")
-    voces = sintetizar(g, salida, a.voz, a.velocidad, a.rehacer_voz)
+    voces, voz_info = producir_voz(g, salida, a)
     if a.solo_voz:
         print("Voz lista:", [round(d, 1) for _, d in voces])
         return
@@ -1427,6 +1814,9 @@ def main():
         "imagenes": [{"escena": n, **{k: v for k, v in imgs[n].items() if k != "ruta"}} for n in sorted(imgs)],
         "tema": g["tema"], "estilo": estilo, "variante": estudio.var, "aviso_estilo": aviso, "voz": a.voz, "duracion_s": round(total, 2), "cuadros": n,
         "palabras_narracion": sum(len(e["voz"].split()) for e in g["escenas"]),
+        "flujo": a.flujo, "voz_info": voz_info,
+        "titulo_publicacion": g["titulo"] + ((" | " + voz_info["atribucion_requerida"]) if voz_info.get("atribucion_requerida") else ""),
+        "aviso_licencia": ("Voz de ElevenLabs sin licencia comercial: solo pruebas; no monetizar; citar 'elevenlabs.io' en el título." if voz_info.get("motor") == "elevenlabs" and not voz_info.get("licencia_comercial") else None),
         "sha256": sha, "creado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "aviso_ia": "Narración con voz sintética (IA). Requiere aprobación editorial antes de publicar.",
     }
@@ -1436,7 +1826,8 @@ def main():
         "guion_original": texto.strip(),
         "escenas": [{"n": e["n"], "inicio_s": round(e["ini"], 2), "fin_s": round(e["fin"], 2), "voz": e["voz"], "pantalla": e["pantalla"],
                      "visual": e["visual"], "imagen": ({k: v for k, v in imgs[e["n"]].items() if k != "ruta"} if e["n"] in imgs else None)} for e in escenas],
-        "recursos": {"voz": a.voz, "motor_de_voz": "Kokoro (ONNX, Apache 2.0)", "tipografias": ["Inter", "Lora", "Poppins"], "musica": None, "imagenes": len(imgs)},
+        "flujo": a.flujo, "voz": voz_info,
+        "recursos": {"voz": a.voz, "motor_de_voz": ("ElevenLabs" if voz_info["motor"] == "elevenlabs" else "Kokoro (ONNX, Apache 2.0)"), "tipografias": ["Inter", "Lora", "Poppins"], "musica": None, "imagenes": len(imgs)},
         "archivo": {"nombre": "video.mp4", "sha256": sha, "duracion_s": round(total, 2)},
         "revision": {"estado": "pendiente de revisión humana", "aprobado_por": None, "sha256_aprobado": None},
         "generado": meta["creado"],

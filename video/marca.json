@@ -1,0 +1,13 @@
+{
+  "_nota": "Identidad visual de Noticias Nova para el flujo nuevo. Cambia estos valores y el estilo cambia sin tocar el código. Colores en RGB [rojo, verde, azul].",
+  "nombre": "NOVA NEWS",
+  "lema": "Noticias claras, con fuentes",
+  "colores": {
+    "tinta": [11, 19, 43],
+    "azul": [22, 48, 112],
+    "papel": [244, 240, 230],
+    "acento": [255, 92, 56],
+    "acento2": [255, 201, 71]
+  },
+  "tipografia": { "titulares": "Inter Bold", "texto": "Inter", "editorial": "Lora" }
+}

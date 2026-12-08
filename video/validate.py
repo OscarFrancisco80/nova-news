@@ -57,6 +57,13 @@ if meta_p.exists():
         terceros = [i for i in imgs if i.get("tipo") != "propia"]
         chk("Imágenes de terceros con autor y licencia", all(i.get("autor") and i.get("licencia") for i in terceros), f"{len(terceros)} de terceros")
         chk("Créditos incluidos en la descripción", all(i["credito"].split(" · ")[0] in meta.get("descripcion", "") for i in imgs), "descripción")
+    vi = meta.get("voz_info") or {}
+    if vi.get("respaldo"):
+        chk("Voz principal disponible", False, "se usó el respaldo Kokoro: " + str(vi.get("motivo_respaldo")), grave=False)
+    if vi.get("motor") == "elevenlabs":
+        chk("Voz con licencia comercial", bool(vi.get("licencia_comercial")), "ElevenLabs plan " + str(vi.get("plan")) + (" (NO monetizar)" if not vi.get("licencia_comercial") else ""), grave=False)
+        if vi.get("atribucion_requerida"):
+            chk("Atribución obligatoria en el título", vi["atribucion_requerida"] in meta.get("titulo_publicacion", ""), meta.get("titulo_publicacion", ""), grave=False)
     chk("Existe el manifiesto de trazabilidad", (carpeta / "manifiesto.json").exists(), "manifiesto.json")
 chk("Existe la portada", (carpeta / "portada.jpg").exists(), "portada.jpg")
 chk("Existen los subtítulos", (carpeta / "subtitulos.srt").exists(), "subtitulos.srt", grave=False)
