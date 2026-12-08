@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       voz:
-        description: "Voz de la narración"
+        description: "Voz Kokoro (se usa también como respaldo si ElevenLabs falla)"
         required: true
         type: choice
         default: ef_dora
@@ -33,6 +33,8 @@ on:
           - manga
           - cine
           - tres_d
+          - noticiero
+          - titulares
       imagenes:
         description: "Imágenes (auto = busca con licencia abierta; ninguna = solo las del guion)"
         required: true
@@ -41,6 +43,27 @@ on:
         options:
           - auto
           - ninguna
+      flujo:
+        description: "Flujo de producción: actual (predeterminado) o nuevo (estilos noticiero y titulares; salida separada)"
+        required: true
+        type: choice
+        default: actual
+        options:
+          - actual
+          - nuevo
+      motor_voz:
+        description: "Motor de voz: kokoro (predeterminado, uso comercial permitido) o elevenlabs (opcional, ver docs)"
+        required: true
+        type: choice
+        default: kokoro
+        options:
+          - kokoro
+          - elevenlabs
+      acepto_uso_no_comercial:
+        description: "Solo ElevenLabs gratis: acepto que ese audio NO puede monetizarse y exige citar elevenlabs.io"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -70,31 +93,48 @@ jobs:
       - run: pip install -r video/requirements.txt
       - run: bash video/get_models.sh
 
+      - name: Carpeta de salida (el flujo nuevo no se mezcla con el actual)
+        env:
+          FLUJO: ${{ inputs.flujo }}
+        run: |
+          if [ "$FLUJO" = "nuevo" ]; then echo "OUT=salida_nuevo" >> "$GITHUB_ENV"; else echo "OUT=salida" >> "$GITHUB_ENV"; fi
+
       - name: Producir video
         env:
           GUION: ${{ inputs.guion }}
           VOZ: ${{ inputs.voz }}
           ESTILO: ${{ inputs.estilo }}
           IMAGENES: ${{ inputs.imagenes }}
+          FLUJO: ${{ inputs.flujo }}
+          MOTOR: ${{ inputs.motor_voz }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_ACEPTO_NO_COMERCIAL: ${{ inputs.acepto_uso_no_comercial && 'si' || 'no' }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
         run: |
-          ARGS=(--salida salida --voz "$VOZ" --imagenes "$IMAGENES")
+          ARGS=(--salida "$OUT" --voz "$VOZ" --imagenes "$IMAGENES" --flujo "$FLUJO" --motor-voz "$MOTOR")
           if [ "$ESTILO" != "auto" ]; then ARGS+=(--estilo "$ESTILO"); fi
           python video/render.py "${ARGS[@]}"
 
       - name: Validar archivo
         id: validar
         continue-on-error: true
-        run: python video/validate.py salida
+        run: python video/validate.py "$OUT"
 
       - name: Publicar borrador para revisión
         env:
           GH_TOKEN: ${{ github.token }}
+          FLUJO: ${{ inputs.flujo }}
         run: |
-          TAG="borrador-$(date -u +%Y%m%d-%H%M%S)"
-          TITULO=$(python -c "import json;print(json.load(open('salida/metadata.json'))['titulo'])")
+          PREF=borrador; if [ "$FLUJO" = "nuevo" ]; then PREF=borrador-nuevo; fi
+          TAG="$PREF-$(date -u +%Y%m%d-%H%M%S)"
+          TITULO=$(python -c "import json,sys;print(json.load(open(sys.argv[1]+'/metadata.json'))['titulo'])" "$OUT")
+          AVISO=$(python -c "import json,sys;print(json.load(open(sys.argv[1]+'/metadata.json')).get('aviso_licencia') or '')" "$OUT")
           if [ "${{ steps.validar.outcome }}" = "success" ]; then VAL="apto para revisión editorial"; else VAL="NO apto: revisar validacion.json"; fi
-          gh release create "$TAG" salida/video.mp4 salida/portada.jpg salida/subtitulos.srt salida/metadata.json salida/manifiesto.json salida/validacion.json \
-            --prerelease --title "Borrador: $TITULO" \
-            --notes "Borrador sin aprobar. Validación técnica: $VAL. No publicar sin revisión editorial."
-          echo "### Video listo: $VAL" >> "$GITHUB_STEP_SUMMARY"
+          NOTAS="Borrador sin aprobar. Flujo: $FLUJO. Validación técnica: $VAL. No publicar sin revisión editorial."
+          if [ -n "$AVISO" ]; then NOTAS="$NOTAS ATENCIÓN: $AVISO"; fi
+          gh release create "$TAG" "$OUT/video.mp4" "$OUT/portada.jpg" "$OUT/subtitulos.srt" "$OUT/metadata.json" "$OUT/manifiesto.json" "$OUT/validacion.json" \
+            --prerelease --title "Borrador: $TITULO" --notes "$NOTAS"
+          echo "### Video listo ($FLUJO): $VAL" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$AVISO" ]; then echo "**ATENCIÓN:** $AVISO" >> "$GITHUB_STEP_SUMMARY"; fi
           echo "${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
