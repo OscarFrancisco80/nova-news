@@ -22,3 +22,12 @@ en Wikimedia Commons, solo con licencias abiertas. Ver `imagenes/LEEME.md`. Sali
 `--flujo nuevo` (estilos noticiero y titulares, identidad en `marca.json`, salida separada) y
 `--motor-voz elevenlabs` (voz opcional con respaldo Kokoro; el plan gratuito no tiene licencia comercial).
 Ver `docs/ELEVENLABS_Y_FLUJO_NUEVO.md`.
+
+## Lemo-Opuscar (opción local, separada)
+Lemo-Opuscar funciona como plugin de Claude Code y crea cada película mediante un agente. No es un motor ejecutable desde GitHub Actions. Para preparar una sesión aislada con el guion, ejecuta:
+
+```sh
+python video/lemo-opuscar/preparar.py --entrada guion.txt --nombre noticia-ejemplo
+```
+
+Luego sigue `video/salida_lemo/noticia-ejemplo/INSTRUCCIONES.md`. El directorio `salida_lemo/` no se mezcla con `salida/` ni `salida_nuevo/`; el flujo de Actions sigue igual y no selecciona Lemo. Requisitos, instalación y límites: `video/lemo-opuscar/README.md`.
