@@ -27,12 +27,12 @@ Todo lo nuevo se activa con casillas al ejecutar **Producir video** y queda apag
 
 **Limitaciones:** la voz por defecto es una voz predefinida de ElevenLabs; en español puede sonar con acento. No se probó contra el servicio real (no hay clave en el entorno de desarrollo): se probó con respuestas simuladas. Hay que escuchar una prueba antes de decidir.
 
-## 2. lemo-opuscar: por qué no se instaló
-- Es un plugin para **Claude Code**: Claude escribe el código de cada película. Este proyecto no usa Claude Code (exige plan de pago) y no debe depender de un modelo en cada render.
-- Sus guías de estilo están bajo licencia **CC BY-NC 4.0** (no comercial) con un permiso adicional limitado a hacer películas propias; incorporarlas, adaptadas, a un servicio comercial automatizado requiere licencia comercial. La narración de su demo de *Broadcast News Package* está excluida de la licencia.
-- Por eso no se copió ni se instaló nada de ese repositorio. **Alternativa menos invasiva:** un flujo nuevo propio, con diseño original, inspirado en las ideas generales de *Caption News* y *Broadcast News Package* (créditos: Lemo-Opuscar, de LemoLab, https://github.com/lemomo-ai/lemo-opuscar).
+## 2. lemo-opuscar (opción local, separada)
+- Lemo-Opuscar es un plugin para agentes como **Claude Code**: el agente escribe y renderiza el código de cada película. Es una opción local y manual; no se ejecuta en GitHub Actions ni sustituye al renderizador actual. Para preparar un guion aislado, sigue `video/lemo-opuscar/README.md`.
+- La documentación y las guías de estilo de la versión 2.x tienen licencia **CC BY-NC 4.0**, junto con un permiso explícito para que el usuario y su equipo las usen o adapten al hacer sus propias películas, incluso comerciales. No se redistribuye la biblioteca de estilos dentro de Noticias Nova. El código tiene licencia MIT; los materiales de terceros conservan sus licencias y deben acreditarse. Revisa el `LICENSE` del repositorio oficial para los términos completos.
+- El plugin puede requerir una cuenta de Claude Code y consumo de esa cuenta. No se instala ni activa automáticamente, no se envía el guion a un tercero hasta que el usuario lo ejecute con Claude Code, y no es necesario para el render de Actions.
 
-## 3. Flujo nuevo (opcional, apagado por defecto)
+## 3. Flujo nuevo propio (opcional, apagado por defecto)
 Se activa con `flujo = nuevo`. Hay dos estilos, con la identidad de Noticias Nova:
 - **noticiero:** placa de marca, tarjeta con un dato por pantalla, pestaña de categoría, franja inferior que "voltea" el titular, línea de fuente y entrada del canal (primer segundo y medio). Ritmo sobrio.
 - **titulares:** subtítulos grandes que "golpean" pantalla, de 3 a 4 palabras, pensados para verse sin sonido; imagen a pantalla completa oscurecida cuando existe.
