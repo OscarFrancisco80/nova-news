@@ -83,6 +83,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 // Se detecta solo en GitHub Pages (usuario.github.io/nova-news). Si no, escribe tu usuario aquí:
 const USUARIO_MANUAL = "";
 const REPO = "nova-news";
+// Worker de Cloudflare que entrega los videos para que se reproduzcan dentro de la página:
+const PROXY = "https://nova-video.oscarguajardoflores.workers.dev";
+const via = u => PROXY ? `${PROXY}/?u=${encodeURIComponent(u)}` : u;
 const OWNER = USUARIO_MANUAL || (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "");
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases`;
 const $ = id => document.getElementById(id);
@@ -97,7 +100,7 @@ const fecha = d => { const x = new Date(d); return isNaN(x) ? esc(d) : x.toLocal
 
 async function gh(url, opts={}) {
   const r = await fetch(url, {...opts, headers:{Accept:"application/vnd.github+json",Authorization:`Bearer ${token}`,"Content-Type":"application/json",...(opts.headers||{})}});
-  if (!r.ok) throw new Error(r.status === 401 ? "La clave no es válida. Pega una nueva." : r.status === 404 ? "No se encontró el repositorio. Revisa la clave y el usuario." : `GitHub respondió ${r.status}.`);
+  if (!r.ok) throw new Error(r.status === 401 ? "La clave no es válida. Pega una nueva." : r.status === 403 ? "La clave no tiene permiso para cambiar versiones. En GitHub, edita la clave y pon Contents: Read and write." : r.status === 404 ? "No se encontró el repositorio. Revisa la clave y el usuario." : `GitHub respondió ${r.status}.`);
   return r;
 }
 
@@ -108,7 +111,11 @@ function metaDeNotas(body) {
 }
 async function cargarMeta(r) {
   const a = asset(r,"metadata.json"); if (!a) return;
-  try { metas[r.id] = await (await gh(`${API}/assets/${a.id}`, {headers:{Accept:"application/octet-stream"}})).json(); render(); }
+  try {
+    const res = PROXY ? await fetch(via(a.browser_download_url)) : await gh(`${API}/assets/${a.id}`, {headers:{Accept:"application/octet-stream"}});
+    if (!res.ok) throw 0;
+    metas[r.id] = await res.json(); render();
+  }
   catch(e) { metas[r.id] = {}; }
 }
 
@@ -133,7 +140,7 @@ function tarjeta(r) {
   const aprob = /APROBADO el ([^.]+)/.exec(r.body||"");
   const extra = Object.entries(m).filter(([k]) => !CONOCIDOS.includes(k));
   return `<article class="v" data-id="${r.id}" data-t="${esc(m.titulo || base(r.name))}">
-    <div class="pl">${por ? `<img src="${por.browser_download_url}" alt="Portada del video" loading="lazy">` : ""}
+    <div class="pl">${por ? `<img src="${via(por.browser_download_url)}" alt="Portada del video" loading="lazy">` : ""}
       ${mp4 ? `<button class="play" data-u="${mp4.browser_download_url}"><span>Reproducir</span></button>` : ""}</div>
     <div>
       <span class="st s-${st.split(" ")[0]}">${st}</span>${tema ? `<span class="tema">${esc(tema)}</span>` : ""}
@@ -184,8 +191,9 @@ $("list").addEventListener("click", async ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.classList.contains("play")) {
     const v = document.createElement("video");
-    v.controls = true; v.playsInline = true; v.src = b.dataset.u;
-    v.onerror = () => { b.closest(".v").querySelector(".err").hidden = false; b.closest(".v").querySelector(".err").innerHTML = `Este navegador no pudo reproducirlo aquí. <a href="${b.dataset.u}" target="_blank" rel="noopener">Abrir el video aparte</a>.`; };
+    v.controls = true; v.playsInline = true; v.preload = "auto"; v.src = via(b.dataset.u);
+    const card = b.closest(".v"), er = card.querySelector(".err");
+    v.onerror = () => { er.hidden = false; er.innerHTML = `No se pudo reproducir aquí (código ${v.error ? v.error.code : "?"}). Prueba: <a href="${via(b.dataset.u)}" target="_blank" rel="noopener">abrir por el Worker</a> · <a href="${b.dataset.u}" target="_blank" rel="noopener">abrir desde GitHub</a>.`; };
     b.parentElement.replaceChildren(v); v.play().catch(()=>{}); return;
   }
   const card = b.closest(".v"), id = card.dataset.id, t = card.dataset.t, err = card.querySelector(".err");
