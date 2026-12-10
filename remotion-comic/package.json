@@ -1,0 +1,24 @@
+{
+  "name": "nova-comic-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plantilla de video vertical estilo comic para noticias (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Noticia out/noticia-comic.mp4 --props=./noticia.json",
+    "still": "remotion still src/index.ts Noticia out/portada.png --frame=200",
+    "preparar": "node scripts/preparar.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "5.2.8",
+    "@fontsource/oswald": "5.2.8",
+    "@remotion/cli": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
