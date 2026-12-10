@@ -140,7 +140,8 @@ jobs:
           if [ "${{ steps.validar.outcome }}" = "success" ]; then VAL="apto para revisión editorial"; else VAL="NO apto: revisar validacion.json"; fi
           NOTAS="Borrador sin aprobar. Flujo: $FLUJO. Validación técnica: $VAL. No publicar sin revisión editorial."
           if [ -n "$AVISO" ]; then NOTAS="$NOTAS ATENCIÓN: $AVISO"; fi
-          gh release create "$TAG" "$OUT/video.mp4" "$OUT/portada.jpg" "$OUT/subtitulos.srt" "$OUT/metadata.json" "$OUT/manifiesto.json" "$OUT/validacion.json" \
+                    META=$(cat "$OUT/metadata.json")
+          NOTAS=$(printf '%s\n\n<!--NOVA_META\n%s\nNOVA_META-->' "$NOTAS" "$META") gh release create "$TAG" "$OUT/video.mp4" "$OUT/portada.jpg" "$OUT/subtitulos.srt" "$OUT/metadata.json" "$OUT/manifiesto.json" "$OUT/validacion.json" \
             --prerelease --title "Borrador: $TITULO" --notes "$NOTAS"
           echo "### Video listo ($FLUJO): $VAL" >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$AVISO" ]; then echo "**ATENCIÓN:** $AVISO" >> "$GITHUB_STEP_SUMMARY"; fi
