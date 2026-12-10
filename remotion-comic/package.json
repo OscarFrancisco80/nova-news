@@ -10,9 +10,18 @@
     "preparar": "node scripts/preparar.mjs"
   },
   "dependencies": {
+    "@fontsource/archivo-black": "5.3.1",
     "@fontsource/bangers": "5.2.8",
+    "@fontsource/caveat": "5.3.1",
+    "@fontsource/orbitron": "5.3.1",
     "@fontsource/oswald": "5.2.8",
+    "@fontsource/permanent-marker": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
+    "@fontsource/press-start-2p": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@fontsource/unifrakturcook": "5.3.1",
     "@remotion/cli": "4.0.545",
+    "@remotion/transitions": "4.0.545",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.545"

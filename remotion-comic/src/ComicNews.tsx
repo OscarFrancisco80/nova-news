@@ -21,6 +21,9 @@ export type ComicProps = {
   cintillo: string;
   imagen?: string;
   estilo?: string;
+  puntos?: string[];
+  cta?: string;
+  transiciones?: string[];
 };
 
 const INK = '#14121F';

@@ -5,6 +5,14 @@
   "bajada": "Esto es un ejemplo. Aquí va el resumen de la noticia en una o dos frases.",
   "fuente": "comunicado oficial",
   "cintillo": "Seguimos informando · Revisa siempre la fuente oficial",
-  "estilo": "comic",
-  "imagen": ""
+  "estilo": "neo-brutalism",
+  "imagen": "",
+  "puntos": [
+    "Primer punto clave de la noticia",
+    "Segundo dato importante",
+    "Qué viene a continuación"
+  ],
+  "cta": "Sigue para más",
+  "composicion": "Montaje",
+  "transiciones": []
 }
