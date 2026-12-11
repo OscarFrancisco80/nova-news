@@ -254,6 +254,9 @@ $("list").addEventListener("click", async ev => {
       }
     }
     await gh(`${API}/${id}`, {method:"PATCH", body:JSON.stringify(cambio)});
+    if (b.dataset.a === "pu") {   // arranca la publicación al instante; si la clave no tiene permiso de Actions, lo hace el reloj de 5 min
+      try { await gh(`https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/publicar-youtube.yml/dispatches`, {method:"POST", body:JSON.stringify({ref:"main"})}); } catch(e) {}
+    }
     aviso({ap:"Aprobado ✓", na:"Marcado como No aprobado", pe:"Vuelve a Pendientes", pu:"Publicación solicitada: se sube en unos minutos", ar:"Archivado: se moverá al archivo"}[b.dataset.a]);
     await cargar();
   } catch(e) { err.hidden = false; err.textContent = e.message; aviso("No se pudo: " + e.message); b.textContent = textoOriginal; card.querySelectorAll(".b button").forEach(x => x.disabled = false); }
