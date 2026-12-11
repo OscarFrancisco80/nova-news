@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Videos · Sala de revisión</title>
+<title>Videos Nova News</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,7 @@ details{margin-top:10px;font-size:.88rem}
 summary{cursor:pointer;color:var(--soft);font-weight:600}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:8px 0 0}
 dt{color:var(--soft)}dd{margin:0;word-break:break-word}
-.b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.b{display:grid;gap:8px;margin-top:16px}
 .b button{font:inherit;font-weight:700;font-size:.95rem;padding:12px 6px;border-radius:12px;border:1.5px solid;cursor:pointer;background:transparent}
 .ap{background:var(--ok)!important;border-color:var(--ok);color:#fff}
 .na{border-color:var(--no);color:var(--no)}
@@ -63,19 +63,27 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .key input{flex:1;min-width:0;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .key button{font:inherit;font-weight:700;padding:11px 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .err{color:var(--no);font-size:.88rem;margin-top:8px}
-@media (prefers-reduced-motion:no-preference){.v{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.b{grid-template-columns:repeat(2,1fr)}
+@media (min-width:900px){.b{grid-template-columns:repeat(4,1fr)}}
+.pu{background:var(--ink)!important;border-color:var(--ink);color:var(--bg)}
+.pf{display:block;font-size:.85rem;color:var(--soft);margin-top:12px}
+.pf input{font:inherit;margin-left:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.al.ok a{color:var(--ink);font-weight:600}
+#q{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div><h1>Videos</h1><p class="sub" id="sub">Revisa, aprueba o archiva cada video antes de publicarlo.</p></div>
-  <button class="lnk" id="cambiar">Cambiar clave</button>
+  <div><h1>Videos Nova News</h1><p class="sub" id="sub">Revisa, aprueba, publica o archiva cada video.</p></div>
+  <div><a class="lnk" id="arch" target="_blank" rel="noopener">Ver archivo</a> <button class="lnk" id="cambiar">Cambiar clave</button></div>
 </header>
 <section class="key" id="key" hidden>
   <p>Pega tu token de GitHub (Contents: Read and write en nova-news). Se guarda solo en este aparato.</p>
   <div><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button id="save">Guardar</button></div>
 </section>
+<input id="q" type="search" placeholder="Buscar por título o tema…" aria-label="Buscar">
 <nav id="tabs"></nav>
 <div id="list"><p class="msg">Cargando videos…</p></div>
 </main>
@@ -95,6 +103,15 @@ let videos = [], filtro = "Pendiente", metas = {};
 
 const base = n => (n||"").replace(/^(Borrador|Aprobado|No aprobado|Archivado):\s*/,"");
 const estado = r => /^No aprobado:/.test(r.name) ? "No aprobado" : !r.prerelease ? "Aprobado" : "Pendiente";
+const ytId = r => (/YOUTUBE_ID:([\w-]+)/.exec(r.body||"")||[])[1];
+const ytSol = r => /NOVA_PUBLICAR/.test(r.body||"");
+const ytTxt = r => { const m = /NOVA-YOUTUBE-INICIO -->([\s\S]*?)<!-- NOVA-YOUTUBE-FIN/.exec(r.body||""); return m ? m[1].replace(/<!--[\s\S]*?-->/g,"").replace(/\*\*/g,"").trim() : ""; };
+const ytHtml = r => {
+  const t = ytTxt(r), id = ytId(r);
+  if (t) return `<p class="al ${id && /✅/.test(t) ? "ok" : ""}">${esc(t).replace(/(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+)/,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,"<br>")}</p>`;
+  if (ytSol(r)) { const f = /"fecha":"([^"]+)"/.exec(r.body||""); return `<p class="al ok">Publicación solicitada${f ? ` para el ${fecha(f[1])}` : ""}. Se sube en unos minutos.</p>`; }
+  return "";
+};
 const asset = (r,n) => (r.assets||[]).find(a => a.name === n);
 const fecha = d => { const x = new Date(d); return isNaN(x) ? esc(d) : x.toLocaleString("es-CL",{dateStyle:"medium",timeStyle:"short"}); };
 
@@ -114,7 +131,7 @@ async function cargarMeta(r) {
   try {
     const res = PROXY ? await fetch(via(a.browser_download_url)) : await gh(`${API}/assets/${a.id}`, {headers:{Accept:"application/octet-stream"}});
     if (!res.ok) throw 0;
-    metas[r.id] = await res.json(); render();
+    metas[r.id] = await res.json(); render(); guardarCache();
   }
   catch(e) { metas[r.id] = {}; }
 }
@@ -138,7 +155,7 @@ function tarjeta(r) {
   const fuentes = [].concat(m.fuentes || []);
   const tags = [].concat(m.hashtags || m.etiquetas || []);
   const aprob = /APROBADO el ([^.]+)/.exec(r.body||"");
-  const extra = Object.entries(m).filter(([k]) => !CONOCIDOS.includes(k));
+  const extra = Object.entries(m);
   return `<article class="v" data-id="${r.id}" data-t="${esc(m.titulo || base(r.name))}">
     <div class="pl">${por ? `<img src="${via(por.browser_download_url)}" alt="Portada del video" loading="lazy">` : ""}
       ${mp4 ? `<button class="play" data-u="${mp4.browser_download_url}"><span>Reproducir</span></button>` : ""}</div>
@@ -153,35 +170,45 @@ function tarjeta(r) {
       ${m.aviso_licencia ? `<p class="al">${esc(m.aviso_licencia)}</p>` : ""}
       ${aprob ? `<p class="meta">Aprobado el ${esc(aprob[1])}</p>` : ""}
       <details><summary>Todos los datos</summary><dl>
-        <dt>Versión</dt><dd>${esc(r.tag_name)}</dd>
+        <dt>Versión</dt><dd>${esc(r.tag_name)}</dd><dt>Estado</dt><dd>${st}</dd><dt>Creado</dt><dd>${fecha(r.created_at)}</dd>
         ${extra.map(([k,v]) => `<dt>${esc(k.replace(/_/g," "))}</dt><dd>${esc(valor(v))}</dd>`).join("")}
         ${(r.assets||[]).map(a => `<dt>Archivo</dt><dd><a href="${a.browser_download_url}" target="_blank" rel="noopener">${esc(a.name)}</a></dd>`).join("")}
       </dl></details>
+      ${ytHtml(r)}
+      ${st==="Aprobado" && !ytId(r) && !ytSol(r) ? `<label class="pf">Programar (opcional)<input type="datetime-local"></label>` : ""}
       <div class="b">
         <button class="ap" data-a="ap" data-n="${noApto?1:0}" ${st==="Aprobado"?"disabled":""}>Aprobar</button>
         <button class="na" data-a="na" ${st==="No aprobado"?"disabled":""}>No aprobar</button>
-        <button class="ar" data-a="ar">Archivar</button>
+        <button class="pu" data-a="pu" data-n="1" ${st!=="Aprobado"||ytId(r)||ytSol(r)?"disabled":""}>${ytId(r)?"Publicado":ytSol(r)?"En cola":"Publicar"}</button>
+        <button class="ar" data-a="ar" data-n="1">Archivar</button>
       </div>
       <p class="err" hidden></p>
     </div></article>`;
 }
 
-function render() {
-  const cuenta = s => videos.filter(r => s === "Todos" || estado(r) === s).length;
-  $("tabs").innerHTML = ["Pendiente","Aprobado","No aprobado","Todos"].map(s =>
-    `<button data-f="${s}" aria-pressed="${s===filtro}">${s==="Pendiente"?"Pendientes":s==="Aprobado"?"Aprobados":s==="No aprobado"?"No aprobados":"Todos"}<b>${cuenta(s)}</b></button>`).join("");
-  const lista = videos.filter(r => filtro === "Todos" || estado(r) === filtro);
-  $("list").innerHTML = lista.length ? lista.map(tarjeta).join("") :
-    `<p class="msg">${filtro === "Pendiente" ? "No hay videos pendientes. Produce uno nuevo desde Acciones." : "No hay videos en esta sección."}</p>`;
+let ultimo = "", ultimoTabs = "", q = "";
+const coincide = (r,s) => s === "Todos" || (s === "Publicado" ? !!ytId(r) : estado(r) === s);
+function render(forzar) {
+  const cuenta = s => videos.filter(r => coincide(r,s)).length;
+  const nombres = {Pendiente:"Pendientes",Aprobado:"Aprobados","No aprobado":"No aprobados",Publicado:"Publicados",Todos:"Todos"};
+  const tabs = Object.keys(nombres).map(s => `<button data-f="${s}" aria-pressed="${s===filtro}">${nombres[s]}<b>${cuenta(s)}</b></button>`).join("");
+  if (tabs !== ultimoTabs) { $("tabs").innerHTML = tabs; ultimoTabs = tabs; }
+  const lista = videos.filter(r => coincide(r,filtro) && (!q || `${(metas[r.id]||{}).titulo || base(r.name)} ${(metas[r.id]||{}).tema || ""}`.toLowerCase().includes(q)));
+  const html = lista.length ? lista.map(tarjeta).join("") :
+    `<p class="msg">${filtro === "Pendiente" && !q ? "No hay videos pendientes. Produce uno nuevo desde Acciones." : "No hay videos en esta sección."}</p>`;
+  if (html === ultimo) return;                                   // nada cambió: no se toca la pantalla
+  if (!forzar && $("list").querySelector("video")) return;       // no cortar un video que se está viendo
+  $("list").innerHTML = html; ultimo = html;
 }
+function guardarCache() { try { localStorage.setItem("nova_cache", JSON.stringify({videos, metas})); } catch(e){} }
 
 async function cargar() {
   if (!OWNER) { $("list").innerHTML = '<p class="msg">Escribe tu usuario de GitHub en USUARIO_MANUAL, dentro del archivo.</p>'; return; }
   if (!token) { $("key").hidden = false; $("list").innerHTML = '<p class="msg">Pega tu clave para ver los videos.</p>'; return; }
   try {
     videos = (await (await gh(`${API}?per_page=100`)).json()).filter(r => !r.draft);
-    $("sub").textContent = `${videos.length} videos en revisión y archivo de NOVA NEWS.`;
-    render();
+    $("sub").textContent = `${videos.length} videos en el muro de Nova News.`;
+    render(true); guardarCache();
   } catch(e) { $("list").innerHTML = `<p class="msg">${esc(e.message)}</p>`; $("key").hidden = false; }
 }
 
@@ -198,14 +225,23 @@ $("list").addEventListener("click", async ev => {
   }
   const card = b.closest(".v"), id = card.dataset.id, t = card.dataset.t, err = card.querySelector(".err");
   if (b.dataset.n === "1") { b.dataset.n = "0"; b.textContent = "Confirmar"; return; }
-  const cambio = {ap:{prerelease:false,make_latest:"true",name:`Aprobado: ${t}`}, na:{prerelease:true,name:`No aprobado: ${t}`}, ar:{draft:true,name:`Archivado: ${t}`}}[b.dataset.a];
+  const mapa = {ap:{prerelease:false,make_latest:"true",name:`Aprobado: ${t}`}, na:{prerelease:true,name:`No aprobado: ${t}`}, ar:{draft:true,name:`Archivado: ${t}`}}; let cambio = mapa[b.dataset.a];
   card.querySelectorAll(".b button").forEach(x => x.disabled = true);
   try {
+    if (b.dataset.a === "pu") {   // pide publicar: se deja una marca en las notas (con fecha si se programó)
+      const f = card.querySelector(".pf input"), fresh = await (await gh(`${API}/${id}`)).json();
+      const marca = `<!-- NOVA_PUBLICAR ${JSON.stringify(f && f.value ? {fecha: new Date(f.value).toISOString()} : {})} -->`;
+      cambio = {body: (fresh.body || "").replace(/<!--\s*NOVA_PUBLICAR[\s\S]*?-->/, "").trimEnd() + "\n\n" + marca};
+    }
     await gh(`${API}/${id}`, {method:"PATCH", body:JSON.stringify(cambio)});
     await cargar();
   } catch(e) { err.hidden = false; err.textContent = e.message; card.querySelectorAll(".b button").forEach(x => x.disabled = false); }
 });
 
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(true); });
+const REPO_ARCHIVO = "nova-news-archivo";
+$("arch").href = `https://github.com/${OWNER}/${REPO_ARCHIVO}/releases`;
+try { const c = JSON.parse(localStorage.getItem("nova_cache") || "null"); if (c && token) { videos = c.videos || []; metas = c.metas || {}; render(true); } } catch(e){}
 $("save").onclick = () => { token = $("tok").value.trim(); try { localStorage.setItem("nova_gh_token", token); } catch(e){} $("key").hidden = true; cargar(); };
 $("cambiar").onclick = () => { $("key").hidden = !$("key").hidden; };
 cargar();
