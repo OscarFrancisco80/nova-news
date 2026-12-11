@@ -35,6 +35,7 @@ ZONA = ZoneInfo("America/Santiago")
 REGISTRO = "publicaciones/registro.json"
 ARCHIVOS_DATOS = ("youtube.json", "metadata.json")
 MARCAS_EXCLUIR = ("[RECHAZADO]", "[NO APROBADO]", "[ARCHIVADO]", "[BORRADOR]", "[PENDIENTE]")
+PREFIJOS_EXCLUIR = ("borrador", "rechazado", "archivado", "pendiente", "no-aprobado", "no aprobado")
 PRIVACIDADES = ("public", "unlisted", "private")
 INI, FIN = "<!-- NOVA-YOUTUBE-INICIO -->", "<!-- NOVA-YOUTUBE-FIN -->"
 ACTIVO = os.environ.get("PUBLICACION_ACTIVA", "").strip().lower() == "si"
@@ -64,7 +65,13 @@ def es_aprobado(rel):
     if rel.get("draft") or rel.get("prerelease"):
         return False
     texto = " ".join([rel.get("name") or "", rel.get("tag_name") or "", rel.get("body") or ""]).upper()
-    return not any(m in texto for m in MARCAS_EXCLUIR)
+    if any(m in texto for m in MARCAS_EXCLUIR):
+        return False
+    # Versiones cuyo nombre o etiqueta empieza con estas palabras nunca son aprobadas
+    for campo in (rel.get("tag_name") or "", rel.get("name") or ""):
+        if campo.strip().lower().startswith(PREFIJOS_EXCLUIR):
+            return False
+    return True
 
 
 def asset(rel, nombre=None, extension=None):
