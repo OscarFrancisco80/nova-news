@@ -1,12 +1,12 @@
 name: Publicar en YouTube
 
-# Se ejecuta cuando una Versión pasa a normal (aprobada), cuando se edita,
-# cada 15 minutos (para respetar fechas programadas) y a mano.
+# Se ejecuta cada 5 minutos (publica lo pedido y respeta fechas programadas),
+# a mano y cuando la página Videos pulsa «Publicar» (si su clave tiene permiso de Actions).
+# No usa el evento "release": GitHub lo ejecuta con el código de la etiqueta del video
+# (una versión antigua del repositorio) y por eso no encontraba este script.
 on:
-  release:
-    types: [released, edited]
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
