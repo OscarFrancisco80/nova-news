@@ -281,8 +281,8 @@ def registrar_error(reg, rel, msg):
     tag = rel["tag_name"]
     previo = reg.get(tag, {})
     resumen.append(f"| {tag} | ❌ {msg} |")
-    if not ACTIVO or previo.get("ultimo_error") == msg:
-        return  # en prueba no se toca nada; y no se repite el mismo aviso
+    if previo.get("ultimo_error") == msg:
+        return  # no se repite el mismo aviso (también en modo prueba: alguien pulsó Publicar)
     reg[tag] = {**previo, "estado": "error", "ultimo_error": msg, "fecha": AHORA.isoformat()}
     try:
         anotar_en_release(rel, f"**YouTube:** ❌ no publicado — {msg}")
@@ -321,6 +321,13 @@ def main():
                     continue
                 if not ACTIVO:
                     resumen.append(f"| {tag} | ✅ listo para publicar: {meta['titulo']} |")
+                    nota = ("**YouTube:** 🧪 Modo prueba: los datos están correctos, pero la publicación está apagada "
+                            "(variable PUBLICACION_YOUTUBE_ACTIVA = no). No se subió nada.")
+                    if nota not in (rel.get("body") or ""):
+                        try:
+                            anotar_en_release(rel, nota)
+                        except requests.RequestException:
+                            pass
                     continue
                 if yt is None:
                     yt = cliente_youtube()
