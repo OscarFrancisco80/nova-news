@@ -343,8 +343,9 @@ def main():
             except Exception as e:  # conexión, credenciales, descarga…
                 hubo_error = True
                 if "invalid_grant" in str(e):
-                    registrar_error(reg, rel, "el acceso a YouTube caducó (modo prueba de Google, dura 7 días): "
-                                              "genera un Refresh token nuevo y actualiza el secreto YT_REFRESH_TOKEN")
+                    registrar_error(reg, rel, "Google rechazó el acceso a YouTube (invalid_grant): el Refresh token caducó "
+                                              "(en modo prueba dura 7 días), está mal copiado o no corresponde al ID de cliente y "
+                                              "la clave guardados. Genera uno nuevo y revisa YT_CLIENT_ID, YT_CLIENT_SECRET y YT_REFRESH_TOKEN")
                 else:
                     registrar_error(reg, rel, f"error de conexión o configuración: {e}")
                 continue
