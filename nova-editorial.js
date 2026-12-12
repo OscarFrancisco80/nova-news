@@ -7,6 +7,11 @@
   function analizar(j,e){
     var gu=j.guion||{}, esc=gu.escenas||[], al=j.alertas||{}, mt=j.material||{};
     var its=(e.enlaces||[]).slice().sort(function(a,b){return new Date(a.publicada)-new Date(b.publicada)});
+    var ficha=function(f){
+      var d=(mt.detalle||[]).filter(function(x){return x.fuente===f&&x.meta})[0];if(!d)return "";
+      var m=d.meta;
+      return "\n  Bajada: "+(m.bajada||"no disponible")+"\n  Autor: "+(m.autor||"no disponible")+"\n  Fecha: "+(m.fecha||"no disponible")+"\n  Subtítulos: "+((m.subtitulos||[]).join(" | ")||"no disponibles")+(d.cortado?"\n  ⚠ Lectura parcial: el artículo superó el límite.":"");
+    };
     var material=its.map(function(i){return i.titulo+" "+(i.resumen||"")}).join(" ");
     var voz=esc.map(function(s){return s.voz||""}).join(" ");
     var cifras=[], citas=[];
@@ -43,16 +48,17 @@
     if(!(e.oficiales||[]).length)pend.push("• No hay documento oficial asociado.");
     if(!mt.con_texto)pend.push("• No se leyó el texto íntegro de ninguna fuente: solo titulares y resúmenes.");
     if(porConfirmar.length)pend.push("• Cifras que no aparecen en titulares ni resúmenes (confirmar en el artículo): "+porConfirmar.join(", "));
+    if(j.reescrito)pend.push("• El guion se reescribió una vez para corregir datos sin respaldo. Revísalo de nuevo.");
     if(gu.pendiente)pend.push("• "+gu.pendiente);
     var veredicto=criticos.length?"NO APROBAR: hay errores críticos.":total>=85?"Alcanza la meta de 85. Igual requiere revisión humana.":"Bajo la meta de 85.";
     var secciones=[
-      ["Fuente original",lista(its.map(function(i){return "• "+i.fuente+" · "+i.publicada+"\n  "+i.titulo+"\n  "+i.enlace}),"Sin fuentes")],
+      ["Fuente original",lista(its.map(function(i){return "• "+i.fuente+" · "+i.publicada+"\n  "+i.titulo+"\n  "+i.enlace+ficha(i.fuente)}),"Sin fuentes")],
       ["Informe periodístico",j.ficha_hechos||"El vigía no entregó ficha de hechos."],
       ["Antecedentes y contexto (investigación complementaria)",lista((j.antecedentes||[]).map(function(w){return "• Wikipedia: "+w.titulo+" "+w.url}),"No disponible.")],
       ["Datos y cifras (de titulares y resúmenes)",lista(cifras,"No hay cifras.")],
       ["Declaraciones (de titulares y resúmenes)",lista(citas,"No hay citas textuales.")],
       ["Verificación y preguntas pendientes",lista(criticos.map(function(c){return "⛔ "+c}).concat(pend),"Sin alertas automáticas.")],
-      ["Noticia redactada",""],
+      ["Noticia redactada",(j.noticia||"")+(j.noticia_alertas&&[].concat(j.noticia_alertas.cifras,j.noticia_alertas.nombres,j.noticia_alertas.citas).length?"\n\n⚠ CONFIRMAR: "+[].concat(j.noticia_alertas.cifras,j.noticia_alertas.nombres,j.noticia_alertas.citas).join(", "):"")],
       ["Dirección audiovisual",lista(esc.map(function(s){return "ESCENA "+s.n+" ("+(s.tiempo||"—")+")\n  Locución: "+s.voz+"\n  Pantalla: "+(s.pantalla||"FALTA")+"\n  Visual: "+(s.visual||"FALTA")}),"Sin escenas.")],
       ["Evaluación editorial",total+"/100. "+veredicto+"\n"+puntos.map(function(p){return "• "+p[0]+": "+p[1]+"/"+p[2]}).join("\n")+"\nEs un control de forma y coherencia: no certifica que los hechos sean verdaderos."]
     ];
@@ -69,7 +75,7 @@
       var d=nodo("details","",caja);nodo("summary",s[0],d);
       var t=nodo("textarea","",d);t.rows=8;t.style.width="100%";
       t.value=ed[s[0]]!==undefined?ed[s[0]]:s[1];
-      if(s[0]==="Noticia redactada")t.placeholder="Pendiente: el generador actual aún no redacta la noticia. Puedes escribirla aquí.";
+      if(s[0]==="Noticia redactada")t.placeholder="Pendiente: no se recibió la noticia. Puedes escribirla aquí.";
       t.addEventListener("input",function(){ed[s[0]]=t.value;try{localStorage.setItem(k,JSON.stringify(ed))}catch(x){}});
     });
     caja.addEventListener("click",function(ev){ev.stopPropagation()});
