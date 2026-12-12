@@ -1,1 +1,12 @@
-{}
+{
+  "borrador-20261209-190026": {
+    "estado": "error",
+    "fecha": "2026-12-12T00:25:43.999710+00:00",
+    "ultimo_error": "el acceso a YouTube caducó (modo prueba de Google, dura 7 días): genera un Refresh token nuevo y actualiza el secreto YT_REFRESH_TOKEN"
+  },
+  "borrador-nuevo-20261208-035046": {
+    "estado": "error",
+    "fecha": "2026-12-12T00:25:43.999710+00:00",
+    "ultimo_error": "el acceso a YouTube caducó (modo prueba de Google, dura 7 días): genera un Refresh token nuevo y actualiza el secreto YT_REFRESH_TOKEN"
+  }
+}
