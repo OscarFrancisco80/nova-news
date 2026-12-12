@@ -1,5 +1,35 @@
 {
-  "actualizado": null,
-  "notas": [],
-  "videos": []
+  "actualizado": "2026-12-12T23:43:06.989Z",
+  "notas": [
+    {
+      "id": "manual-1797118822364",
+      "news_id": "manual-1797118822364",
+      "title": "",
+      "category": "Chile",
+      "summary": "",
+      "body": "",
+      "source": "",
+      "source_url": "",
+      "article_url": "",
+      "status": "borrador",
+      "updated": "2026-12-12"
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-1797118842581",
+      "news_id": "",
+      "title": "",
+      "category": "Actualidad",
+      "youtube_url": "",
+      "thumbnail": "",
+      "duration": "",
+      "summary": "",
+      "source": "",
+      "source_url": "",
+      "article_url": "",
+      "position": 1,
+      "status": "borrador"
+    }
+  ]
 }
