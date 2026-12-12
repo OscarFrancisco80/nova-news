@@ -170,6 +170,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
   </footer>
 </div>
 
+<script src="nova-editorial.js"></script>
 <script>
 (function(){
   "use strict";
@@ -416,6 +417,7 @@ footer h2{font:600 18px/1.2 var(--serif);margin:0 0 8px}
     var ta=el("textarea");ta.readOnly=true;ta.value=full;ta.rows=10;ta.addEventListener("focus",function(){ta.select()});
     dt.appendChild(ta);out.appendChild(dt);
     out.appendChild(el("p","okmsg","Borrador automático con IA gratuita ("+(j.modelo||"")+", unos "+(j.duracion||"")+" s). Quedan "+j.restantes+" borradores hoy. Si el material no alcanza, el guion queda más corto a propósito. Nada se publica sin tu aprobación."));
+    if(window.NovaEditorial)try{NovaEditorial.montar(out,j,e)}catch(x){console.error(x)}
   }
 
   function guionNode(e){
