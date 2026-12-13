@@ -237,43 +237,77 @@ def detalle(e):
         return str(e)
 
 
+
 def publicar(yt, rel, meta, carpeta):
     video = descargar(asset(rel, extension=".mp4"), carpeta)
-    mini = descargar(asset(rel, nombre=meta["miniatura"]), carpeta)
+
     destino = meta.get("privacidad", "public")
     para_ninos = meta["para_ninos"]
+
     cuerpo = {
         "snippet": {
             "title": meta["titulo"].strip(),
             "description": meta["descripcion"].strip(),
             "tags": [t.strip() for t in meta["etiquetas"]],
-            "categoryId": str(meta.get("categoria", "25")),  # 25 = Noticias y política
+            "categoryId": str(meta.get("categoria", "25")),
             "defaultLanguage": "es",
             "defaultAudioLanguage": "es",
         },
-        # Se sube primero como privado: así nunca queda público sin su miniatura.
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": para_ninos},
+        "status": {
+            "privacyStatus": destino,
+            "selfDeclaredMadeForKids": para_ninos,
+        },
     }
+
     pedido = yt.videos().insert(
-        part="snippet,status", body=cuerpo,
-        media_body=MediaFileUpload(video, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),
+        part="snippet,status",
+        body=cuerpo,
+        media_body=MediaFileUpload(
+            video,
+            mimetype="video/mp4",
+            chunksize=8 * 1024 * 1024,
+            resumable=True,
+        ),
     )
+
     respuesta = None
     while respuesta is None:
         _, respuesta = pedido.next_chunk()
+
     vid = respuesta["id"]
 
+    # La miniatura es independiente: su fallo no impide publicar.
     try:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(mini)).execute()
-        if destino != "private":
-            yt.videos().update(part="status", body={
-                "id": vid, "status": {"privacyStatus": destino, "selfDeclaredMadeForKids": para_ninos}}).execute()
-        real = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
-    except HttpError as e:
-        return vid, "incompleto", f"subido como privado, pero falló la miniatura o el cambio de visibilidad: {detalle(e)}"
+        nombre_miniatura = meta.get("miniatura")
+        if nombre_miniatura:
+            ruta_miniatura = descargar(
+                asset(rel, nombre=nombre_miniatura), carpeta
+            )
+            yt.thumbnails().set(
+                videoId=vid,
+                media_body=MediaFileUpload(ruta_miniatura),
+            ).execute()
+    except (HttpError, OSError, KeyError, ValueError) as e:
+        print(f"AVISO: video subido; miniatura no aplicada: {detalle(e)}")
+
+    # Verificar el estado real en YouTube.
+    try:
+        real = yt.videos().list(
+            part="status",
+            id=vid
+        ).execute()["items"][0]["status"]["privacyStatus"]
+    except (HttpError, KeyError, IndexError) as e:
+        return vid, "incompleto", (
+            f"Video subido, pero no se pudo verificar su visibilidad: {detalle(e)}"
+        )
+
     if real != destino:
-        return vid, "restringido", f"YouTube lo dejó como «{real}» en vez de «{destino}» (proyecto de API sin auditar)"
+        return vid, "restringido", (
+            f"YouTube lo dejó como «{real}» en vez de «{destino}»."
+        )
+
     return vid, "publicado", ""
+
 
 
 # ---------- Principal ----------
