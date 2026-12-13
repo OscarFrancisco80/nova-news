@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,8 +14,6 @@
 --tally:#C98A12;--ok:#1E9E5A;
 --no:#D64545;--chip:#E8EEF1;
 color-scheme:light;
-padding-top:env(safe-area-inset-top,0px);
-padding-bottom:env(safe-area-inset-bottom,0px)
 }
 @media(prefers-color-scheme:dark){
 :root{
@@ -29,7 +26,9 @@ color-scheme:dark
 *{box-sizing:border-box}
 body{
 margin:0;background:var(--bg);color:var(--ink);
-font:16px/1.5 Archivo,"Avenir Next","Segoe UI",system-ui,sans-serif
+font:16px/1.5 Archivo,"Avenir Next","Segoe UI",system-ui,sans-serif;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)
 }
 main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
 header{
@@ -194,7 +193,6 @@ font-size:.88rem;margin-bottom:14px
 
 <body>
 <main>
-
 <header>
 <div>
 <h1>Videos Nova News</h1>
@@ -218,10 +216,8 @@ Actions: Read and write. Se guarda solo en este aparato.
 </section>
 
 <input id="q" type="search" placeholder="Buscar por título o tema…" aria-label="Buscar">
-
 <nav id="tabs"></nav>
 <div id="list"><p class="msg">Cargando videos…</p></div>
-
 </main>
 
 <div id="toast" role="status"></div>
@@ -229,14 +225,11 @@ Actions: Read and write. Se guarda solo en este aparato.
 <script>
 "use strict";
 
-/* =====================================================
-   CONFIGURACIÓN NOVA NEWS
-===================================================== */
+/* CONFIGURACIÓN */
 
 const USUARIO_MANUAL = "OscarFrancisco80";
 const REPO = "nova-news";
 const REPO_ARCHIVO = "nova-news-archivo";
-
 const PROXY = "https://nova-video.oscarguajardoflores.workers.dev";
 
 const OWNER = USUARIO_MANUAL ||
@@ -245,33 +238,18 @@ const OWNER = USUARIO_MANUAL ||
     : "");
 
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases`;
+const ARCH_API = `https://api.github.com/repos/${OWNER}/${REPO_ARCHIVO}/releases`;
+const REG_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/publicaciones/registro.json`;
+const WORKFLOW = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/publicar-youtube.yml/dispatches`;
 
-const ARCH_API =
-  `https://api.github.com/repos/${OWNER}/${REPO_ARCHIVO}/releases`;
+const via = u => PROXY ? `${PROXY}/?u=${encodeURIComponent(u)}` : u;
 
-const REG_API =
-  `https://api.github.com/repos/${OWNER}/${REPO}/contents/publicaciones/registro.json`;
-
-const WORKFLOW =
-  `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/publicar-youtube.yml/dispatches`;
-
-const via = u => PROXY
-  ? `${PROXY}/?u=${encodeURIComponent(u)}`
-  : u;
-
-
-/* =====================================================
-   UTILIDADES
-===================================================== */
+/* UTILIDADES */
 
 const $ = id => document.getElementById(id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
 let tt;
@@ -285,15 +263,9 @@ const aviso = t => {
 };
 
 let token = "";
+try { token = localStorage.getItem("nova_gh_token") || ""; } catch(e) {}
 
-try {
-  token = localStorage.getItem("nova_gh_token") || "";
-} catch(e) {}
-
-
-/* =====================================================
-   ESTADO GENERAL
-===================================================== */
+/* ESTADO GENERAL */
 
 let videos = [];
 let filtro = "Pendiente";
@@ -302,163 +274,90 @@ let registro = {};
 let registroOk = false;
 let archOk = true;
 let q = "";
-
 let ultimo = "";
 let ultimoTabs = "";
 
+/* ESTADOS EDITORIALES */
 
-/* =====================================================
-   ESTADOS EDITORIALES
-===================================================== */
-
-const base = n =>
-  (n || "").replace(
-    /^(Borrador|Aprobado|No aprobado|Archivado):\s*/,
-    ""
-  );
+const base = n => (n || "").replace(
+  /^(Borrador|Aprobado|No aprobado|Archivado):\s*/, ""
+);
 
 const estado = r => {
-  if (r._arch || /^Archivado:/.test(r.name || "")) {
-    return "Archivado";
-  }
-
-  if (/^No aprobado:/.test(r.name || "")) {
-    return "No aprobado";
-  }
-
+  if (r._arch || /^Archivado:/.test(r.name || "")) return "Archivado";
+  if (/^No aprobado:/.test(r.name || "")) return "No aprobado";
   return !r.prerelease ? "Aprobado" : "Pendiente";
 };
 
-
-/* =====================================================
-   IDENTIFICACIÓN YOUTUBE
-===================================================== */
+/* IDENTIFICACIÓN YOUTUBE */
 
 const ytId = r =>
   (/YOUTUBE_ID:([\w-]{11})/.exec(r.body || "") || [])[1] || "";
 
-const ytSol = r =>
-  /NOVA_PUBLICAR/.test(r.body || "");
+const ytSol = r => /NOVA_PUBLICAR/.test(r.body || "");
 
 const ytTxt = r => {
   const m = /NOVA-YOUTUBE-INICIO -->([\s\S]*?)<!-- NOVA-YOUTUBE-FIN/.exec(r.body || "");
-
   return m
     ? m[1].replace(/<!--[\s\S]*?-->/g, "").replace(/\*\*/g, "").trim()
     : "";
 };
 
+/* REGISTRO DE PUBLICACIONES */
 
-/* =====================================================
-   REGISTRO DE PUBLICACIONES
-===================================================== */
-
-const registroDe = r =>
-  registro[r.tag_name] || {};
-
-/*
-  CORRECCIÓN:
-  Se valida que el ID tenga exactamente 11 caracteres
-  válidos de YouTube antes de considerarlo una publicación.
-*/
+const registroDe = r => registro[r.tag_name] || {};
 
 const idDeRegistro = r => {
   const p = registroDe(r);
-
-  const id = String(
-    p.video_id || ytId(r) || ""
-  ).trim();
-
+  const id = String(p.video_id || ytId(r) || "").trim();
   return /^[\w-]{11}$/.test(id) ? id : "";
 };
 
 const enlaceDeRegistro = r => {
   const p = registroDe(r);
   const id = idDeRegistro(r);
-
-  return p.enlace ||
-    p.url ||
-    (id
-      ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`
-      : "");
+  return p.enlace || p.url ||
+    (id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}` : "");
 };
 
 const normalizarEstado = r =>
   String(registroDe(r).estado || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[\s-]+/g, "_");
+    .trim().toLowerCase().replace(/[\s-]+/g, "_");
 
 const estadoPublicacion = r => {
   const p = registroDe(r);
   const s = normalizarEstado(r);
   const id = idDeRegistro(r);
 
-  // Un ID válido o estado publicado confirma la publicación.
-  if (s === "publicado" || id) {
-    return "publicado";
-  }
+  if (s === "publicado" || id) return "publicado";
+  if (s === "error" || s === "fallido") return "error";
+  if (s === "revision_manual" || s === "revisión_manual") return "revision_manual";
 
-  if (s === "error" || s === "fallido") {
-    return "error";
-  }
+  if ([
+    "subiendo","recibido","incompleto","procesando","en_proceso"
+  ].includes(s)) return "en_proceso";
 
-  if (
-    s === "revision_manual" ||
-    s === "revisión_manual"
-  ) {
-    return "revision_manual";
-  }
-
-  if (
-    s === "subiendo" ||
-    s === "recibido" ||
-    s === "incompleto" ||
-    s === "procesando" ||
-    s === "en_proceso"
-  ) {
-    return "en_proceso";
-  }
-
-  if (ytSol(r)) {
-    return "en_proceso";
-  }
-
+  if (ytSol(r)) return "en_proceso";
   return "sin_solicitud";
 };
 
-const estaPublicado = r =>
-  estadoPublicacion(r) === "publicado";
+const estaPublicado = r => estadoPublicacion(r) === "publicado";
 
-
-/* =====================================================
-   FECHAS Y ARCHIVOS
-===================================================== */
+/* FECHAS Y ARCHIVOS */
 
 const fecha = d => {
   const x = new Date(d);
-
-  return isNaN(x)
-    ? esc(d)
-    : x.toLocaleString("es-CL", {
-        dateStyle:"medium",
-        timeStyle:"short"
-      });
+  return isNaN(x) ? esc(d) : x.toLocaleString("es-CL", {
+    dateStyle:"medium",timeStyle:"short"
+  });
 };
 
-const asset = (r,n) =>
-  (r.assets || []).find(a => a.name === n);
+const asset = (r,n) => (r.assets || []).find(a => a.name === n);
 
-
-/* =====================================================
-   CONEXIÓN GITHUB
-===================================================== */
+/* CONEXIÓN GITHUB */
 
 async function gh(url, opts = {}) {
-
-  if (!token) {
-    throw new Error("Falta el token de GitHub.");
-  }
+  if (!token) throw new Error("Falta el token de GitHub.");
 
   const r = await fetch(url, {
     ...opts,
@@ -472,9 +371,7 @@ async function gh(url, opts = {}) {
   });
 
   if (!r.ok) {
-
     let detalle = "";
-
     try {
       const j = await r.json();
       detalle = j.message || "";
@@ -490,121 +387,70 @@ async function gh(url, opts = {}) {
             : `GitHub respondió ${r.status}. ${detalle}`
     );
   }
-
   return r;
 }
 
-
-/* =====================================================
-   CARGAR REGISTRO YOUTUBE
-===================================================== */
+/* CARGAR REGISTRO YOUTUBE */
 
 async function cargarRegistro() {
-
   try {
-
     const res = await gh(`${REG_API}?ref=main`);
     const archivo = await res.json();
 
-    if (!archivo.content) {
-      throw new Error("El registro no contiene datos.");
-    }
+    if (!archivo.content) throw new Error("El registro no contiene datos.");
 
-    const binario = atob(
-      archivo.content.replace(/\s/g, "")
-    );
-
-    const bytes = Uint8Array.from(
-      binario,
-      c => c.charCodeAt(0)
-    );
-
-    const contenido =
-      new TextDecoder("utf-8").decode(bytes);
-
+    const binario = atob(archivo.content.replace(/\s/g, ""));
+    const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
+    const contenido = new TextDecoder("utf-8").decode(bytes);
     const datos = JSON.parse(contenido);
 
-    if (
-      !datos ||
-      typeof datos !== "object" ||
-      Array.isArray(datos)
-    ) {
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
       throw new Error("Formato de registro incorrecto.");
     }
 
     registro = datos;
     registroOk = true;
-
     return true;
-
   } catch(e) {
-
     registroOk = false;
-
-    console.warn(
-      "No se pudo leer publicaciones/registro.json:",
-      e
-    );
-
+    console.warn("No se pudo leer publicaciones/registro.json:", e);
     return false;
   }
 }
 
-
-/* =====================================================
-   METADATOS
-===================================================== */
+/* METADATOS */
 
 function metaDeNotas(body) {
-
   const m = /<!--NOVA_META\s*([\s\S]*?)\s*NOVA_META-->/.exec(body || "");
-
-  try {
-    return m ? JSON.parse(m[1]) : null;
-  } catch(e) {
-    return null;
-  }
+  try { return m ? JSON.parse(m[1]) : null; }
+  catch(e) { return null; }
 }
 
-
 async function cargarMeta(r) {
-
   const a = asset(r,"metadata.json");
-
   if (!a) return;
 
   try {
-
     const res = (r._arch || !PROXY)
-      ? await gh(
-          `${r._api || API}/assets/${a.id}`,
-          {headers:{Accept:"application/octet-stream"}}
-        )
+      ? await gh(`${r._api || API}/assets/${a.id}`, {
+          headers:{Accept:"application/octet-stream"}
+        })
       : await fetch(via(a.browser_download_url));
 
-    if (!res.ok) {
-      throw new Error("No se pudo leer metadata.json");
-    }
+    if (!res.ok) throw new Error("No se pudo leer metadata.json");
 
     metas[r.id] = await res.json();
-
     render();
     guardarCache();
-
   } catch(e) {
-
     console.warn("Error leyendo metadatos:",e);
     metas[r.id] = {};
   }
 }
 
-
-/* =====================================================
-   FUENTES
-===================================================== */
+/* FUENTES */
 
 const fuente = f => {
-
   const url = typeof f === "string"
     ? (/^https?:/.test(f) ? f : "")
     : (f.url || f.link || "");
@@ -614,9 +460,8 @@ const fuente = f => {
     : (f.nombre || f.medio || f.titulo || f.name || url);
 
   if (url && nombre === url) {
-    try {
-      nombre = new URL(url).hostname.replace(/^www\./,"");
-    } catch(e) {}
+    try { nombre = new URL(url).hostname.replace(/^www\./,""); }
+    catch(e) {}
   }
 
   return url
@@ -624,99 +469,60 @@ const fuente = f => {
     : `<li>${esc(nombre)}</li>`;
 };
 
-
 const valor = v =>
   Array.isArray(v)
-    ? v.map(x =>
-        typeof x === "object"
-          ? JSON.stringify(x)
-          : x
-      ).join(", ")
+    ? v.map(x => typeof x === "object" ? JSON.stringify(x) : x).join(", ")
     : typeof v === "object" && v
       ? JSON.stringify(v)
       : v;
 
-
-/* =====================================================
-   ESTADO VISUAL DE YOUTUBE
-===================================================== */
+/* ESTADO VISUAL DE YOUTUBE */
 
 const ytHtml = r => {
-
   const p = registroDe(r);
   const s = estadoPublicacion(r);
   const id = idDeRegistro(r);
   const enlace = enlaceDeRegistro(r);
 
   if (s === "publicado") {
-
     return `
       <p class="al ok">
         YouTube: PUBLICADO ✓
-        ${enlace
-          ? `<br><a href="${esc(enlace)}" target="_blank" rel="noopener">Ver video en YouTube</a>`
-          : ""}
+        ${enlace ? `<br><a href="${esc(enlace)}" target="_blank" rel="noopener">Ver video en YouTube</a>` : ""}
         ${id ? `<br>ID: ${esc(id)}` : ""}
         ${p.titulo ? `<br>${esc(p.titulo)}` : ""}
         ${p.nota ? `<br>${esc(p.nota)}` : ""}
-      </p>
-    `;
+      </p>`;
   }
 
   if (s === "error") {
-
-    return `
-      <p class="al">
-        YouTube: ERROR DE PUBLICACIÓN.
-        <br>${esc(p.ultimo_error || p.error || "Error sin detalle disponible.")}
-      </p>
-    `;
+    return `<p class="al">YouTube: ERROR DE PUBLICACIÓN.<br>${esc(p.ultimo_error || p.error || "Error sin detalle disponible.")}</p>`;
   }
 
   if (s === "revision_manual") {
-
-    return `
-      <p class="al">
-        YouTube: REVISIÓN MANUAL.
-        <br>${esc(p.ultimo_error || "No se puede confirmar el resultado de la subida.")}
-      </p>
-    `;
+    return `<p class="al">YouTube: REVISIÓN MANUAL.<br>${esc(p.ultimo_error || "No se puede confirmar el resultado de la subida.")}</p>`;
   }
 
   if (s === "en_proceso") {
-
-    return `
-      <p class="al">
-        YouTube: EN PROCESO.
-        <br>${esc(p.nota || "Solicitud registrada. Esperando confirmación de YouTube.")}
-      </p>
-    `;
+    return `<p class="al">YouTube: EN PROCESO.<br>${esc(p.nota || "Solicitud registrada. Esperando confirmación de YouTube.")}</p>`;
   }
 
   const t = ytTxt(r);
-
   if (t) {
-
     const seguro = esc(t)
       .replace(
         /(https:\/\/www\.youtube\.com\/watch\?v=[\w-]+)/g,
         '<a href="$1" target="_blank" rel="noopener">Ver video en YouTube</a>'
       )
       .replace(/\n/g,"<br>");
-
     return `<p class="al">${seguro}</p>`;
   }
-
   return "";
 };
 
-
-/* =====================================================
-   TARJETAS DE VIDEOS
-===================================================== */
+/* TARJETAS DE VIDEOS */
 
 function tarjeta(r) {
-
   const notaMeta = metaDeNotas(r.body);
   const m = metas[r.id] || notaMeta || {};
 
@@ -726,31 +532,29 @@ function tarjeta(r) {
   }
 
   const st = estado(r);
-
   const mp4 = asset(r,"video.mp4");
   const por = asset(r,"portada.jpg");
-
   const noApto = /NO apto/.test(r.body || "");
   const apto = /apto para revisión/.test(r.body || "");
-
   const tema = m.tema || m.categoria || m.seccion || "";
   const dur = m.duracion || m.duracion_segundos;
-
   const fuentes = [].concat(m.fuentes || []);
   const tags = [].concat(m.hashtags || m.etiquetas || []);
-
   const aprob = /APROBADO el ([^.]+)/.exec(r.body || "");
-
   const extra = Object.entries(m);
 
   const pub = estadoPublicacion(r);
   const publicado = pub === "publicado";
   const solicitud = ytSol(r);
 
+  /*
+   * CORRECCIÓN:
+   * Se permite reintentar una solicitud que quedó en proceso.
+   * La publicación confirmada y la revisión manual siguen bloqueadas.
+   */
   const puedePublicar =
     st === "Aprobado" &&
     !publicado &&
-    pub !== "en_proceso" &&
     pub !== "revision_manual";
 
   const estadoYt = {
@@ -762,53 +566,27 @@ function tarjeta(r) {
   }[pub];
 
   return `
-  <article class="v"
-    data-id="${r.id}"
-    data-t="${esc(m.titulo || base(r.name))}">
-
+  <article class="v" data-id="${r.id}" data-t="${esc(m.titulo || base(r.name))}">
     <div class="pl">
-
-      ${por
-        ? `<img src="${via(por.browser_download_url)}" alt="Portada del video" loading="lazy">`
-        : ""}
-
-      ${mp4
-        ? `<button class="play" data-u="${esc(mp4.browser_download_url)}"><span>Reproducir</span></button>`
-        : ""}
+      ${por ? `<img src="${via(por.browser_download_url)}" alt="Portada del video" loading="lazy">` : ""}
+      ${mp4 ? `<button class="play" data-u="${esc(mp4.browser_download_url)}"><span>Reproducir</span></button>` : ""}
     </div>
 
     <div>
-
       <span class="st s-${st.split(" ")[0]}">${st}</span>
-
       ${tema ? `<span class="tema">${esc(tema)}</span>` : ""}
-
       <h2>${esc(m.titulo || base(r.name))}</h2>
 
       <div class="meta">
-
         <span>${fecha(m.fecha || r.created_at)}</span>
-
-        ${dur
-          ? `<span>${esc(dur)}${/^\d+(\.\d+)?$/.test(dur) ? " s" : ""}</span>`
-          : ""}
-
+        ${dur ? `<span>${esc(dur)}${/^\d+(\.\d+)?$/.test(dur) ? " s" : ""}</span>` : ""}
         ${m.estilo ? `<span>Estilo ${esc(m.estilo)}</span>` : ""}
         ${m.voz ? `<span>Voz ${esc(m.voz)}</span>` : ""}
-
       </div>
 
-      ${m.descripcion || m.resumen
-        ? `<p class="desc">${esc(m.descripcion || m.resumen)}</p>`
-        : ""}
-
-      ${tags.length
-        ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>`
-        : ""}
-
-      ${fuentes.length
-        ? `<h3>Fuentes</h3><ul class="fu">${fuentes.map(fuente).join("")}</ul>`
-        : ""}
+      ${m.descripcion || m.resumen ? `<p class="desc">${esc(m.descripcion || m.resumen)}</p>` : ""}
+      ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      ${fuentes.length ? `<h3>Fuentes</h3><ul class="fu">${fuentes.map(fuente).join("")}</ul>` : ""}
 
       ${noApto
         ? `<p class="al">No pasó la validación técnica. Revisa validacion.json antes de aprobar.</p>`
@@ -816,34 +594,17 @@ function tarjeta(r) {
           ? `<p class="al ok">Validación técnica correcta.</p>`
           : ""}
 
-      ${m.aviso_licencia
-        ? `<p class="al">${esc(m.aviso_licencia)}</p>`
-        : ""}
-
-      ${aprob
-        ? `<p class="meta">Aprobado el ${esc(aprob[1])}</p>`
-        : ""}
+      ${m.aviso_licencia ? `<p class="al">${esc(m.aviso_licencia)}</p>` : ""}
+      ${aprob ? `<p class="meta">Aprobado el ${esc(aprob[1])}</p>` : ""}
 
       <details>
-
         <summary>Todos los datos</summary>
-
         <dl>
-
-          <dt>Versión</dt>
-          <dd>${esc(r.tag_name)}</dd>
-
-          <dt>Estado editorial</dt>
-          <dd>${st}</dd>
-
-          <dt>Estado YouTube</dt>
-          <dd>${estadoYt}</dd>
-
-          <dt>ID YouTube</dt>
-          <dd>${esc(idDeRegistro(r) || "Todavía no disponible")}</dd>
-
-          <dt>Creado</dt>
-          <dd>${fecha(r.created_at)}</dd>
+          <dt>Versión</dt><dd>${esc(r.tag_name)}</dd>
+          <dt>Estado editorial</dt><dd>${st}</dd>
+          <dt>Estado YouTube</dt><dd>${estadoYt}</dd>
+          <dt>ID YouTube</dt><dd>${esc(idDeRegistro(r) || "Todavía no disponible")}</dd>
+          <dt>Creado</dt><dd>${fecha(r.created_at)}</dd>
 
           ${extra.map(([k,v]) => `
             <dt>${esc(k.replace(/_/g," "))}</dt>
@@ -852,139 +613,66 @@ function tarjeta(r) {
 
           ${(r.assets || []).map(a => `
             <dt>Archivo</dt>
-            <dd>
-              <a href="${esc(a.browser_download_url)}"
-                 target="_blank" rel="noopener">
-                ${esc(a.name)}
-              </a>
-            </dd>
+            <dd><a href="${esc(a.browser_download_url)}" target="_blank" rel="noopener">${esc(a.name)}</a></dd>
           `).join("")}
-
         </dl>
-
       </details>
 
       ${ytHtml(r)}
 
       ${st === "Aprobado" && puedePublicar && !solicitud
-        ? `
-          <label class="pf">
-            Programar (opcional)
-            <input type="datetime-local">
-          </label>
-        `
+        ? `<label class="pf">Programar (opcional)<input type="datetime-local"></label>`
         : ""}
 
       ${r._arch
         ? `<p class="meta">Guardado en el archivo (repositorio ${REPO_ARCHIVO}).</p>`
         : `
           <div class="b">
+            <button class="ap" data-a="ap" data-n="${noApto ? 1 : 0}"
+              ${st === "Aprobado" || st === "Archivado" ? "disabled" : ""}>Aprobar</button>
 
-            <button class="ap"
-              data-a="ap"
-              data-n="${noApto ? 1 : 0}"
-              ${st === "Aprobado" || st === "Archivado" ? "disabled" : ""}>
-              Aprobar
-            </button>
+            <button class="na" data-a="na"
+              ${st === "No aprobado" || st === "Archivado" ? "disabled" : ""}>No aprobar</button>
 
-            <button class="na"
-              data-a="na"
-              ${st === "No aprobado" || st === "Archivado" ? "disabled" : ""}>
-              No aprobar
-            </button>
-
-            <button class="pe"
-              data-a="pe"
-              ${st === "Pendiente" ? "disabled" : ""}>
-              A pendientes
-            </button>
+            <button class="pe" data-a="pe"
+              ${st === "Pendiente" ? "disabled" : ""}>A pendientes</button>
 
             ${puedePublicar
               ? solicitud
-                ? `
-                  <button class="pu" data-a="re">
-                    Reintentar envío
-                  </button>
-                `
-                : `
-                  <button class="pu" data-a="pu"
-                    ${!mp4 ? "disabled" : ""}>
-                    Publicar
-                  </button>
-                `
-              : `
-                <button class="pu" disabled>
-                  ${publicado
-                    ? "Publicado ✓"
-                    : pub === "en_proceso"
-                      ? "En proceso…"
-                      : pub === "revision_manual"
-                        ? "Revisión manual"
-                        : "Publicar"}
-                </button>
-              `
+                ? `<button class="pu" data-a="re">Reintentar envío</button>`
+                : `<button class="pu" data-a="pu" ${!mp4 ? "disabled" : ""}>Publicar</button>`
+              : `<button class="pu" disabled>
+                  ${publicado ? "Publicado ✓" : pub === "en_proceso" ? "En proceso…" : pub === "revision_manual" ? "Revisión manual" : "Publicar"}
+                </button>`
             }
 
-            <button class="ar"
-              data-a="ar"
-              ${st === "Archivado" ? "disabled" : ""}>
-              Archivar
-            </button>
-
+            <button class="ar" data-a="ar" ${st === "Archivado" ? "disabled" : ""}>Archivar</button>
           </div>
         `
       }
 
       <p class="err" hidden></p>
-
     </div>
-  </article>
-  `;
+  </article>`;
 }
 
-
-/* =====================================================
-   FILTROS
-===================================================== */
+/* FILTROS */
 
 const coincide = (r,s) => {
-
   const editorial = estado(r);
   const pub = estadoPublicacion(r);
 
-  if (s === "Todos") {
-    return editorial !== "Archivado";
-  }
-
-  if (s === "Publicado") {
-    return pub === "publicado" && editorial !== "Archivado";
-  }
-
-  if (s === "En proceso") {
-    return pub === "en_proceso" && editorial !== "Archivado";
-  }
-
-  if (s === "Errores") {
-    return (
-      (pub === "error" || pub === "revision_manual") &&
-      editorial !== "Archivado"
-    );
-  }
-
-  if (s === "Archivado") {
-    return editorial === "Archivado";
-  }
-
+  if (s === "Todos") return editorial !== "Archivado";
+  if (s === "Publicado") return pub === "publicado" && editorial !== "Archivado";
+  if (s === "En proceso") return pub === "en_proceso" && editorial !== "Archivado";
+  if (s === "Errores") return (pub === "error" || pub === "revision_manual") && editorial !== "Archivado";
+  if (s === "Archivado") return editorial === "Archivado";
   return editorial === s;
 };
 
-
-/* =====================================================
-   RENDERIZADO
-===================================================== */
+/* RENDERIZADO */
 
 function render(forzar = false) {
-
   const nombres = {
     Pendiente:"Pendientes",
     Aprobado:"Aprobados",
@@ -996,13 +684,11 @@ function render(forzar = false) {
     Todos:"Todos"
   };
 
-  const cuenta = s =>
-    videos.filter(r => coincide(r,s)).length;
+  const cuenta = s => videos.filter(r => coincide(r,s)).length;
 
   const tabs = Object.keys(nombres).map(s => `
     <button data-f="${s}" aria-pressed="${s === filtro}">
-      ${nombres[s]}
-      <b>${cuenta(s)}</b>
+      ${nombres[s]} <b>${cuenta(s)}</b>
     </button>
   `).join("");
 
@@ -1015,22 +701,18 @@ function render(forzar = false) {
     coincide(r,filtro) &&
     (
       !q ||
-      `${(metas[r.id] || {}).titulo || base(r.name)}
-       ${(metas[r.id] || {}).tema || ""}`
-        .toLowerCase()
-        .includes(q)
+      `${(metas[r.id] || {}).titulo || base(r.name)} ${(metas[r.id] || {}).tema || ""}`
+        .toLowerCase().includes(q)
     )
   );
 
   const html = `
-
-    ${!registroOk
-      ? `<div class="aviso-registro">
-          No se pudo confirmar la lectura de publicaciones/registro.json.
-          Los estados de YouTube podrían estar incompletos.
-          Revisa el acceso al repositorio.
-        </div>`
-      : ""}
+    ${!registroOk ? `
+      <div class="aviso-registro">
+        No se pudo confirmar la lectura de publicaciones/registro.json.
+        Los estados de YouTube podrían estar incompletos.
+        Revisa el acceso al repositorio.
+      </div>` : ""}
 
     ${lista.length
       ? lista.map(tarjeta).join("")
@@ -1051,76 +733,47 @@ function render(forzar = false) {
   `;
 
   if (html === ultimo && !forzar) return;
-
   if (!forzar && $("list").querySelector("video")) return;
 
   $("list").innerHTML = html;
   ultimo = html;
 }
 
-
-/* =====================================================
-   CACHE LOCAL
-===================================================== */
+/* CACHE LOCAL */
 
 function guardarCache() {
-
   try {
-    localStorage.setItem(
-      "nova_cache",
-      JSON.stringify({videos,metas})
-    );
+    localStorage.setItem("nova_cache", JSON.stringify({videos,metas}));
   } catch(e) {}
 }
 
-
-/* =====================================================
-   CARGA GENERAL
-===================================================== */
+/* CARGA GENERAL */
 
 async function cargar(auto = false) {
-
   if (!OWNER) {
-    $("list").innerHTML =
-      '<p class="msg">No está configurado el usuario de GitHub.</p>';
+    $("list").innerHTML = '<p class="msg">No está configurado el usuario de GitHub.</p>';
     return;
   }
 
   if (!token) {
     $("key").hidden = false;
-    $("list").innerHTML =
-      '<p class="msg">Pega tu clave de GitHub para ver los videos.</p>';
+    $("list").innerHTML = '<p class="msg">Pega tu clave de GitHub para ver los videos.</p>';
     return;
   }
 
   try {
-
-    const lista = await (
-      await gh(`${API}?per_page=100`)
-    ).json();
+    const lista = await (await gh(`${API}?per_page=100`)).json();
 
     await cargarRegistro();
 
     let arch = [];
 
     try {
-
-      arch = (
-        await (
-          await gh(`${ARCH_API}?per_page=100`)
-        ).json()
-      )
-      .filter(r => !r.draft)
-      .map(r => ({
-        ...r,
-        _arch:true,
-        _api:ARCH_API
-      }));
-
+      arch = (await (await gh(`${ARCH_API}?per_page=100`)).json())
+        .filter(r => !r.draft)
+        .map(r => ({...r,_arch:true,_api:ARCH_API}));
       archOk = true;
-
     } catch(e) {
-
       archOk = false;
       console.warn("Error leyendo archivo:",e);
     }
@@ -1135,75 +788,48 @@ async function cargar(auto = false) {
 
     ultimo = "";
     ultimoTabs = "";
-
     render(true);
     guardarCache();
 
   } catch(e) {
-
     console.error("Error cargando Nova News:",e);
 
     if (!auto) {
-
-      $("list").innerHTML =
-        `<p class="msg">${esc(e.message)}</p>`;
-
+      $("list").innerHTML = `<p class="msg">${esc(e.message)}</p>`;
       $("key").hidden = false;
     }
   }
 }
 
-
-/* =====================================================
-   INICIAR GITHUB ACTIONS
-===================================================== */
+/* INICIAR GITHUB ACTIONS */
 
 async function iniciarPublicacion() {
-
   await gh(WORKFLOW,{
     method:"POST",
-    body:JSON.stringify({
-      ref:"main"
-    })
+    body:JSON.stringify({ref:"main"})
   });
-
   return true;
 }
 
-
-/* =====================================================
-   EVENTOS DE FILTROS
-===================================================== */
+/* EVENTOS DE FILTROS */
 
 $("tabs").addEventListener("click",e => {
-
   const b = e.target.closest("button");
-
   if (!b) return;
-
   filtro = b.dataset.f;
-
   render(true);
 });
 
-
-/* =====================================================
-   EVENTOS DE VIDEOS Y BOTONES
-===================================================== */
+/* EVENTOS DE VIDEOS Y BOTONES */
 
 $("list").addEventListener("click",async ev => {
-
   const b = ev.target.closest("button");
-
   if (!b) return;
-
 
   /* REPRODUCCIÓN */
 
   if (b.classList.contains("play")) {
-
     const v = document.createElement("video");
-
     v.controls = true;
     v.playsInline = true;
     v.preload = "auto";
@@ -1213,140 +839,97 @@ $("list").addEventListener("click",async ev => {
     const er = card.querySelector(".err");
 
     v.onerror = () => {
-
       er.hidden = false;
-
       er.innerHTML = `
         No se pudo reproducir aquí.
-        <a href="${via(b.dataset.u)}" target="_blank" rel="noopener">
-          Abrir por el Worker
-        </a>
+        <a href="${via(b.dataset.u)}" target="_blank" rel="noopener">Abrir por el Worker</a>
         ·
-        <a href="${b.dataset.u}" target="_blank" rel="noopener">
-          Abrir desde GitHub
-        </a>.
+        <a href="${b.dataset.u}" target="_blank" rel="noopener">Abrir desde GitHub</a>.
       `;
     };
 
     b.parentElement.replaceChildren(v);
-
     v.play().catch(() => {});
-
     return;
   }
-
 
   /* ACCIONES EDITORIALES */
 
   const accion = b.dataset.a;
-
   if (!accion) return;
 
   const card = b.closest(".v");
-
   const id = card.dataset.id;
   const t = card.dataset.t;
-
   const err = card.querySelector(".err");
-
   const v = videos.find(x => String(x.id) === id);
 
   if (!v) return;
 
   const pregunta = {
-
     pu:"¿Publicar este video en YouTube como público?",
-
     re:"¿Volver a enviar esta solicitud a GitHub Actions?",
-
     ar:"¿Archivar este video? Se marcará como archivado.",
-
     ap:b.dataset.n === "1"
       ? "Este video NO pasó la validación técnica. ¿Aprobarlo igualmente?"
       : ""
-
   }[accion];
 
   if (pregunta && !confirm(pregunta)) return;
 
-
   if (accion === "pu" && !asset(v,"video.mp4")) {
-
     aviso("No se encontró video.mp4 en esta versión.");
     return;
   }
 
   if (accion === "pu" && estado(v) !== "Aprobado") {
-
     aviso("Solo se pueden publicar videos aprobados.");
     return;
   }
 
-  if (
-    (accion === "pu" || accion === "re") &&
-    estaPublicado(v)
-  ) {
-
+  if ((accion === "pu" || accion === "re") && estaPublicado(v)) {
     aviso("Este video ya tiene una publicación confirmada.");
     return;
   }
 
-
   const textoOriginal = b.textContent;
-
   b.textContent = "Guardando…";
 
   card.querySelectorAll(".b button").forEach(x => {
     x.disabled = true;
   });
 
-
   const mapa = {
-
     ap:{
       prerelease:false,
       make_latest:"true",
       name:`Aprobado: ${t}`
     },
-
     na:{
       prerelease:true,
       name:`No aprobado: ${t}`
     },
-
     pe:{
       draft:false,
       prerelease:true,
       name:`Borrador: ${t}`
     },
-
     ar:{
       draft:true,
       name:`Archivado: ${t}`
     }
-
   };
 
-
   try {
-
     /* APROBAR / RECHAZAR / PENDIENTES / ARCHIVAR */
 
     if (["ap","na","pe","ar"].includes(accion)) {
-
       let cambio = mapa[accion];
 
       if (accion !== "ap") {
+        const fresh = await (await gh(`${API}/${id}`)).json();
 
-        const fresh = await (
-          await gh(`${API}/${id}`)
-        ).json();
-
-        if (
-          /NOVA_PUBLICAR/.test(fresh.body || "") &&
-          !ytId(fresh)
-        ) {
-
+        if (/NOVA_PUBLICAR/.test(fresh.body || "") && !ytId(fresh)) {
           cambio = {
             ...cambio,
             body:(fresh.body || "")
@@ -1369,23 +952,16 @@ $("list").addEventListener("click",async ev => {
       }[accion]);
 
       await cargar();
-
       return;
     }
-
 
     /* PUBLICAR: PRIMERO REGISTRAR LA SOLICITUD */
 
     if (accion === "pu") {
-
-      const fresh = await (
-        await gh(`${API}/${id}`)
-      ).json();
+      const fresh = await (await gh(`${API}/${id}`)).json();
 
       if (fresh.prerelease || fresh.draft) {
-        throw new Error(
-          "El video ya no está aprobado. Actualiza la página."
-        );
+        throw new Error("El video ya no está aprobado. Actualiza la página.");
       }
 
       if (!(fresh.assets || []).some(a => a.name === "video.mp4")) {
@@ -1408,20 +984,14 @@ $("list").addEventListener("click",async ev => {
 
       await gh(`${API}/${id}`,{
         method:"PATCH",
-        body:JSON.stringify({
-          body:body + "\n\n" + marca
-        })
+        body:JSON.stringify({body:body + "\n\n" + marca})
       });
-
     }
-
 
     /* ENVIAR O REENVIAR A GITHUB ACTIONS */
 
     if (accion === "pu" || accion === "re") {
-
       try {
-
         await iniciarPublicacion();
 
         aviso(
@@ -1429,9 +999,7 @@ $("list").addEventListener("click",async ev => {
             ? "GitHub Actions recibió la solicitud. Esperando confirmación de YouTube."
             : "Solicitud reenviada a GitHub Actions."
         );
-
       } catch(e) {
-
         throw new Error(
           "La solicitud quedó registrada en el Release, pero GitHub Actions no pudo iniciarse. " +
           "Revisa el permiso Actions: Read and write del token. " +
@@ -1441,17 +1009,13 @@ $("list").addEventListener("click",async ev => {
       }
 
       await cargar();
-
       return;
     }
 
   } catch(e) {
-
     console.error("Error en acción Nova News:",e);
-
     err.hidden = false;
     err.textContent = e.message;
-
     aviso("No se pudo completar: " + e.message);
 
     b.textContent = textoOriginal;
@@ -1462,28 +1026,18 @@ $("list").addEventListener("click",async ev => {
 
     await cargar(true);
   }
-
 });
 
-
-/* =====================================================
-   BUSCADOR
-===================================================== */
+/* BUSCADOR */
 
 $("q").addEventListener("input",e => {
-
   q = e.target.value.trim().toLowerCase();
-
   render(true);
 });
 
-
-/* =====================================================
-   TOKEN
-===================================================== */
+/* TOKEN */
 
 $("save").onclick = () => {
-
   const nuevo = $("tok").value.trim();
 
   if (!nuevo) {
@@ -1505,62 +1059,37 @@ $("save").onclick = () => {
   registro = {};
 
   aviso("Clave guardada. Conectando con GitHub…");
-
   cargar();
 };
 
-
 $("cambiar").onclick = () => {
-
   $("key").hidden = !$("key").hidden;
-
-  if (!$("key").hidden) {
-    $("tok").focus();
-  }
+  if (!$("key").hidden) $("tok").focus();
 };
 
-
-/* =====================================================
-   ARCHIVO
-===================================================== */
+/* ARCHIVO */
 
 $("arch").href =
   `https://github.com/${OWNER}/${REPO_ARCHIVO}/releases`;
 
-
-/* =====================================================
-   CACHE INICIAL
-===================================================== */
+/* CACHE INICIAL */
 
 try {
-
-  const c = JSON.parse(
-    localStorage.getItem("nova_cache") || "null"
-  );
+  const c = JSON.parse(localStorage.getItem("nova_cache") || "null");
 
   if (c && token) {
-
     videos = c.videos || [];
     metas = c.metas || {};
-
     render(true);
   }
-
 } catch(e) {}
 
-
-/* =====================================================
-   INICIO Y ACTUALIZACIÓN AUTOMÁTICA
-===================================================== */
+/* INICIO Y ACTUALIZACIÓN AUTOMÁTICA */
 
 cargar();
 
 setInterval(() => {
-
-  if (!document.hidden && token) {
-    cargar(true);
-  }
-
+  if (!document.hidden && token) cargar(true);
 },60000);
 
 </script>
