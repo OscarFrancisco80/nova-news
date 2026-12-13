@@ -356,10 +356,20 @@ const ytTxt = r => {
 const registroDe = r =>
   registro[r.tag_name] || {};
 
+/*
+  CORRECCIÓN:
+  Se valida que el ID tenga exactamente 11 caracteres
+  válidos de YouTube antes de considerarlo una publicación.
+*/
+
 const idDeRegistro = r => {
   const p = registroDe(r);
 
-  return p.video_id || ytId(r) || "";
+  const id = String(
+    p.video_id || ytId(r) || ""
+  ).trim();
+
+  return /^[\w-]{11}$/.test(id) ? id : "";
 };
 
 const enlaceDeRegistro = r => {
@@ -384,8 +394,8 @@ const estadoPublicacion = r => {
   const s = normalizarEstado(r);
   const id = idDeRegistro(r);
 
-  // Un ID real de YouTube confirma la publicación.
-  if (id && (s === "publicado" || !!ytId(r))) {
+  // Un ID válido o estado publicado confirma la publicación.
+  if (s === "publicado" || id) {
     return "publicado";
   }
 
@@ -646,6 +656,7 @@ const ytHtml = r => {
         ${enlace
           ? `<br><a href="${esc(enlace)}" target="_blank" rel="noopener">Ver video en YouTube</a>`
           : ""}
+        ${id ? `<br>ID: ${esc(id)}` : ""}
         ${p.titulo ? `<br>${esc(p.titulo)}` : ""}
         ${p.nota ? `<br>${esc(p.nota)}` : ""}
       </p>
@@ -706,9 +717,10 @@ const ytHtml = r => {
 
 function tarjeta(r) {
 
-  const m = metas[r.id] || metaDeNotas(r.body) || {};
+  const notaMeta = metaDeNotas(r.body);
+  const m = metas[r.id] || notaMeta || {};
 
-  if (!metas[r.id] && !metaDeNotas(r.body)) {
+  if (!metas[r.id] && !notaMeta) {
     metas[r.id] = {};
     cargarMeta(r);
   }
@@ -740,9 +752,6 @@ function tarjeta(r) {
     !publicado &&
     pub !== "en_proceso" &&
     pub !== "revision_manual";
-
-  const puedeReintentar =
-    puedePublicar && solicitud;
 
   const estadoYt = {
     publicado:"PUBLICADO",
