@@ -16,9 +16,9 @@
   },
   "borrador-20261212-232935": {
     "enlace": "https://www.youtube.com/watch?v=fqMMb91n8QA",
-    "estado": "incompleto",
-    "fecha": "2026-12-12T23:33:46.333582+00:00",
-    "nota": "subido como privado, pero falló la miniatura o el cambio de visibilidad: The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+    "estado": "publicado",
+    "fecha": "2026-12-13T06:55:30.146021+00:00",
+    "nota": "Miniatura pendiente: The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
     "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
     "video_id": "fqMMb91n8QA"
   },
