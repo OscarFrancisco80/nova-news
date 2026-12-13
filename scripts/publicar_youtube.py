@@ -338,6 +338,61 @@ def publicar(yt, rel, meta, carpeta):
 
 
 
+def recuperar_video(yt, video_id, destino="public"):
+    """Recupera un video existente sin volver a subirlo."""
+
+    if destino not in ("public", "unlisted", "private"):
+        raise ValueError("Privacidad no válida")
+
+    resultado = yt.videos().list(
+        part="status",
+        id=video_id
+    ).execute()
+
+    elementos = resultado.get("items", [])
+
+    if not elementos:
+        raise Faltante(
+            f"No se encontró el video existente {video_id} en YouTube"
+        )
+
+    actual = elementos[0]["status"]["privacyStatus"]
+
+    if actual != destino:
+        yt.videos().update(
+            part="status",
+            body={
+                "id": video_id,
+                "status": {
+                    "privacyStatus": destino
+                }
+            }
+        ).execute()
+
+    # Comprobar nuevamente la privacidad real.
+    comprobacion = yt.videos().list(
+        part="status",
+        id=video_id
+    ).execute()
+
+    elementos = comprobacion.get("items", [])
+
+    if not elementos:
+        raise Faltante("No se pudo verificar el video recuperado")
+
+    real = elementos[0]["status"]["privacyStatus"]
+
+    if real != destino:
+        raise Faltante(
+            f"YouTube mantiene el video como {real}, "
+            f"se solicitó {destino}"
+        )
+
+    print(f"VIDEO RECUPERADO: {video_id}")
+    print(f"PRIVACIDAD VERIFICADA: {real}")
+
+    return "publicado", ""
+
 # ---------- Principal ----------
 def registrar_error(reg, rel, msg):
     tag = rel["tag_name"]
