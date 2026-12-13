@@ -38,7 +38,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           # Interruptor: mientras no valga "si", solo revisa y reporta (modo prueba).
-          PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_YOUTUBE_ACTIVA }}
+          PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
         run: python scripts/publicar_youtube.py
 
       - name: Guardar registro de publicaciones
