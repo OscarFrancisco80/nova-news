@@ -238,11 +238,15 @@ def detalle(e):
 
 
 
+
 def publicar(yt, rel, meta, carpeta):
     video = descargar(asset(rel, extension=".mp4"), carpeta)
 
     destino = meta.get("privacidad", "public")
     para_ninos = meta["para_ninos"]
+
+    if destino not in ("public", "unlisted", "private"):
+        raise ValueError(f"Privacidad no válida: {destino}")
 
     cuerpo = {
         "snippet": {
@@ -271,42 +275,66 @@ def publicar(yt, rel, meta, carpeta):
     )
 
     respuesta = None
+
     while respuesta is None:
-        _, respuesta = pedido.next_chunk()
+        estado, respuesta = pedido.next_chunk()
+        if estado:
+            print(f"SUBIDA: {int(estado.progress() * 100)}%")
 
     vid = respuesta["id"]
 
-    # La miniatura es independiente: su fallo no impide publicar.
+    print(f"VIDEO RECIBIDO POR YOUTUBE: {vid}")
+
+    # Miniatura: un error no debe anular la subida.
     try:
         nombre_miniatura = meta.get("miniatura")
+
         if nombre_miniatura:
             ruta_miniatura = descargar(
                 asset(rel, nombre=nombre_miniatura), carpeta
             )
+
             yt.thumbnails().set(
                 videoId=vid,
                 media_body=MediaFileUpload(ruta_miniatura),
             ).execute()
-    except (HttpError, OSError, KeyError, ValueError) as e:
-        print(f"AVISO: video subido; miniatura no aplicada: {detalle(e)}")
 
-    # Verificar el estado real en YouTube.
+            print("MINIATURA: aplicada")
+
+    except (HttpError, OSError, KeyError, ValueError) as e:
+        print(f"AVISO: miniatura no aplicada: {detalle(e)}")
+
+    # Verificación del estado real en YouTube.
     try:
-        real = yt.videos().list(
-            part="status",
+        resultado = yt.videos().list(
+            part="snippet,status",
             id=vid
-        ).execute()["items"][0]["status"]["privacyStatus"]
+        ).execute()
+
+        elementos = resultado.get("items", [])
+
+        if not elementos:
+            return vid, "incompleto", (
+                "YouTube recibió el video, pero todavía no aparece "
+                "en la consulta de verificación."
+            )
+
+        real = elementos[0]["status"]["privacyStatus"]
+
+        if real != destino:
+            return vid, "restringido", (
+                f"YouTube lo dejó como «{real}» en vez de «{destino}»."
+            )
+
     except (HttpError, KeyError, IndexError) as e:
         return vid, "incompleto", (
-            f"Video subido, pero no se pudo verificar su visibilidad: {detalle(e)}"
+            f"No se pudo verificar la visibilidad: {detalle(e)}"
         )
 
-    if real != destino:
-        return vid, "restringido", (
-            f"YouTube lo dejó como «{real}» en vez de «{destino}»."
-        )
+    print(f"PUBLICACIÓN VERIFICADA: https://www.youtube.com/watch?v={vid}")
 
     return vid, "publicado", ""
+
 
 
 
