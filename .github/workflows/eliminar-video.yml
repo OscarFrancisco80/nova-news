@@ -1,6 +1,6 @@
 name: Eliminar video de Nova News
 
-on:
+'on':
   workflow_dispatch:
     inputs:
       accion:
@@ -20,12 +20,13 @@ on:
         required: true
         type: string
       video_id:
-        description: "ID exacto de YouTube (obligatorio para youtube_y_nova; en verificar puede dejarse vacío si no hay ID)"
+        description: "ID exacto de YouTube"
         required: false
         type: string
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: nova-news-eliminacion
@@ -35,6 +36,7 @@ jobs:
   eliminar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
