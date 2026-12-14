@@ -412,6 +412,8 @@ async function cargarRegistro() {
     registroOk = true;
     return true;
   } catch(e) {
+    /* Nunca conservar un registro antiguo si falló la lectura fresca. */
+    registro = {};
     registroOk = false;
     console.warn("No se pudo leer publicaciones/registro.json:", e);
     return false;
@@ -548,14 +550,17 @@ function tarjeta(r) {
   const solicitud = ytSol(r);
 
   /*
-   * CORRECCIÓN:
-   * Se permite reintentar una solicitud que quedó en proceso.
-   * La publicación confirmada y la revisión manual siguen bloqueadas.
+   * Seguridad:
+   * - Publicar solo una vez si todavía no hay solicitud.
+   * - Reintentar solo ante un error confirmado.
+   * - Nunca reintentar en_proceso, revision_manual o publicado.
    */
   const puedePublicar =
     st === "Aprobado" &&
     !publicado &&
-    pub !== "revision_manual";
+    pub !== "revision_manual" &&
+    pub !== "en_proceso" &&
+    (solicitud ? pub === "error" : pub === "sin_solicitud");
 
   const estadoYt = {
     publicado:"PUBLICADO",
@@ -642,7 +647,7 @@ function tarjeta(r) {
                 ? `<button class="pu" data-a="re">Reintentar envío</button>`
                 : `<button class="pu" data-a="pu" ${!mp4 ? "disabled" : ""}>Publicar</button>`
               : `<button class="pu" disabled>
-                  ${publicado ? "Publicado ✓" : pub === "en_proceso" ? "En proceso…" : pub === "revision_manual" ? "Revisión manual" : "Publicar"}
+                  ${publicado ? "Publicado ✓" : pub === "en_proceso" ? "En proceso…" : pub === "revision_manual" ? "Revisión manual" : pub === "error" ? "Error: revisar" : "Publicar"}
                 </button>`
             }
 
@@ -711,7 +716,7 @@ function render(forzar = false) {
       <div class="aviso-registro">
         No se pudo confirmar la lectura de publicaciones/registro.json.
         Los estados de YouTube podrían estar incompletos.
-        Revisa el acceso al repositorio.
+        Revisa el acceso al repositorio. Las acciones de publicación permanecerán bloqueadas.
       </div>` : ""}
 
     ${lista.length
@@ -887,8 +892,8 @@ $("list").addEventListener("click",async ev => {
     return;
   }
 
-  if ((accion === "pu" || accion === "re") && estaPublicado(v)) {
-    aviso("Este video ya tiene una publicación confirmada.");
+  if ((accion === "pu" || accion === "re") && !registroOk) {
+    aviso("No se pudo verificar el registro de YouTube. Publicación bloqueada por seguridad.");
     return;
   }
 
@@ -956,17 +961,52 @@ $("list").addEventListener("click",async ev => {
       return;
     }
 
-    /* PUBLICAR / REINTENTAR: VALIDAR, REGISTRAR Y VERIFICAR */
+    /* PUBLICAR / REINTENTAR: VALIDACIÓN FRESCA Y BLOQUEO DE DUPLICADOS */
 
     if (accion === "pu" || accion === "re") {
+      /*
+       * Volver a leer el registro justo antes de actuar.
+       * Si falla, no se envía nada: un registro viejo no es suficiente
+       * para garantizar que no exista una subida en curso.
+       */
+      const registroFrescoOk = await cargarRegistro();
+
+      if (!registroFrescoOk) {
+        throw new Error(
+          "No se pudo leer el registro actualizado de YouTube. " +
+          "La operación fue bloqueada para evitar una publicación duplicada."
+        );
+      }
+
       const fresh = await (await gh(`${API}/${id}`)).json();
+      const estadoFresco = estadoPublicacion(fresh);
 
       if (fresh.draft || fresh.prerelease) {
         throw new Error("El video ya no está aprobado. Actualiza la página y revisa su estado.");
       }
 
-      if (idDeRegistro(fresh) || ytId(fresh)) {
+      if (idDeRegistro(fresh) || ytId(fresh) || estadoFresco === "publicado") {
         throw new Error("Este video ya tiene una publicación confirmada en YouTube. No se enviará nuevamente.");
+      }
+
+      if (estadoFresco === "revision_manual") {
+        throw new Error("Esta publicación requiere revisión manual. No se permite reenviarla.");
+      }
+
+      if (estadoFresco === "en_proceso") {
+        throw new Error("La publicación todavía figura en proceso. Espera su resultado; no se iniciará otra ejecución.");
+      }
+
+      if (accion === "pu" && estadoFresco !== "sin_solicitud") {
+        throw new Error("Este video ya tiene una solicitud o un estado de publicación. Para evitar duplicados, no se iniciará otra publicación.");
+      }
+
+      if (accion === "re" && estadoFresco !== "error") {
+        throw new Error(
+          estadoFresco === "sin_solicitud"
+            ? "No existe un error confirmado que permita reintentar. Actualiza la página."
+            : "Solo se pueden reintentar publicaciones con error confirmado."
+        );
       }
 
       if (!(fresh.assets || []).some(a => a.name === "video.mp4")) {
@@ -996,9 +1036,8 @@ $("list").addEventListener("click",async ev => {
         marca = `<!-- NOVA_PUBLICAR ${JSON.stringify(fechaProgramada)} -->`;
       } else {
         /*
-         * Si se perdió la marca por un intento anterior, se recupera
-         * la solicitud para que el reenvío no quede sin instrucciones.
-         * Si existe, se conserva también su fecha programada.
+         * El reintento conserva la marca y su fecha programada.
+         * Solo se llega aquí cuando el registro informa error confirmado.
          */
         marca = solicitudExistente
           ? solicitudExistente[0]
@@ -1038,6 +1077,26 @@ $("list").addEventListener("click",async ev => {
         throw new Error("El video ya figura como publicado. Se canceló el reenvío para evitar duplicados.");
       }
 
+      /*
+       * Verificación final del registro antes de disparar el workflow.
+       * Una marca NOVA_PUBLICAR por sí sola no autoriza el reintento.
+       */
+      const registroFinalOk = await cargarRegistro();
+
+      if (!registroFinalOk) {
+        throw new Error("No se pudo verificar nuevamente el registro. GitHub Actions no se iniciará.");
+      }
+
+      const estadoFinal = estadoPublicacion(verificado);
+
+      if (estadoFinal === "publicado" || estadoFinal === "en_proceso" || estadoFinal === "revision_manual") {
+        throw new Error("El estado de YouTube cambió durante la operación. Se canceló el envío por seguridad.");
+      }
+
+      if (accion === "re" && estadoFinal !== "error") {
+        throw new Error("El error ya no está confirmado en el registro. Se canceló el reintento.");
+      }
+
       /* ENVIAR O REENVIAR A GITHUB ACTIONS */
 
       try {
@@ -1052,8 +1111,7 @@ $("list").addEventListener("click",async ev => {
         throw new Error(
           "La solicitud quedó guardada y verificada en el Release, pero GitHub Actions no pudo iniciarse. " +
           "Revisa el permiso Actions: Read and write del token. " +
-          "Puedes volver a intentarlo con «Reintentar envío». Detalle: " +
-          e.message
+          "Detalle: " + e.message
         );
       }
 
@@ -1106,6 +1164,7 @@ $("save").onclick = () => {
   videos = [];
   metas = {};
   registro = {};
+  registroOk = false;
 
   aviso("Clave guardada. Conectando con GitHub…");
   cargar();
