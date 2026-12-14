@@ -1,26 +1,26 @@
-
 name: Eliminar video de Nova News
 
 on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "Tipo de eliminación"
+        description: "Verificar no borra nada. Las otras opciones sí eliminan."
         required: true
         type: choice
         options:
+          - verificar
           - solo_nova
           - youtube_y_nova
       release_id:
-        description: "ID de la publicación en GitHub"
+        description: "ID numérico del GitHub Release"
         required: true
         type: string
       tag_name:
-        description: "Etiqueta de la publicación"
+        description: "Tag exacto del Release"
         required: true
         type: string
       video_id:
-        description: "ID del video de YouTube"
+        description: "ID exacto de YouTube (obligatorio para youtube_y_nova; en verificar puede dejarse vacío si no hay ID)"
         required: false
         type: string
 
@@ -28,40 +28,34 @@ permissions:
   contents: write
 
 concurrency:
-  group: eliminar-video-nova-news
+  group: nova-news-eliminacion
   cancel-in-progress: false
 
 jobs:
   eliminar:
-    name: Procesar eliminación
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 15
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Python
+      - name: Preparar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
 
       - name: Instalar dependencias
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests google-auth google-api-python-client
+        run: python -m pip install --disable-pip-version-check requests google-auth google-api-python-client
 
-      - name: Ejecutar eliminación
+      - name: Verificar o eliminar publicación
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           ACCION: ${{ inputs.accion }}
           RELEASE_ID: ${{ inputs.release_id }}
           TAG_NAME: ${{ inputs.tag_name }}
           VIDEO_ID: ${{ inputs.video_id }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          python scripts/eliminar_video.py
+        run: python scripts/eliminar_video.py
