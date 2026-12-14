@@ -1,12 +1,14 @@
 name: Eliminar video de Nova News
+
 'on':
   workflow_dispatch:
     inputs:
       accion:
-        description: "Verificar no borra nada. Las otras opciones sí eliminan."
+        description: "Probar conexión o ejecutar una eliminación autorizada"
         required: true
         type: choice
         options:
+          - probar_youtube
           - verificar
           - solo_nova
           - youtube_y_nova
@@ -19,7 +21,7 @@ name: Eliminar video de Nova News
         required: true
         type: string
       video_id:
-        description: "ID exacto de YouTube"
+        description: "ID exacto de YouTube (solo si corresponde)"
         required: false
         type: string
 
