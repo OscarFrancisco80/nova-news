@@ -301,7 +301,9 @@ def leer_datos(rel, carpeta):
                     datos = json.load(f)
 
                 if not isinstance(datos, dict):
-                    raise Faltante(f"{nombre} debe contener un objeto JSON.")
+                    raise Faltante(
+                        f"{nombre} debe contener un objeto JSON."
+                    )
 
                 meta.update(datos)
 
@@ -436,10 +438,66 @@ def cliente_youtube():
 
 
 def detalle(e):
+    """Entrega el diagnóstico completo del error devuelto por Google."""
+
     try:
-        return json.loads(e.content)["error"]["message"]
-    except Exception:
-        return str(e)
+        contenido = e.content
+
+        if isinstance(contenido, bytes):
+            contenido = contenido.decode(
+                "utf-8",
+                errors="replace",
+            )
+
+        datos = json.loads(contenido)
+        error = datos.get("error", {})
+
+        if isinstance(error, str):
+            return (
+                f"HTTP {getattr(e.resp, 'status', 'desconocido')} "
+                f"| {error}"
+            )
+
+        mensaje = error.get(
+            "message",
+            "Sin mensaje de Google",
+        )
+
+        motivos = []
+
+        for item in error.get("errors", []):
+            if isinstance(item, dict):
+                motivo = item.get("reason")
+
+                if motivo and motivo not in motivos:
+                    motivos.append(motivo)
+
+        estado = getattr(
+            e.resp,
+            "status",
+            "desconocido",
+        )
+
+        razon = (
+            ", ".join(motivos)
+            if motivos
+            else "no especificado"
+        )
+
+        return (
+            f"HTTP {estado} | "
+            f"motivo: {razon} | "
+            f"detalle: {mensaje}"
+        )
+
+    except (ValueError, TypeError, AttributeError):
+        estado = getattr(
+            getattr(e, "resp", None),
+            "status",
+            "desconocido",
+        )
+
+        return f"HTTP {estado} | {str(e)}"
 
 
 def verificar_video(yt, video_id, destino):
@@ -532,7 +590,11 @@ def aplicar_miniatura(yt, rel, meta, carpeta, video_id):
         return ""
 
     except Exception as e:
-        mensaje = detalle(e) if isinstance(e, HttpError) else str(e)
+        mensaje = (
+            detalle(e)
+            if isinstance(e, HttpError)
+            else str(e)
+        )
 
         print(f"AVISO MINIATURA: {mensaje}")
 
@@ -767,7 +829,9 @@ def main():
                 try:
                     anotar_en_release(rel, texto)
                 except requests.RequestException as e:
-                    print(f"AVISO: no se pudo actualizar Release: {e}")
+                    print(
+                        f"AVISO: no se pudo actualizar Release: {e}"
+                    )
 
                 notificar(
                     f"Nova News · YouTube: {estado}",
