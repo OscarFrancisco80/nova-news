@@ -929,7 +929,8 @@ $("list").addEventListener("click",async ev => {
       if (accion !== "ap") {
         const fresh = await (await gh(`${API}/${id}`)).json();
 
-        if (/NOVA_PUBLICAR/.test(fresh.body || "") && !ytId(fresh)) {
+        /* No borrar una solicitud si YouTube ya confirmó el video. */
+        if (/NOVA_PUBLICAR/.test(fresh.body || "") && !idDeRegistro(fresh)) {
           cambio = {
             ...cambio,
             body:(fresh.body || "")
@@ -955,53 +956,101 @@ $("list").addEventListener("click",async ev => {
       return;
     }
 
-    /* PUBLICAR: PRIMERO REGISTRAR LA SOLICITUD */
+    /* PUBLICAR / REINTENTAR: VALIDAR, REGISTRAR Y VERIFICAR */
 
-    if (accion === "pu") {
+    if (accion === "pu" || accion === "re") {
       const fresh = await (await gh(`${API}/${id}`)).json();
 
-      if (fresh.prerelease || fresh.draft) {
-        throw new Error("El video ya no está aprobado. Actualiza la página.");
+      if (fresh.draft || fresh.prerelease) {
+        throw new Error("El video ya no está aprobado. Actualiza la página y revisa su estado.");
+      }
+
+      if (idDeRegistro(fresh) || ytId(fresh)) {
+        throw new Error("Este video ya tiene una publicación confirmada en YouTube. No se enviará nuevamente.");
       }
 
       if (!(fresh.assets || []).some(a => a.name === "video.mp4")) {
         throw new Error("La versión no contiene video.mp4.");
       }
 
-      const programacion = card.querySelector(".pf input");
+      const bodyActual = fresh.body || "";
+      const solicitudExistente =
+        /<!--\s*NOVA_PUBLICAR(?:\s+[\s\S]*?)?\s*-->/.exec(bodyActual);
 
-      const fechaProgramada =
-        programacion && programacion.value
-          ? {fecha:new Date(programacion.value).toISOString()}
-          : {};
+      let marca;
 
-      const marca =
-        `<!-- NOVA_PUBLICAR ${JSON.stringify(fechaProgramada)} -->`;
+      if (accion === "pu") {
+        const programacion = card.querySelector(".pf input");
+        let fechaProgramada = {};
 
-      const body = (fresh.body || "")
+        if (programacion && programacion.value) {
+          const fecha = new Date(programacion.value);
+
+          if (Number.isNaN(fecha.getTime())) {
+            throw new Error("La fecha programada no es válida. Corrígela e inténtalo nuevamente.");
+          }
+
+          fechaProgramada = {fecha:fecha.toISOString()};
+        }
+
+        marca = `<!-- NOVA_PUBLICAR ${JSON.stringify(fechaProgramada)} -->`;
+      } else {
+        /*
+         * Si se perdió la marca por un intento anterior, se recupera
+         * la solicitud para que el reenvío no quede sin instrucciones.
+         * Si existe, se conserva también su fecha programada.
+         */
+        marca = solicitudExistente
+          ? solicitudExistente[0]
+          : "<!-- NOVA_PUBLICAR {} -->";
+      }
+
+      const bodyNuevo = bodyActual
         .replace(/<!--\s*NOVA_PUBLICAR[\s\S]*?-->/g,"")
-        .trimEnd();
+        .trimEnd() + "\n\n" + marca;
 
-      await gh(`${API}/${id}`,{
-        method:"PATCH",
-        body:JSON.stringify({body:body + "\n\n" + marca})
-      });
-    }
+      if (bodyNuevo !== bodyActual) {
+        await gh(`${API}/${id}`,{
+          method:"PATCH",
+          body:JSON.stringify({body:bodyNuevo})
+        });
+      }
 
-    /* ENVIAR O REENVIAR A GITHUB ACTIONS */
+      /*
+       * Comprobación independiente: no iniciar Actions hasta volver
+       * a leer el Release y confirmar que GitHub guardó la marca.
+       */
+      const verificado = await (await gh(`${API}/${id}`)).json();
 
-    if (accion === "pu" || accion === "re") {
+      if (verificado.draft || verificado.prerelease) {
+        throw new Error("GitHub indica que el video dejó de estar aprobado. No se inició la publicación.");
+      }
+
+      if (!(verificado.assets || []).some(a => a.name === "video.mp4")) {
+        throw new Error("No se pudo confirmar video.mp4 en el Release. No se inició la publicación.");
+      }
+
+      if (!ytSol(verificado)) {
+        throw new Error("GitHub no confirmó que la solicitud NOVA_PUBLICAR quedó guardada. No se inició la publicación.");
+      }
+
+      if (idDeRegistro(verificado) || ytId(verificado)) {
+        throw new Error("El video ya figura como publicado. Se canceló el reenvío para evitar duplicados.");
+      }
+
+      /* ENVIAR O REENVIAR A GITHUB ACTIONS */
+
       try {
         await iniciarPublicacion();
 
         aviso(
           accion === "pu"
-            ? "GitHub Actions recibió la solicitud. Esperando confirmación de YouTube."
-            : "Solicitud reenviada a GitHub Actions."
+            ? "Solicitud guardada y enviada. Esperando confirmación de YouTube."
+            : "Solicitud verificada y reenviada a GitHub Actions."
         );
       } catch(e) {
         throw new Error(
-          "La solicitud quedó registrada en el Release, pero GitHub Actions no pudo iniciarse. " +
+          "La solicitud quedó guardada y verificada en el Release, pero GitHub Actions no pudo iniciarse. " +
           "Revisa el permiso Actions: Read and write del token. " +
           "Puedes volver a intentarlo con «Reintentar envío». Detalle: " +
           e.message
