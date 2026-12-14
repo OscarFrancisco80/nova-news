@@ -272,6 +272,7 @@ let filtro = "Pendiente";
 let metas = {};
 let registro = {};
 let registroOk = false;
+let registroComprobado = false;
 let archOk = true;
 let q = "";
 let ultimo = "";
@@ -393,31 +394,43 @@ async function gh(url, opts = {}) {
 /* CARGAR REGISTRO YOUTUBE */
 
 async function cargarRegistro() {
-  try {
-    const res = await gh(`${REG_API}?ref=main`);
-    const archivo = await res.json();
+  let ultimoError = null;
 
-    if (!archivo.content) throw new Error("El registro no contiene datos.");
+  /* Reintentar lecturas transitorias antes de bloquear el panel. */
+  for (let intento = 1; intento <= 3; intento++) {
+    try {
+      const res = await gh(`${REG_API}?ref=main`);
+      const archivo = await res.json();
 
-    const binario = atob(archivo.content.replace(/\s/g, ""));
-    const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
-    const contenido = new TextDecoder("utf-8").decode(bytes);
-    const datos = JSON.parse(contenido);
+      if (!archivo.content) throw new Error("El registro no contiene datos.");
 
-    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
-      throw new Error("Formato de registro incorrecto.");
+      const binario = atob(archivo.content.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
+      const contenido = new TextDecoder("utf-8").decode(bytes);
+      const datos = JSON.parse(contenido);
+
+      if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+        throw new Error("Formato de registro incorrecto.");
+      }
+
+      registro = datos;
+      registroOk = true;
+      registroComprobado = true;
+      return true;
+    } catch(e) {
+      ultimoError = e;
+      if (intento < 3) {
+        await new Promise(resolve => setTimeout(resolve, 700 * intento));
+      }
     }
-
-    registro = datos;
-    registroOk = true;
-    return true;
-  } catch(e) {
-    /* Nunca conservar un registro antiguo si falló la lectura fresca. */
-    registro = {};
-    registroOk = false;
-    console.warn("No se pudo leer publicaciones/registro.json:", e);
-    return false;
   }
+
+  /* No conservar un registro antiguo si fallaron las tres lecturas. */
+  registro = {};
+  registroOk = false;
+  registroComprobado = true;
+  console.warn("No se pudo leer publicaciones/registro.json tras 3 intentos:", ultimoError);
+  return false;
 }
 
 /* METADATOS */
@@ -712,7 +725,7 @@ function render(forzar = false) {
   );
 
   const html = `
-    ${!registroOk ? `
+    ${registroComprobado && !registroOk ? `
       <div class="aviso-registro">
         No se pudo confirmar la lectura de publicaciones/registro.json.
         Los estados de YouTube podrían estar incompletos.
@@ -1165,6 +1178,7 @@ $("save").onclick = () => {
   metas = {};
   registro = {};
   registroOk = false;
+  registroComprobado = false;
 
   aviso("Clave guardada. Conectando con GitHub…");
   cargar();
