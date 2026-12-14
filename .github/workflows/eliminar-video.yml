@@ -1,5 +1,4 @@
 name: Eliminar video de Nova News
-
 'on':
   workflow_dispatch:
     inputs:
