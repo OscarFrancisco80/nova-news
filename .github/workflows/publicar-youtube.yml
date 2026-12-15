@@ -1,9 +1,8 @@
 name: Publicar en YouTube
 
-# Se ejecuta cada 5 minutos (publica lo pedido y respeta fechas programadas),
-# a mano y cuando la página Videos pulsa «Publicar» (si su clave tiene permiso de Actions).
-# No usa el evento "release": GitHub lo ejecuta con el código de la etiqueta del video
-# (una versión antigua del repositorio) y por eso no encontraba este script.
+# Publica lo solicitado y respeta las fechas programadas en hora de Chile.
+# Después sincroniza el catálogo web directamente en GitHub: no depende de
+# solicitudes POST al hosting ni modifica los otros sitios de la cuenta.
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -12,7 +11,7 @@ on:
 permissions:
   contents: write
 
-# Nunca dos ejecuciones a la vez: evita subir el mismo video dos veces.
+# Evita dos publicaciones simultáneas y posibles duplicados.
 concurrency:
   group: publicar-youtube
   cancel-in-progress: false
@@ -28,16 +27,17 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
+        id: instalar
         run: pip install google-api-python-client google-auth requests
 
       - name: Publicar videos aprobados
+        id: publicar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          # Interruptor: mientras no valga "si", solo revisa y reporta (modo prueba).
           PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
         run: python scripts/publicar_youtube.py
 
@@ -52,3 +52,12 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # Se ejecuta incluso si una versión individual tuvo error, para que los
+      # videos que sí quedaron publicados y registrados lleguen a la web.
+      - name: Sincronizar catálogo de videos de la web
+        if: always() && steps.instalar.outcome == 'success' && steps.publicar.outcome != 'cancelled'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/sincronizar_videos_web.py
