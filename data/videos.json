@@ -1,0 +1,70 @@
+{
+  "actualizado": "2026-12-15T17:13:49.043737+00:00",
+  "videos": [
+    {
+      "estado": "publicado",
+      "video_id": "fqMMb91n8QA",
+      "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
+      "tema": "gen",
+      "categoria": "Chile",
+      "descripcion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco, que se extenderán por cuatro días.",
+      "fuentes": [
+        "24 Horas",
+        "BioBioChile"
+      ],
+      "url": "https://www.youtube.com/watch?v=fqMMb91n8QA",
+      "miniatura": "https://img.youtube.com/vi/fqMMb91n8QA/maxresdefault.jpg",
+      "fecha": "2026-12-15T06:34:54.163650+00:00",
+      "position": -1797316494,
+      "release": "borrador-20261212-232935"
+    },
+    {
+      "estado": "publicado",
+      "video_id": "IpIpYeD1o-I",
+      "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
+      "tema": "mun",
+      "categoria": "Actualidad",
+      "descripcion": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela vinculadas al conflicto político de las últimas dos décadas.",
+      "fuentes": [
+        "BBC Mundo"
+      ],
+      "url": "https://www.youtube.com/watch?v=IpIpYeD1o-I",
+      "miniatura": "https://img.youtube.com/vi/IpIpYeD1o-I/maxresdefault.jpg",
+      "fecha": "2026-12-15T06:34:54.163650+00:00",
+      "position": -1797316494,
+      "release": "borrador-20261215-051430"
+    },
+    {
+      "estado": "publicado",
+      "video_id": "LSDyQUdhEqs",
+      "titulo": "Marcelo Díaz publica video contra Colo Colo",
+      "tema": "dep",
+      "categoria": "Actualidad",
+      "descripcion": "Marcelo Díaz publica un video contra Colo Colo tras el título de la U en la Copa Chile.",
+      "fuentes": [
+        "Emol"
+      ],
+      "url": "https://www.youtube.com/watch?v=LSDyQUdhEqs",
+      "miniatura": "https://img.youtube.com/vi/LSDyQUdhEqs/maxresdefault.jpg",
+      "fecha": "2026-12-15T06:34:54.163650+00:00",
+      "position": -1797316494,
+      "release": "borrador-20261215-053915"
+    },
+    {
+      "estado": "publicado",
+      "video_id": "0PpFNkOURU8",
+      "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
+      "tema": "pol",
+      "categoria": "Actualidad",
+      "descripcion": "Oficialismo se reúne en secreto en Cerro Castillo en medio de la baja aprobación de Kast.",
+      "fuentes": [
+        "BioBioChile"
+      ],
+      "url": "https://www.youtube.com/watch?v=0PpFNkOURU8",
+      "miniatura": "https://img.youtube.com/vi/0PpFNkOURU8/maxresdefault.jpg",
+      "fecha": "2026-12-15T06:34:54.163650+00:00",
+      "position": -1797316494,
+      "release": "borrador-20261214-010258"
+    }
+  ]
+}
