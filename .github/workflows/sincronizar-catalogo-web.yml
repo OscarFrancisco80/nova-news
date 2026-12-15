@@ -1,62 +1,28 @@
-name: Publicar en YouTube
+name: Sincronizar catálogo web Nova News
 
-# Publica lo solicitado y respeta las fechas programadas en hora de Chile.
-# Después sincroniza el catálogo web directamente en GitHub: no depende de
-# solicitudes POST al hosting ni modifica los otros sitios de la cuenta.
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# Evita dos publicaciones simultáneas y posibles duplicados.
-concurrency:
-  group: publicar-youtube
-  cancel-in-progress: false
-
 jobs:
-  publicar:
+  sincronizar:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        id: instalar
-        run: pip install google-api-python-client google-auth requests
+        run: pip install requests
 
-      - name: Publicar videos aprobados
-        id: publicar
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
-        run: python scripts/publicar_youtube.py
-
-      - name: Guardar registro de publicaciones
-        if: always()
-        run: |
-          git config user.name "nova-bot"
-          git config user.email "nova-bot@users.noreply.github.com"
-          git add publicaciones/registro.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "Registro de publicaciones en YouTube"
-            git pull --rebase
-            git push
-          fi
-
-      # Se ejecuta incluso si una versión individual tuvo error, para que los
-      # videos que sí quedaron publicados y registrados lleguen a la web.
-      - name: Sincronizar catálogo de videos de la web
-        if: always() && steps.instalar.outcome == 'success' && steps.publicar.outcome != 'cancelled'
+      - name: Sincronizar videos publicados
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
