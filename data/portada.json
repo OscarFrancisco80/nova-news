@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-15T23:45:56.700Z",
+  "actualizado": "2026-12-15T23:46:06.278Z",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -45,21 +45,6 @@
       "article_url": "manual-1797119391030",
       "position": 1,
       "status": "aprobado"
-    },
-    {
-      "id": "video-1797312636134",
-      "news_id": "",
-      "title": "",
-      "category": "Actualidad",
-      "youtube_url": "",
-      "thumbnail": "",
-      "duration": "",
-      "summary": "",
-      "source": "",
-      "source_url": "",
-      "article_url": "",
-      "position": 1,
-      "status": "borrador"
     },
     {
       "id": "video-1797312638055",
