@@ -1,0 +1,69 @@
+name: Sincronizar portada NOVA NEWS con hosting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - data/portada.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-portada-hosting
+  cancel-in-progress: true
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener la versión más reciente de main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validar JSON de portada
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/portada.json")
+          if not path.is_file():
+              raise SystemExit("No existe data/portada.json")
+
+          with path.open("r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if not isinstance(data, dict):
+              raise SystemExit("La raíz de portada.json debe ser un objeto")
+          if not isinstance(data.get("notas"), list):
+              raise SystemExit("portada.json debe contener notas como arreglo")
+          if not isinstance(data.get("videos"), list):
+              raise SystemExit("portada.json debe contener videos como arreglo")
+
+          print(
+              "JSON válido:",
+              len(data["notas"]), "notas y",
+              len(data["videos"]), "videos"
+          )
+          PY
+
+      - name: Enviar portada al hosting
+        env:
+          NOVA_PORTADA_SYNC_TOKEN: ${{ secrets.NOVA_PORTADA_SYNC_TOKEN }}
+          NOVA_PORTADA_SYNC_URL: https://novanews.cl/sync-portada.php
+        run: |
+          if [ -z "$NOVA_PORTADA_SYNC_TOKEN" ]; then
+            echo "Falta configurar el secreto NOVA_PORTADA_SYNC_TOKEN en GitHub."
+            exit 1
+          fi
+
+          curl --silent --show-error --fail-with-body \
+            --request POST \
+            --header "Authorization: Bearer ${NOVA_PORTADA_SYNC_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data-binary "@data/portada.json" \
+            "$NOVA_PORTADA_SYNC_URL"
