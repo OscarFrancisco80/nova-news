@@ -17,7 +17,7 @@
   "borrador-20261212-232935": {
     "enlace": "https://www.youtube.com/watch?v=fqMMb91n8QA",
     "estado": "publicado",
-    "fecha": "2026-12-15T05:25:01.194950+00:00",
+    "fecha": "2026-12-15T05:48:16.399967+00:00",
     "nota": "",
     "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
     "video_id": "fqMMb91n8QA"
@@ -25,7 +25,7 @@
   "borrador-20261214-010258": {
     "enlace": "https://www.youtube.com/watch?v=0PpFNkOURU8",
     "estado": "publicado",
-    "fecha": "2026-12-15T05:25:01.194950+00:00",
+    "fecha": "2026-12-15T05:48:16.399967+00:00",
     "nota": "",
     "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
     "video_id": "0PpFNkOURU8"
@@ -33,10 +33,18 @@
   "borrador-20261215-051430": {
     "enlace": "https://www.youtube.com/watch?v=IpIpYeD1o-I",
     "estado": "publicado",
-    "fecha": "2026-12-15T05:25:01.194950+00:00",
+    "fecha": "2026-12-15T05:48:16.399967+00:00",
     "nota": "",
     "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
     "video_id": "IpIpYeD1o-I"
+  },
+  "borrador-20261215-053915": {
+    "enlace": "https://www.youtube.com/watch?v=LSDyQUdhEqs",
+    "estado": "publicado",
+    "fecha": "2026-12-15T05:48:16.399967+00:00",
+    "nota": "",
+    "titulo": "Marcelo Díaz publica video contra Colo Colo",
+    "video_id": "LSDyQUdhEqs"
   },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
