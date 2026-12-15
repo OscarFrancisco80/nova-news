@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Sincroniza las publicaciones confirmadas de YouTube con data/videos.json.
+
+No realiza solicitudes al hosting. Usa GitHub Contents API y el GITHUB_TOKEN
+con permiso contents: write del workflow.
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import json
+import os
+import re
+import sys
+from typing import Any
+
+import requests
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "").strip()
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+API = "https://api.github.com"
+RUTA_REGISTRO = "publicaciones/registro.json"
+RUTA_CATALOGO = "data/videos.json"
+ZONA = dt.timezone.utc
+
+HEADERS = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+}
+
+# Se conservan desde el catálogo inicial de Nova News si el archivo del
+# repositorio todavía no existe. No se vuelven a subir a YouTube.
+VIDEOS_INICIALES = [
+    {
+        "estado": "publicado",
+        "video_id": "fqMMb91n8QA",
+        "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
+        "tema": "gen",
+        "categoria": "Chile",
+        "descripcion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco, que se extenderán por cuatro días.",
+        "fuentes": ["24 Horas", "BioBioChile"],
+        "url": "https://www.youtube.com/watch?v=fqMMb91n8QA",
+        "miniatura": "https://img.youtube.com/vi/fqMMb91n8QA/maxresdefault.jpg",
+    },
+    {
+        "estado": "publicado",
+        "video_id": "0PpFNkOURU8",
+        "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
+        "tema": "pol",
+        "categoria": "Actualidad",
+        "descripcion": "Oficialismo se reúne en secreto en Cerro Castillo en medio de la baja aprobación de Kast.",
+        "fuentes": ["BioBioChile"],
+        "url": "https://www.youtube.com/watch?v=0PpFNkOURU8",
+        "miniatura": "https://img.youtube.com/vi/0PpFNkOURU8/maxresdefault.jpg",
+    },
+]
+
+
+def api_get(url: str, **kwargs: Any) -> requests.Response:
+    response = requests.get(url, headers=HEADERS, timeout=45, **kwargs)
+    response.raise_for_status()
+    return response
+
+
+def api_json(url: str, **kwargs: Any) -> Any:
+    return api_get(url, **kwargs).json()
+
+
+def cargar_registro() -> dict[str, Any]:
+    if not os.path.exists(RUTA_REGISTRO):
+        print(f"AVISO: no existe {RUTA_REGISTRO}; no hay registros que sincronizar.")
+        return {}
+    with open(RUTA_REGISTRO, encoding="utf-8") as archivo:
+        datos = json.load(archivo)
+    return datos if isinstance(datos, dict) else {}
+
+
+def listar_releases() -> list[dict[str, Any]]:
+    salida: list[dict[str, Any]] = []
+    pagina = 1
+    while True:
+        bloque = api_json(
+            f"{API}/repos/{REPO}/releases",
+            params={"per_page": 100, "page": pagina},
+        )
+        if not bloque:
+            break
+        salida.extend(bloque)
+        if len(bloque) < 100:
+            break
+        pagina += 1
+    return salida
+
+
+def meta_desde_release(release: dict[str, Any]) -> dict[str, Any]:
+    meta: dict[str, Any] = {}
+    cuerpo = release.get("body") or ""
+    coincidencia = re.search(r"<!--\s*NOVA_META\s*([\s\S]*?)\s*NOVA_META\s*-->", cuerpo)
+    if coincidencia:
+        try:
+            valor = json.loads(coincidencia.group(1).strip())
+            if isinstance(valor, dict):
+                meta.update(valor)
+        except json.JSONDecodeError:
+            print(f"AVISO: NOVA_META inválido en {release.get('tag_name')}.")
+
+    for asset in release.get("assets", []):
+        nombre = str(asset.get("name", "")).lower()
+        if nombre not in ("metadata.json", "youtube.json"):
+            continue
+        try:
+            respuesta = requests.get(
+                asset.get("url") or asset.get("browser_download_url"),
+                headers={**HEADERS, "Accept": "application/octet-stream"},
+                timeout=90,
+            )
+            respuesta.raise_for_status()
+            try:
+                datos = respuesta.json()
+            except ValueError:
+                datos = json.loads(respuesta.content.decode("utf-8-sig"))
+            if isinstance(datos, dict):
+                meta.update(datos)
+        except Exception as error:  # metadata embebida puede bastar
+            print(f"AVISO: no se pudo leer {nombre} de {release.get('tag_name')}: {error}")
+    return meta
+
+
+def fecha_timestamp(valor: Any) -> int:
+    if not valor:
+        return 0
+    try:
+        fecha = dt.datetime.fromisoformat(str(valor).replace("Z", "+00:00"))
+        if fecha.tzinfo is None:
+            fecha = fecha.replace(tzinfo=ZONA)
+        return int(fecha.timestamp())
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
+def categoria_y_tema(meta: dict[str, Any]) -> tuple[str, str]:
+    tema = str(meta.get("tema") or meta.get("seccion") or meta.get("section") or "").strip().lower()
+    categoria = str(meta.get("categoria_web") or meta.get("categoria_publicacion") or "").strip()
+    if tema == "gen":
+        return "gen", "Chile"
+    if tema == "pol":
+        return "pol", "Actualidad"
+
+    candidata = str(meta.get("categoria") or categoria or "").strip()
+    if candidata.isdigit() or not candidata:
+        candidata = "Actualidad"
+    if not tema:
+        tema = "pol" if candidata.lower() in ("actualidad", "política", "politica", "mundo") else "gen"
+    return tema, candidata
+
+
+def fuentes_normalizadas(meta: dict[str, Any]) -> list[str] | str:
+    valor = meta.get("fuentes") or meta.get("sources") or meta.get("fuente") or "Nova News"
+    if isinstance(valor, list):
+        return [str(x).strip() for x in valor if str(x).strip()]
+    if isinstance(valor, str):
+        partes = [x.strip() for x in re.split(r"[,;\n]", valor) if x.strip()]
+        return partes or "Nova News"
+    return "Nova News"
+
+
+def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) -> dict[str, Any] | None:
+    estado = str(fila.get("estado") or "").strip().lower()
+    video_id = str(fila.get("video_id") or "").strip()
+    if estado != "publicado" or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        return None
+
+    meta = meta_desde_release(release)
+    privacidad = str(meta.get("privacidad") or "public").strip().lower()
+    if privacidad == "private":
+        print(f"OMITIDO {video_id}: el video está configurado como privado.")
+        return None
+    tema, categoria = categoria_y_tema(meta)
+    titulo = str(meta.get("titulo") or fila.get("titulo") or release.get("name") or "Video Nova News").strip()
+    descripcion = str(meta.get("descripcion") or meta.get("resumen") or meta.get("bajada") or "").strip()
+    formato = " ".join(str(meta.get(k) or "") for k in ("formato", "tipo_video", "tipo", "orientacion", "duracion")).lower()
+    es_short = any(p in formato for p in ("short", "vertical", "9:16"))
+    url = (
+        f"https://www.youtube.com/shorts/{video_id}"
+        if es_short
+        else f"https://www.youtube.com/watch?v={video_id}"
+    )
+
+    fecha = fila.get("fecha") or release.get("published_at") or release.get("created_at") or ""
+    marca = fecha_timestamp(fecha)
+    video: dict[str, Any] = {
+        "estado": "publicado",
+        "video_id": video_id,
+        "titulo": titulo,
+        "tema": tema,
+        "categoria": categoria,
+        "descripcion": descripcion,
+        "fuentes": fuentes_normalizadas(meta),
+        "url": url,
+        "miniatura": f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg",
+        "fecha": fecha,
+        "position": -marca if marca else 999,
+        "release": tag,
+    }
+    if es_short:
+        video["duracion"] = "Short vertical 9:16"
+    return video
+
+
+def leer_catalogo() -> tuple[dict[str, Any], str | None]:
+    url = f"{API}/repos/{REPO}/contents/{RUTA_CATALOGO}"
+    respuesta = requests.get(url, headers=HEADERS, params={"ref": "main"}, timeout=45)
+    if respuesta.status_code == 404:
+        return {"actualizado": "", "videos": []}, None
+    respuesta.raise_for_status()
+    contenido = respuesta.json()
+    try:
+        texto = base64.b64decode(contenido["content"]).decode("utf-8-sig")
+        catalogo = json.loads(texto)
+    except Exception as error:
+        raise RuntimeError(f"El archivo {RUTA_CATALOGO} existe pero no es JSON válido: {error}")
+    if isinstance(catalogo, list):
+        catalogo = {"actualizado": "", "videos": catalogo}
+    if not isinstance(catalogo, dict):
+        raise RuntimeError(f"{RUTA_CATALOGO} debe ser un objeto o una lista JSON.")
+    if not isinstance(catalogo.get("videos"), list):
+        catalogo["videos"] = []
+    return catalogo, contenido.get("sha")
+
+
+def guardar_catalogo(catalogo: dict[str, Any], sha: str | None) -> None:
+    contenido = json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n"
+    cuerpo: dict[str, Any] = {
+        "message": "Sincroniza videos publicados de YouTube con Nova News",
+        "content": base64.b64encode(contenido.encode("utf-8")).decode("ascii"),
+        "branch": "main",
+    }
+    if sha:
+        cuerpo["sha"] = sha
+    respuesta = requests.put(
+        f"{API}/repos/{REPO}/contents/{RUTA_CATALOGO}",
+        headers=HEADERS,
+        json=cuerpo,
+        timeout=60,
+    )
+    respuesta.raise_for_status()
+
+
+def main() -> None:
+    if not REPO or not TOKEN:
+        raise RuntimeError("Faltan GITHUB_REPOSITORY o GITHUB_TOKEN.")
+
+    registro = cargar_registro()
+    releases = {str(x.get("tag_name")): x for x in listar_releases() if x.get("tag_name")}
+    catalogo, sha = leer_catalogo()
+    videos = catalogo["videos"]
+
+    por_id: dict[str, dict[str, Any]] = {}
+    for fila in videos:
+        if not isinstance(fila, dict):
+            continue
+        vid = str(fila.get("video_id") or fila.get("youtube_id") or fila.get("id") or "").strip()
+        if vid:
+            por_id[vid] = fila
+
+    # Garantiza que los dos videos ya publicados permanezcan visibles, incluso
+    # en la primera ejecución si data/videos.json aún no existe en GitHub.
+    for fila in VIDEOS_INICIALES:
+        por_id.setdefault(fila["video_id"], fila.copy())
+
+    agregados = 0
+    actualizados = 0
+    for tag, fila in registro.items():
+        if not isinstance(fila, dict):
+            continue
+        release = releases.get(str(tag))
+        if not release:
+            continue
+        nuevo = registro_a_video(str(tag), fila, release)
+        if not nuevo:
+            continue
+        vid = nuevo["video_id"]
+        anterior = por_id.get(vid)
+        if anterior:
+            combinado = {**anterior, **{k: v for k, v in nuevo.items() if v not in ("", [], None)}}
+            if combinado != anterior:
+                actualizados += 1
+            por_id[vid] = combinado
+        else:
+            por_id[vid] = nuevo
+            agregados += 1
+
+    # Orden cronológico descendente: lo más reciente aparece primero.
+    salida = list(por_id.values())
+    salida.sort(key=lambda x: (int(x.get("position", 999)) if str(x.get("position", "999")).lstrip("-").isdigit() else 999, str(x.get("titulo") or "")))
+    catalogo["actualizado"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    catalogo["videos"] = salida
+
+    guardar_catalogo(catalogo, sha)
+    print(f"CATÁLOGO WEB SINCRONIZADO: {len(salida)} videos; nuevos: {agregados}; actualizados: {actualizados}.")
+    print(f"Archivo actualizado en GitHub: {RUTA_CATALOGO}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print(f"ERROR AL SINCRONIZAR CATÁLOGO WEB: {error}", file=sys.stderr)
+        raise
