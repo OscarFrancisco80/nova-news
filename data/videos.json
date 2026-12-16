@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T05:23:41.445228+00:00",
+  "actualizado": "2026-12-16T05:25:24.267797+00:00",
   "videos": [
     {
       "estado": "publicado",
@@ -14,8 +14,8 @@
       ],
       "url": "https://www.youtube.com/watch?v=fqMMb91n8QA",
       "miniatura": "https://img.youtube.com/vi/fqMMb91n8QA/maxresdefault.jpg",
-      "fecha": "2026-12-16T04:51:13.837130+00:00",
-      "position": -1797396673,
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
       "release": "borrador-20261212-232935"
     },
     {
@@ -30,8 +30,8 @@
       ],
       "url": "https://www.youtube.com/watch?v=IpIpYeD1o-I",
       "miniatura": "https://img.youtube.com/vi/IpIpYeD1o-I/maxresdefault.jpg",
-      "fecha": "2026-12-16T04:51:13.837130+00:00",
-      "position": -1797396673,
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
       "release": "borrador-20261215-051430"
     },
     {
@@ -46,9 +46,25 @@
       ],
       "url": "https://www.youtube.com/watch?v=LiE3KXmua1o",
       "miniatura": "https://img.youtube.com/vi/LiE3KXmua1o/maxresdefault.jpg",
-      "fecha": "2026-12-16T04:51:13.837130+00:00",
-      "position": -1797396673,
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
       "release": "borrador-20261216-044254"
+    },
+    {
+      "estado": "publicado",
+      "video_id": "yRYw4aaUknI",
+      "titulo": "Kast reaviva presión por cambio de gabinete",
+      "tema": "pol",
+      "categoria": "Actualidad",
+      "descripcion": "Kast hace mea culpa y reaviva presión por cambio de gabinete",
+      "fuentes": [
+        "BioBioChile"
+      ],
+      "url": "https://www.youtube.com/watch?v=yRYw4aaUknI",
+      "miniatura": "https://img.youtube.com/vi/yRYw4aaUknI/maxresdefault.jpg",
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
+      "release": "borrador-20261216-051507"
     },
     {
       "estado": "publicado",
@@ -62,8 +78,8 @@
       ],
       "url": "https://www.youtube.com/watch?v=LSDyQUdhEqs",
       "miniatura": "https://img.youtube.com/vi/LSDyQUdhEqs/maxresdefault.jpg",
-      "fecha": "2026-12-16T04:51:13.837130+00:00",
-      "position": -1797396673,
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
       "release": "borrador-20261215-053915"
     },
     {
@@ -78,8 +94,8 @@
       ],
       "url": "https://www.youtube.com/watch?v=0PpFNkOURU8",
       "miniatura": "https://img.youtube.com/vi/0PpFNkOURU8/maxresdefault.jpg",
-      "fecha": "2026-12-16T04:51:13.837130+00:00",
-      "position": -1797396673,
+      "fecha": "2026-12-16T05:25:02.624451+00:00",
+      "position": -1797398702,
       "release": "borrador-20261214-010258"
     }
   ]
