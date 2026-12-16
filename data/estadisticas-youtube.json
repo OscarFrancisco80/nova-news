@@ -1,33 +1,43 @@
 {
-  "actualizado": "2026-12-16T04:58:38+00:00",
+  "actualizado": "2026-12-16T12:30:54+00:00",
   "fuente": "YouTube Data API v3 · videos.list",
-  "videos_catalogo": 5,
-  "videos_consultados": 5,
+  "videos_catalogo": 7,
+  "videos_consultados": 7,
   "videos": {
     "fqMMb91n8QA": {
-      "viewCount": 20,
+      "viewCount": 21,
       "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
-      "actualizado": "2026-12-16T04:58:38+00:00"
+      "actualizado": "2026-12-16T12:30:54+00:00"
     },
     "IpIpYeD1o-I": {
-      "viewCount": 505,
+      "viewCount": 556,
       "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
-      "actualizado": "2026-12-16T04:58:38+00:00"
+      "actualizado": "2026-12-16T12:30:54+00:00"
     },
     "LSDyQUdhEqs": {
-      "viewCount": 804,
+      "viewCount": 920,
       "titulo": "Marcelo Díaz publica video contra Colo Colo",
-      "actualizado": "2026-12-16T04:58:38+00:00"
+      "actualizado": "2026-12-16T12:30:54+00:00"
     },
     "0PpFNkOURU8": {
-      "viewCount": 394,
+      "viewCount": 425,
       "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
-      "actualizado": "2026-12-16T04:58:38+00:00"
+      "actualizado": "2026-12-16T12:30:54+00:00"
     },
     "LiE3KXmua1o": {
-      "viewCount": 0,
+      "viewCount": 4,
       "titulo": "El Grinch llegó al Senado: Diputados critican a Vlado Mirosevic",
-      "actualizado": "2026-12-16T04:58:38+00:00"
+      "actualizado": "2026-12-16T12:30:54+00:00"
+    },
+    "yRYw4aaUknI": {
+      "viewCount": 23,
+      "titulo": "Kast reaviva presión por cambio de gabinete",
+      "actualizado": "2026-12-16T12:30:54+00:00"
+    },
+    "LYrjJOzHzJk": {
+      "viewCount": 17,
+      "titulo": "Mirosevic convoca sesión para el 24 de diciembre por reforma migratoria",
+      "actualizado": "2026-12-16T12:30:54+00:00"
     }
   }
 }
