@@ -1,9 +1,10 @@
 {
-  "actualizado": "2026-12-16T00:57:10.735358-03:00",
+  "actualizado": "2026-12-16T01:11:11.733043-03:00",
   "fuente": "YouTube Analytics API v2",
-  "canal": "MINE",
+  "metodo": "Suma de visualizaciones mensuales por video",
   "periodo": "2026-12",
   "inicio": "2026-12-01",
   "fin": "2026-12-16",
+  "videos_consultados": 1,
   "visualizaciones": 19
 }
