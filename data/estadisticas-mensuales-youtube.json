@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-16T11:43:15.263159-03:00",
+  "actualizado": "2026-12-16T11:49:18.622663-03:00",
   "fuente": "YouTube Analytics API v2",
-  "canal": "UCQ9SG21WHaeEVfAk6VCPocA",
-  "metodo": "Suma de visualizaciones mensuales por video",
+  "metodo": "Consulta individual de cada video publicado",
   "periodo": "2026-12",
   "inicio": "2026-12-01",
   "fin": "2026-12-16",
-  "videos_consultados": 1,
-  "visualizaciones": 19
+  "videos_consultados": 0,
+  "visualizaciones": 0,
+  "detalle": []
 }
