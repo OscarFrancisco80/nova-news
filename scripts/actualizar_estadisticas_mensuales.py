@@ -7,10 +7,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+VIDEOS_FILE = BASE_DIR / "data" / "videos.json"
 OUTPUT_FILE = BASE_DIR / "data" / "estadisticas-mensuales-youtube.json"
 
 CHANNEL_ID = "UCQ9SG21WHaeEVfAk6VCPocA"
-MAX_RESULTADOS = 200
 
 
 def api_request(url, data=None, headers=None):
@@ -22,6 +22,30 @@ def api_request(url, data=None, headers=None):
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def obtener_videos():
+    contenido = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
+
+    if isinstance(contenido, dict):
+        videos = contenido.get("videos", [])
+    else:
+        videos = contenido
+
+    resultado = []
+    vistos = set()
+
+    for video in videos:
+        if video.get("estado") != "publicado":
+            continue
+
+        video_id = video.get("id")
+
+        if video_id and video_id not in vistos:
+            resultado.append(video_id)
+            vistos.add(video_id)
+
+    return resultado
 
 
 def main():
@@ -43,65 +67,60 @@ def main():
     token_response = api_request(
         "https://oauth2.googleapis.com/token",
         data=token_data,
-        headers={
-            "Content-Type": "application/x-www-form-urlencoded"
-        }
+        headers={"Content-Type": "application/x-www-form-urlencoded"}
     )
 
     access_token = token_response["access_token"]
 
+    videos = obtener_videos()
     total_visualizaciones = 0
-    total_videos = 0
-    inicio_pagina = 1
+    videos_consultados = 0
+    resultados = []
 
-    while True:
+    for video_id in videos:
         params = urllib.parse.urlencode({
             "ids": f"channel=={CHANNEL_ID}",
             "startDate": inicio.isoformat(),
             "endDate": fin.isoformat(),
             "metrics": "views",
-            "dimensions": "video",
-            "sort": "-views",
-            "maxResults": MAX_RESULTADOS,
-            "startIndex": inicio_pagina
+            "filters": f"video=={video_id}"
         })
 
-        report = api_request(
-            "https://youtubeanalytics.googleapis.com/v2/reports?" + params,
-            headers={
-                "Authorization": f"Bearer {access_token}"
-            }
-        )
+        url = "https://youtubeanalytics.googleapis.com/v2/reports?" + params
 
-        filas = report.get("rows", [])
+        try:
+            respuesta = api_request(
+                url,
+                headers={"Authorization": f"Bearer {access_token}"}
+            )
 
-        if not filas:
-            break
+            filas = respuesta.get("rows", [])
+            vistas = int(filas[0][0]) if filas else 0
 
-        for fila in filas:
-            total_visualizaciones += int(fila[1])
-            total_videos += 1
+            total_visualizaciones += vistas
+            videos_consultados += 1
 
-        print(
-            f"Página desde {inicio_pagina}: "
-            f"{len(filas)} videos consultados"
-        )
+            resultados.append({
+                "video_id": video_id,
+                "visualizaciones": vistas
+            })
 
-        if len(filas) < MAX_RESULTADOS:
-            break
+            print(f"Video {video_id}: {vistas} visualizaciones")
 
-        inicio_pagina += MAX_RESULTADOS
+        except Exception as error:
+            print(f"ERROR en video {video_id}: {error}")
+            raise
 
     resultado = {
         "actualizado": ahora.isoformat(),
         "fuente": "YouTube Analytics API v2",
-        "canal": CHANNEL_ID,
-        "metodo": "Suma de visualizaciones mensuales por video",
+        "metodo": "Consulta individual de cada video publicado",
         "periodo": ahora.strftime("%Y-%m"),
         "inicio": inicio.isoformat(),
         "fin": fin.isoformat(),
-        "videos_consultados": total_videos,
-        "visualizaciones": total_visualizaciones
+        "videos_consultados": videos_consultados,
+        "visualizaciones": total_visualizaciones,
+        "detalle": resultados
     }
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
