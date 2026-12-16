@@ -1,8 +1,8 @@
-
 import json
 import os
 import urllib.parse
 import urllib.request
+import urllib.error
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -21,8 +21,27 @@ def api_request(url, data=None, headers=None):
         headers=headers or {},
         method="POST" if data is not None else "GET"
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        body = error.read().decode("utf-8", errors="replace")
+        try:
+            detail = json.loads(body)
+            if "error" in detail:
+                safe_detail = {
+                    "error": detail.get("error"),
+                    "error_description": detail.get("error_description")
+                }
+            else:
+                safe_detail = {"respuesta": "Error HTTP de Google"}
+        except json.JSONDecodeError:
+            safe_detail = {"respuesta": "Error HTTP de Google"}
+
+        raise RuntimeError(
+            f"Google respondió HTTP {error.code}: "
+            f"{json.dumps(safe_detail, ensure_ascii=False)}"
+        ) from None
 
 
 def main():
@@ -45,7 +64,7 @@ def main():
     ))
 
     if not ids:
-        raise RuntimeError("No se encontraron videos publicados en videos.json")
+        raise RuntimeError("No se encontraron videos publicados")
 
     print(f"Videos publicados encontrados: {len(ids)}")
 
@@ -84,8 +103,8 @@ def main():
 
         filas = respuesta.get("rows", [])
         vistas = int(filas[0][0]) if filas else 0
-
         total += vistas
+
         detalle.append({
             "video_id": video_id,
             "visualizaciones": vistas
