@@ -26,11 +26,7 @@ def api_request(url, data=None, headers=None):
 
 def obtener_videos():
     contenido = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
-
-    if isinstance(contenido, dict):
-        videos = contenido.get("videos", [])
-    else:
-        videos = contenido
+    videos = contenido.get("videos", [])
 
     resultado = []
     vistos = set()
@@ -39,7 +35,7 @@ def obtener_videos():
         if video.get("estado") != "publicado":
             continue
 
-        video_id = video.get("id")
+        video_id = video.get("video_id")
 
         if video_id and video_id not in vistos:
             resultado.append(video_id)
@@ -71,10 +67,11 @@ def main():
     )
 
     access_token = token_response["access_token"]
-
     videos = obtener_videos()
+
+    print(f"Videos publicados encontrados: {len(videos)}")
+
     total_visualizaciones = 0
-    videos_consultados = 0
     resultados = []
 
     for video_id in videos:
@@ -88,28 +85,22 @@ def main():
 
         url = "https://youtubeanalytics.googleapis.com/v2/reports?" + params
 
-        try:
-            respuesta = api_request(
-                url,
-                headers={"Authorization": f"Bearer {access_token}"}
-            )
+        respuesta = api_request(
+            url,
+            headers={"Authorization": f"Bearer {access_token}"}
+        )
 
-            filas = respuesta.get("rows", [])
-            vistas = int(filas[0][0]) if filas else 0
+        filas = respuesta.get("rows", [])
+        vistas = int(filas[0][0]) if filas else 0
 
-            total_visualizaciones += vistas
-            videos_consultados += 1
+        total_visualizaciones += vistas
 
-            resultados.append({
-                "video_id": video_id,
-                "visualizaciones": vistas
-            })
+        resultados.append({
+            "video_id": video_id,
+            "visualizaciones": vistas
+        })
 
-            print(f"Video {video_id}: {vistas} visualizaciones")
-
-        except Exception as error:
-            print(f"ERROR en video {video_id}: {error}")
-            raise
+        print(f"Video {video_id}: {vistas} visualizaciones")
 
     resultado = {
         "actualizado": ahora.isoformat(),
@@ -118,7 +109,7 @@ def main():
         "periodo": ahora.strftime("%Y-%m"),
         "inicio": inicio.isoformat(),
         "fin": fin.isoformat(),
-        "videos_consultados": videos_consultados,
+        "videos_consultados": len(resultados),
         "visualizaciones": total_visualizaciones,
         "detalle": resultados
     }
