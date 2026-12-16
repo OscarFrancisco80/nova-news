@@ -1,0 +1,28 @@
+{
+  "actualizado": "2026-12-16T00:24:30+00:00",
+  "fuente": "YouTube Data API v3 · videos.list",
+  "videos_catalogo": 4,
+  "videos_consultados": 4,
+  "videos": {
+    "fqMMb91n8QA": {
+      "viewCount": 20,
+      "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
+      "actualizado": "2026-12-16T00:24:30+00:00"
+    },
+    "IpIpYeD1o-I": {
+      "viewCount": 427,
+      "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
+      "actualizado": "2026-12-16T00:24:30+00:00"
+    },
+    "LSDyQUdhEqs": {
+      "viewCount": 496,
+      "titulo": "Marcelo Díaz publica video contra Colo Colo",
+      "actualizado": "2026-12-16T00:24:30+00:00"
+    },
+    "0PpFNkOURU8": {
+      "viewCount": 367,
+      "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
+      "actualizado": "2026-12-16T00:24:30+00:00"
+    }
+  }
+}
