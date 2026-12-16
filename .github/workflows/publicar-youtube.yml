@@ -1,54 +1,45 @@
 name: Publicar en YouTube
 
-# Publicación automática y sincronización del catálogo web.
-# La ejecución manual permite sincronizar sin publicar videos.
 on:
   schedule:
     - cron: "*/5 * * * *"
-
   workflow_dispatch:
-    inputs:
-      accion:
-        description: "Qué quieres ejecutar"
-        required: true
-        type: choice
-        default: sincronizar
-        options:
-          - sincronizar
-          - publicar
 
 permissions:
   contents: write
 
-# Evita ejecuciones simultáneas y posibles duplicados.
 concurrency:
-  group: publicar-youtube
+  group: nova-publicar-youtube
   cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Preparar Python
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Instalar dependencias
         id: instalar
-        run: pip install google-api-python-client google-auth requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-api-python-client google-auth requests
 
-      # En la programación automática publica normalmente.
-      # Manualmente, solo publica si se selecciona "publicar".
-      - name: Publicar videos aprobados
+      - name: Ejecutar publicador Nova News
         id: publicar
-        if: github.event_name == 'schedule' || inputs.accion == 'publicar'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -56,23 +47,21 @@ jobs:
           PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
         run: python scripts/publicar_youtube.py
 
-      # Guarda el registro cuando se ejecuta el publicador.
       - name: Guardar registro de publicaciones
-        if: always() && (github.event_name == 'schedule' || inputs.accion == 'publicar')
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "nova-bot"
           git config user.email "nova-bot@users.noreply.github.com"
-          git add publicaciones/registro.json 2>/dev/null || true
+          git add publicaciones/registro.json
           if ! git diff --cached --quiet; then
-            git commit -m "Registro de publicaciones en YouTube"
-            git pull --rebase
-            git push
+            git commit -m "Actualiza registro de publicaciones YouTube"
+            git push origin HEAD:main
           fi
 
-      # Sincroniza el catálogo sin publicar cuando se elige ese modo.
-      # En el modo de publicación también sincroniza al terminar.
-      - name: Sincronizar catálogo de videos de la web
-        if: always() && steps.instalar.outcome == 'success' && (github.event_name == 'schedule' || inputs.accion == 'sincronizar' || (inputs.accion == 'publicar' && steps.publicar.outcome != 'cancelled'))
+      - name: Sincronizar videos y parejas confirmadas en Nova News
+        if: always() && steps.instalar.outcome == 'success' && steps.publicar.outcome != 'cancelled'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
