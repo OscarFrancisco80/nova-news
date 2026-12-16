@@ -1,25 +1,21 @@
-
 #!/usr/bin/env python3
 """
 Nova News · Publicación automática en YouTube.
 
-Reglas:
-- Solo publica versiones aprobadas.
-- Exige que se haya pulsado Publicar.
-- Respeta fechas programadas en hora de Chile.
-- Registra inmediatamente el ID recibido por YouTube.
-- Recupera videos existentes sin volver a subirlos.
-- Un fallo de miniatura no cancela la publicación.
-- Evita duplicados cuando una subida queda en estado incierto.
-"""
+Se publica solo si la Versión está Aprobada (normal, nombre sin «No aprobado:»,
+«Archivado:» ni «Borrador:») Y se pulsó «PUBLICAR» en el editor, que aprueba conjuntamente la nota y el video.
 
+Cada Versión debe traer como archivos adjuntos:
+  - el video (.mp4)
+  - la miniatura (.jpg o .png, máx. 2 MB)
+  - youtube.json con los datos de publicación (ver docs/PUBLICACION_YOUTUBE.md)
+"""
 import datetime as dt
 import json
 import os
 import re
 import sys
 import tempfile
-import time
 from zoneinfo import ZoneInfo
 
 import requests
@@ -30,32 +26,18 @@ from googleapiclient.http import MediaFileUpload
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 GH = "https://api.github.com"
-
 GH_HEADERS = {
     "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
     "Accept": "application/vnd.github+json",
 }
-
 ZONA = ZoneInfo("America/Santiago")
 REGISTRO = "publicaciones/registro.json"
-
-PREFIJOS_EXCLUIR = (
-    "borrador:",
-    "no aprobado:",
-    "archivado:",
-    "rechazado:",
-    "pendiente:",
-)
-
+ARCHIVOS_DATOS = ("youtube.json", "metadata.json")
+RUTA_PORTADA = "data/portada.json"
+PREFIJOS_EXCLUIR = ("borrador:", "no aprobado:", "archivado:", "rechazado:", "pendiente:")
 PRIVACIDADES = ("public", "unlisted", "private")
-
-INI = "<!-- NOVA-YOUTUBE-INICIO -->"
-FIN = "<!-- NOVA-YOUTUBE-FIN -->"
-
-ACTIVO = (
-    os.environ.get("PUBLICACION_ACTIVA", "").strip().lower() == "si"
-)
-
+INI, FIN = "<!-- NOVA-YOUTUBE-INICIO -->", "<!-- NOVA-YOUTUBE-FIN -->"
+ACTIVO = os.environ.get("PUBLICACION_ACTIVA", "").strip().lower() == "si"
 AHORA = dt.datetime.now(dt.timezone.utc)
 resumen = []
 
@@ -64,358 +46,245 @@ class Faltante(Exception):
     pass
 
 
-# --------------------------------------------------
-# GITHUB
-# --------------------------------------------------
-
+# ---------- GitHub ----------
 def listar_releases():
     pagina = 1
-
     while True:
-        r = requests.get(
-            f"{GH}/repos/{REPO}/releases",
-            headers=GH_HEADERS,
-            params={"per_page": 100, "page": pagina},
-            timeout=30,
-        )
-
+        r = requests.get(f"{GH}/repos/{REPO}/releases", headers=GH_HEADERS,
+                         params={"per_page": 100, "page": pagina}, timeout=30)
         r.raise_for_status()
         datos = r.json()
-
         if not datos:
             return
-
         yield from datos
         pagina += 1
 
 
 def es_aprobado(rel):
+    """Aprobado = Versión normal (ni borrador ni Pre-release) cuyo NOMBRE no empieza con una marca
+    de rechazo o archivo. Es la misma regla que usa la página Videos."""
     if rel.get("draft") or rel.get("prerelease"):
         return False
-
-    nombre = (rel.get("name") or "").strip().lower()
-
-    return not nombre.startswith(PREFIJOS_EXCLUIR)
+    return not (rel.get("name") or "").strip().lower().startswith(PREFIJOS_EXCLUIR)
 
 
 def publicacion_solicitada(rel):
-    m = re.search(
-        r"<!--\s*NOVA_PUBLICAR\s*(\{.*?\})?\s*-->",
-        rel.get("body") or "",
-        re.S,
-    )
-
+    """None si no existe la autorización final del editor; si existe, devuelve su vínculo."""
+    m = re.search(r"<!--\s*NOVA_PUBLICAR\s*(\{.*?\})?\s*-->", rel.get("body") or "", re.S)
     if not m:
         return None
-
     try:
         return json.loads(m.group(1)) if m.group(1) else {}
     except ValueError:
         return {}
 
 
-def obtener_id_release(rel):
-    m = re.search(
-        r"<!--\s*YOUTUBE_ID:([a-zA-Z0-9_-]+)\s*-->",
-        rel.get("body") or "",
-    )
 
-    return m.group(1) if m else None
+def marcador(rel, nombre):
+    patron = r"<!--\s*" + re.escape(nombre) + r"\s*(\{.*?\})?\s*-->"
+    m = re.search(patron, rel.get("body") or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1)) if m.group(1) else {}
+    except ValueError:
+        raise Faltante(f"marcador {nombre} no contiene JSON válido")
 
+
+def cargar_portada():
+    url = f"{GH}/repos/{REPO}/contents/{RUTA_PORTADA}"
+    r = requests.get(url, headers=GH_HEADERS, params={"ref": "main"}, timeout=30)
+    r.raise_for_status()
+    try:
+        import base64
+        datos = json.loads(base64.b64decode(r.json()["content"]).decode("utf-8-sig"))
+    except Exception as e:
+        raise Faltante(f"no se pudo leer {RUTA_PORTADA}: {e}")
+    if not isinstance(datos, dict) or not isinstance(datos.get("notas"), list) or not isinstance(datos.get("videos"), list):
+        raise Faltante(f"{RUTA_PORTADA} no contiene listas notas y videos")
+    return datos
+
+
+def validar_pareja(rel, pedido):
+    pareja = marcador(rel, "NOVA_PAREJA")
+    if not isinstance(pareja, dict):
+        raise Faltante("el Release no tiene vínculo NOVA_PAREJA")
+    for campo in ("news_id", "nota_id", "video_id", "release_tag", "request_id"):
+        if not pareja.get(campo):
+            raise Faltante(f"falta {campo} en NOVA_PAREJA")
+    if pareja.get("release_tag") != rel.get("tag_name"):
+        raise Faltante("el tag del Release no coincide con NOVA_PAREJA")
+    if not isinstance(pedido, dict) or any(pedido.get(k) != pareja.get(k) for k in ("news_id", "nota_id", "video_id", "release_tag", "request_id")):
+        raise Faltante("NOVA_PUBLICAR no coincide con el vínculo aprobado")
+    portada = cargar_portada()
+    nota = next((x for x in portada["notas"] if str(x.get("id")) == str(pareja["nota_id"])), None)
+    video = next((x for x in portada["videos"] if str(x.get("id")) == str(pareja["video_id"])), None)
+    if not nota or not video:
+        raise Faltante("no existe la nota o el video vinculado en data/portada.json")
+    news_id = str(pareja["news_id"])
+    if str(nota.get("news_id") or nota.get("id")) != news_id or str(video.get("news_id") or "") != news_id:
+        raise Faltante("nota y video no comparten el mismo news_id")
+    if nota.get("approval_status") != "aprobado" or video.get("approval_status") != "aprobado":
+        raise Faltante("la nota y el video no tienen aprobación editorial conjunta")
+    if nota.get("status") not in ("revision", "aprobado") or video.get("status") not in ("revision", "aprobado"):
+        raise Faltante("la nota o el video dejaron de estar habilitados para publicación")
+    if str(video.get("release_tag") or "") != str(rel.get("tag_name")):
+        raise Faltante("el video aprobado no apunta a este Release")
+    return {"pareja": pareja, "nota": nota, "video": video}
+
+
+def validar_archivo_tecnico(rel, carpeta):
+    a = asset(rel, nombre="validacion.json")
+    if not a:
+        raise Faltante("falta validacion.json; no se permite publicar sin validación técnica")
+    try:
+        with open(descargar(a, carpeta), encoding="utf-8-sig") as f:
+            informe = json.load(f)
+    except Exception as e:
+        raise Faltante(f"validacion.json no se pudo leer: {e}")
+    if not isinstance(informe, dict) or informe.get("aprobado_tecnicamente") is not True:
+        raise Faltante("el video no superó la validación técnica (aprobado_tecnicamente no es true)")
+    return informe
 
 def asset(rel, nombre=None, extension=None):
     for a in rel.get("assets", []):
         n = a["name"].lower()
-
-        if nombre and n == nombre.lower():
+        if (nombre and n == nombre.lower()) or (extension and n.endswith(extension)):
             return a
-
-        if extension and n.endswith(extension):
-            return a
-
     return None
 
 
 def descargar(a, carpeta):
-    if not a:
-        raise Faltante("No se encontró el archivo adjunto.")
-
     ruta = os.path.join(carpeta, a["name"])
-
-    with requests.get(
-        a["url"],
-        headers={
-            **GH_HEADERS,
-            "Accept": "application/octet-stream",
-        },
-        stream=True,
-        timeout=300,
-    ) as r:
-
+    with requests.get(a["url"], headers={**GH_HEADERS, "Accept": "application/octet-stream"},
+                      stream=True, timeout=300) as r:
         r.raise_for_status()
-
         with open(ruta, "wb") as f:
             for trozo in r.iter_content(1024 * 1024):
-                if trozo:
-                    f.write(trozo)
-
+                f.write(trozo)
     return ruta
 
 
 def anotar_en_release(rel, texto):
+    """Escribe el resultado dentro de la descripción de la Versión."""
     body = rel.get("body") or ""
-
     bloque = f"{INI}\n{texto}\n{FIN}"
-
     if INI in body and FIN in body:
-        body = re.sub(
-            re.escape(INI) + ".*?" + re.escape(FIN),
-            lambda _: bloque,
-            body,
-            flags=re.S,
-        )
+        body = re.sub(re.escape(INI) + ".*?" + re.escape(FIN), lambda _: bloque, body, flags=re.S)
     else:
         body = body.rstrip() + "\n\n" + bloque
-
-    r = requests.patch(
-        f"{GH}/repos/{REPO}/releases/{rel['id']}",
-        headers=GH_HEADERS,
-        json={"body": body},
-        timeout=30,
-    )
-
+    r = requests.patch(f"{GH}/repos/{REPO}/releases/{rel['id']}", headers=GH_HEADERS,
+                       json={"body": body}, timeout=30)
     r.raise_for_status()
 
 
-# --------------------------------------------------
-# REGISTRO
-# --------------------------------------------------
-
+# ---------- Registro y avisos ----------
 def cargar_registro():
     try:
         with open(REGISTRO, encoding="utf-8") as f:
-            datos = json.load(f)
-
-            if isinstance(datos, dict):
-                return datos
-
+            return json.load(f)
     except FileNotFoundError:
-        pass
-
-    return {}
+        return {}
 
 
 def guardar_registro(reg):
     os.makedirs(os.path.dirname(REGISTRO), exist_ok=True)
-
-    temporal = REGISTRO + ".tmp"
-
-    with open(temporal, "w", encoding="utf-8") as f:
-        json.dump(
-            reg,
-            f,
-            ensure_ascii=False,
-            indent=2,
-            sort_keys=True,
-        )
-
-    os.replace(temporal, REGISTRO)
+    with open(REGISTRO, "w", encoding="utf-8") as f:
+        json.dump(reg, f, ensure_ascii=False, indent=2, sort_keys=True)
 
 
 def notificar(titulo, mensaje):
     tema = os.environ.get("NTFY_TOPIC")
-
-    if not tema:
-        return
-
-    try:
-        requests.post(
-            f"https://ntfy.sh/{tema}",
-            data=mensaje.encode(),
-            headers={"Title": titulo.encode("utf-8")},
-            timeout=15,
-        )
-    except requests.RequestException:
-        pass
+    if tema:
+        try:
+            requests.post(f"https://ntfy.sh/{tema}", data=mensaje.encode(),
+                          headers={"Title": titulo.encode("utf-8")}, timeout=15)
+        except requests.RequestException:
+            pass
 
 
-def registrar_error(reg, rel, msg):
-    tag = rel["tag_name"]
-    previo = reg.get(tag, {})
-
-    resumen.append(f"| {tag} | ❌ {msg} |")
-
-    reg[tag] = {
-        **previo,
-        "estado": (
-            "revision_manual"
-            if previo.get("estado") == "subiendo"
-            else "error"
-        ),
-        "ultimo_error": msg,
-        "fecha": AHORA.isoformat(),
-    }
-
-    guardar_registro(reg)
-
-    try:
-        anotar_en_release(
-            rel,
-            f"**YouTube:** ❌ no publicado — {msg}",
-        )
-    except requests.RequestException:
-        pass
-
-    notificar(
-        "Nova News · YouTube: error",
-        f"{tag}: {msg}",
-    )
-
-
-# --------------------------------------------------
-# VALIDACIÓN
-# --------------------------------------------------
-
+# ---------- Validación ----------
 def leer_datos(rel, carpeta):
+    """Une los datos del video: bloque NOVA_META de las notas, metadata.json y, si existe,
+    youtube.json (este último manda)."""
     meta = {}
-
-    m = re.search(
-        r"<!--NOVA_META\s*([\s\S]*?)\s*NOVA_META-->",
-        rel.get("body") or "",
-    )
-
+    m = re.search(r"<!--NOVA_META\s*([\s\S]*?)\s*NOVA_META-->", rel.get("body") or "")
     if m:
         try:
             meta.update(json.loads(m.group(1)))
         except ValueError:
             pass
-
     for nombre in ("metadata.json", "youtube.json"):
         a = asset(rel, nombre=nombre)
-
         if a:
-            ruta = descargar(a, carpeta)
-
             try:
-                with open(ruta, encoding="utf-8") as f:
-                    datos = json.load(f)
-
-                if not isinstance(datos, dict):
-                    raise Faltante(
-                        f"{nombre} debe contener un objeto JSON."
-                    )
-
-                meta.update(datos)
-
-            except json.JSONDecodeError:
-                raise Faltante(f"{nombre} no es un JSON válido.")
-
+                with open(descargar(a, carpeta), encoding="utf-8") as f:
+                    meta.update(json.load(f))
+            except ValueError:
+                raise Faltante(f"{nombre} no es un JSON válido")
     if not meta:
-        raise Faltante("La Versión no trae datos de publicación.")
-
+        raise Faltante("la Versión no trae datos (metadata.json)")
     etiquetas = meta.get("etiquetas") or meta.get("hashtags")
-
     if isinstance(etiquetas, str):
         etiquetas = re.split(r"[,\s]+", etiquetas)
-
     if isinstance(etiquetas, list):
-        meta["etiquetas"] = [
-            t for t in (
-                str(x).strip().lstrip("#")
-                for x in etiquetas
-            )
-            if t
-        ]
-
+        meta["etiquetas"] = [t for t in (str(x).strip().lstrip("#") for x in etiquetas) if t]
     if not meta.get("descripcion") and meta.get("resumen"):
         meta["descripcion"] = meta["resumen"]
-
     meta.setdefault("miniatura", "portada.jpg")
-    meta.setdefault("para_ninos", False)
-
+    meta.setdefault("para_ninos", False)  # noticias: audiencia general, no dirigida a niños
     return meta
-
-
-def fecha_programada(meta):
-    valor = (meta.get("fecha_publicacion") or "").strip()
-
-    if not valor:
-        return None
-
-    f = dt.datetime.fromisoformat(valor)
-
-    if f.tzinfo is None:
-        f = f.replace(tzinfo=ZONA)
-
-    return f.astimezone(dt.timezone.utc)
 
 
 def validar(meta, rel):
     faltan = []
-
     titulo = (meta.get("titulo") or "").strip()
     desc = (meta.get("descripcion") or "").strip()
     tags = meta.get("etiquetas")
-
     if not titulo:
         faltan.append("título")
     elif len(titulo) > 100 or "<" in titulo or ">" in titulo:
-        faltan.append("título inválido")
-
+        faltan.append("título inválido (máx. 100 caracteres, sin < ni >)")
     if not desc:
         faltan.append("descripción")
     elif len(desc.encode("utf-8")) > 5000 or "<" in desc or ">" in desc:
-        faltan.append("descripción inválida")
-
-    if (
-        not isinstance(tags, list)
-        or not tags
-        or not all(isinstance(t, str) and t.strip() for t in tags)
-    ):
-        faltan.append("etiquetas inválidas")
-
-    elif sum(
-        len(t) + (2 if " " in t else 0) + 1
-        for t in tags
-    ) > 500:
-        faltan.append("etiquetas demasiado largas")
-
+        faltan.append("descripción inválida (máx. 5000 bytes, sin < ni >)")
+    if not isinstance(tags, list) or not tags or not all(isinstance(t, str) and t.strip() for t in tags):
+        faltan.append("etiquetas (lista no vacía)")
+    elif sum(len(t) + (2 if " " in t else 0) + 1 for t in tags) > 500:
+        faltan.append("etiquetas demasiado largas (máx. 500 caracteres en total)")
     if not isinstance(meta.get("para_ninos"), bool):
-        faltan.append("para_ninos debe ser true o false")
-
+        faltan.append("audiencia: para_ninos debe ser true o false")
     if meta.get("privacidad", "public") not in PRIVACIDADES:
-        faltan.append("privacidad inválida")
-
+        faltan.append("privacidad debe ser public, unlisted o private")
     mini = meta.get("miniatura")
     a_mini = asset(rel, nombre=mini) if mini else None
-
     if not mini:
         faltan.append("miniatura")
-
     elif not a_mini:
-        faltan.append(f"miniatura {mini} no adjunta")
-
-    elif (
-        a_mini["size"] > 2 * 1024 * 1024
-        or not mini.lower().endswith((".jpg", ".jpeg", ".png"))
-    ):
-        faltan.append("miniatura inválida")
-
+        faltan.append(f"miniatura «{mini}» no está adjunta en la Versión")
+    elif a_mini["size"] > 2 * 1024 * 1024 or not mini.lower().endswith((".jpg", ".jpeg", ".png")):
+        faltan.append("miniatura inválida (JPG o PNG, máx. 2 MB)")
     if not asset(rel, extension=".mp4"):
-        faltan.append("video MP4")
-
+        faltan.append("archivo de video .mp4")
     try:
         fecha_programada(meta)
-    except (ValueError, TypeError):
-        faltan.append("fecha_publicacion inválida")
-
+    except ValueError:
+        faltan.append("fecha_publicacion con formato inválido (usa 2026-12-12T08:30)")
     return faltan
 
 
-# --------------------------------------------------
-# YOUTUBE
-# --------------------------------------------------
+def fecha_programada(meta):
+    valor = (meta.get("fecha_publicacion") or "").strip()
+    if not valor:
+        return None
+    f = dt.datetime.fromisoformat(valor)
+    if f.tzinfo is None:
+        f = f.replace(tzinfo=ZONA)  # sin zona = hora de Chile
+    return f.astimezone(dt.timezone.utc)
 
+
+# ---------- YouTube ----------
 def cliente_youtube():
     cred = Credentials(
         None,
@@ -423,486 +292,206 @@ def cliente_youtube():
         token_uri="https://oauth2.googleapis.com/token",
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
-        scopes=[
-            "https://www.googleapis.com/auth/youtube.upload",
-            "https://www.googleapis.com/auth/youtube",
-        ],
+        scopes=["https://www.googleapis.com/auth/youtube.upload",
+                "https://www.googleapis.com/auth/youtube"],
     )
-
-    return build(
-        "youtube",
-        "v3",
-        credentials=cred,
-        cache_discovery=False,
-    )
+    return build("youtube", "v3", credentials=cred, cache_discovery=False)
 
 
 def detalle(e):
-    """Entrega el diagnóstico completo del error devuelto por Google."""
-
     try:
-        contenido = e.content
-
-        if isinstance(contenido, bytes):
-            contenido = contenido.decode(
-                "utf-8",
-                errors="replace",
-            )
-
-        datos = json.loads(contenido)
-        error = datos.get("error", {})
-
-        if isinstance(error, str):
-            return (
-                f"HTTP {getattr(e.resp, 'status', 'desconocido')} "
-                f"| {error}"
-            )
-
-        mensaje = error.get(
-            "message",
-            "Sin mensaje de Google",
-        )
-
-        motivos = []
-
-        for item in error.get("errors", []):
-            if isinstance(item, dict):
-                motivo = item.get("reason")
-
-                if motivo and motivo not in motivos:
-                    motivos.append(motivo)
-
-        estado = getattr(
-            e.resp,
-            "status",
-            "desconocido",
-        )
-
-        razon = (
-            ", ".join(motivos)
-            if motivos
-            else "no especificado"
-        )
-
-        return (
-            f"HTTP {estado} | "
-            f"motivo: {razon} | "
-            f"detalle: {mensaje}"
-        )
-
-    except (ValueError, TypeError, AttributeError):
-        estado = getattr(
-            getattr(e, "resp", None),
-            "status",
-            "desconocido",
-        )
-
-        return f"HTTP {estado} | {str(e)}"
+        return json.loads(e.content)["error"]["message"]
+    except Exception:
+        return str(e)
 
 
-def verificar_video(yt, video_id, destino):
-    """Consulta el estado real del video."""
-
-    for intento in range(3):
-        resultado = yt.videos().list(
-            part="snippet,status",
-            id=video_id,
-        ).execute()
-
-        elementos = resultado.get("items", [])
-
-        if elementos:
-            real = elementos[0]["status"]["privacyStatus"]
-
-            if real == destino:
-                return True
-
-        if intento < 2:
-            time.sleep(5)
-
-    return False
-
-
-def recuperar_video(yt, video_id, destino="public"):
-    """Recupera un video existente sin volver a subirlo."""
-
-    if destino not in PRIVACIDADES:
-        raise ValueError("Privacidad no válida.")
-
-    resultado = yt.videos().list(
-        part="status",
-        id=video_id,
-    ).execute()
-
-    elementos = resultado.get("items", [])
-
-    if not elementos:
-        raise Faltante(
-            f"No se encontró el video {video_id} en YouTube."
-        )
-
-    actual = elementos[0]["status"]["privacyStatus"]
-
-    if actual != destino:
-        yt.videos().update(
-            part="status",
-            body={
-                "id": video_id,
-                "status": {
-                    "privacyStatus": destino,
-                },
-            },
-        ).execute()
-
-    if not verificar_video(yt, video_id, destino):
-        raise Faltante(
-            f"No se pudo verificar la privacidad {destino}."
-        )
-
-    print(f"VIDEO RECUPERADO: {video_id}")
-
-    return "publicado", ""
-
-
-def aplicar_miniatura(yt, rel, meta, carpeta, video_id):
-    """La miniatura nunca cancela la publicación."""
-
-    try:
-        nombre = meta.get("miniatura")
-
-        if not nombre:
-            return "Miniatura no configurada."
-
-        a = asset(rel, nombre=nombre)
-
-        if not a:
-            return "Miniatura no encontrada."
-
-        ruta = descargar(a, carpeta)
-
-        yt.thumbnails().set(
-            videoId=video_id,
-            media_body=MediaFileUpload(ruta),
-        ).execute()
-
-        print("MINIATURA: aplicada")
-
-        return ""
-
-    except Exception as e:
-        mensaje = (
-            detalle(e)
-            if isinstance(e, HttpError)
-            else str(e)
-        )
-
-        print(f"AVISO MINIATURA: {mensaje}")
-
-        return f"Miniatura pendiente: {mensaje}"
-
-
-def publicar(yt, rel, meta, carpeta, al_recibir_id):
-    video = descargar(
-        asset(rel, extension=".mp4"),
-        carpeta,
-    )
-
+def publicar(yt, rel, meta, carpeta):
+    video = descargar(asset(rel, extension=".mp4"), carpeta)
+    mini = descargar(asset(rel, nombre=meta["miniatura"]), carpeta)
     destino = meta.get("privacidad", "public")
-
+    para_ninos = meta["para_ninos"]
+    categoria_meta = meta.get("youtube_category_id") or meta.get("categoria_id") or meta.get("categoria")
+    categoria_id = str(categoria_meta) if str(categoria_meta or "").isdigit() else "25"
     cuerpo = {
         "snippet": {
             "title": meta["titulo"].strip(),
             "description": meta["descripcion"].strip(),
-            "tags": meta["etiquetas"],
-            "categoryId": str(meta.get("categoria", "25")),
+            "tags": [t.strip() for t in meta["etiquetas"]],
+            "categoryId": categoria_id,  # 25 = Noticias y política
             "defaultLanguage": "es",
             "defaultAudioLanguage": "es",
         },
-        "status": {
-            "privacyStatus": destino,
-            "selfDeclaredMadeForKids": meta["para_ninos"],
-        },
+        # Se sube primero como privado: así nunca queda público sin su miniatura.
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": para_ninos},
     }
-
     pedido = yt.videos().insert(
-        part="snippet,status",
-        body=cuerpo,
-        media_body=MediaFileUpload(
-            video,
-            mimetype="video/mp4",
-            chunksize=8 * 1024 * 1024,
-            resumable=True,
-        ),
+        part="snippet,status", body=cuerpo,
+        media_body=MediaFileUpload(video, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),
     )
-
-    # Desde este momento una interrupción puede dejar
-    # una subida incierta. No se debe repetir a ciegas.
-    al_recibir_id(None)
-
     respuesta = None
-
     while respuesta is None:
-        estado, respuesta = pedido.next_chunk()
-
-        if estado:
-            print(
-                f"SUBIDA: {int(estado.progress() * 100)}%"
-            )
-
+        _, respuesta = pedido.next_chunk()
     vid = respuesta["id"]
 
-    # Guardar inmediatamente el ID, antes de la miniatura.
-    al_recibir_id(vid)
-
-    print(f"VIDEO RECIBIDO POR YOUTUBE: {vid}")
-
-    aviso_miniatura = aplicar_miniatura(
-        yt,
-        rel,
-        meta,
-        carpeta,
-        vid,
-    )
-
-    if not verificar_video(yt, vid, destino):
-        return (
-            vid,
-            "incompleto",
-            "YouTube recibió el video, pero no se pudo "
-            "confirmar su privacidad. " + aviso_miniatura,
-        )
-
-    enlace = f"https://www.youtube.com/watch?v={vid}"
-
-    print(f"PUBLICACIÓN VERIFICADA: {enlace}")
-
-    return vid, "publicado", aviso_miniatura
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(mini)).execute()
+        if destino != "private":
+            yt.videos().update(part="status", body={
+                "id": vid, "status": {"privacyStatus": destino, "selfDeclaredMadeForKids": para_ninos}}).execute()
+        real = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
+    except HttpError as e:
+        return vid, "incompleto", f"subido como privado, pero falló la miniatura o el cambio de visibilidad: {detalle(e)}"
+    if real != destino:
+        return vid, "restringido", f"YouTube lo dejó como «{real}» en vez de «{destino}» (proyecto de API sin auditar)"
+    return vid, "publicado", ""
 
 
-# --------------------------------------------------
-# PROCESO PRINCIPAL
-# --------------------------------------------------
+# ---------- Principal ----------
+def registrar_error(reg, rel, msg, pedido=None):
+    tag = rel["tag_name"]
+    previo = reg.get(tag, {})
+    resumen.append(f"| {tag} | ❌ {msg} |")
+    reg[tag] = {**previo, "estado": "error", "ultimo_error": msg, "request_id": (pedido or {}).get("request_id"), "fecha": AHORA.isoformat()}
+    try:
+        cuerpo = (rel.get("body") or "")
+        cuerpo = re.sub(r"\s*<!--\s*NOVA_PUBLICAR[\s\S]*?-->", "", cuerpo).rstrip()
+        rel["body"] = cuerpo
+        r = requests.patch(f"{GH}/repos/{REPO}/releases/{rel['id']}", headers=GH_HEADERS,
+                           json={"body": cuerpo}, timeout=30)
+        r.raise_for_status()
+        anotar_en_release(rel, f"**YouTube:** ❌ no publicado — {msg}. Se retiró la autorización para evitar reintentos automáticos.")
+    except requests.RequestException:
+        pass
+    notificar("Nova News · YouTube: no publicado", f"{tag}: {msg}")
+
 
 def main():
     reg = cargar_registro()
-
     yt = None
     hubo_error = False
-
-    print(
-        "MODO:",
-        "ACTIVO" if ACTIVO else "PRUEBA (no sube nada)",
-    )
+    print("MODO:", "ACTIVO" if ACTIVO else "PRUEBA (no sube nada)")
 
     for rel in listar_releases():
         tag = rel["tag_name"]
-
         if not es_aprobado(rel):
             continue
-
+        previo = reg.get(tag, {})
+        if previo.get("video_id") or "YOUTUBE_ID:" in (rel.get("body") or ""):
+            continue
+        # Un intento interrumpido sin ID nunca se reenvía automáticamente.
+        if previo.get("estado") in ("subiendo", "revision_manual"):
+            if previo.get("estado") == "subiendo":
+                reg[tag] = {**previo, "estado": "revision_manual", "nota": "Ejecución anterior interrumpida sin ID confirmado. Revisión manual obligatoria.", "fecha": AHORA.isoformat()}
+                hubo_error = True
+            resumen.append(f"| {tag} | ⚠️ revisión manual: posible carga previa sin ID |")
+            continue
+        estado_cuerpo = marcador(rel, "NOVA_YOUTUBE_STATE")
+        if estado_cuerpo and estado_cuerpo.get("estado") in ("subiendo", "revision_manual"):
+            reg[tag] = {**previo, "estado": "revision_manual", "nota": "El Release conserva un intento de carga sin ID confirmado. Revisión manual obligatoria.", "fecha": AHORA.isoformat()}
+            hubo_error = True
+            resumen.append(f"| {tag} | ⚠️ revisión manual: intento previo sin ID |")
+            continue
         pedido = publicacion_solicitada(rel)
-
         if pedido is None:
             continue
-
-        previo = reg.get(tag, {})
-        video_id = previo.get("video_id") or obtener_id_release(rel)
-
-        # Una subida interrumpida sin ID no se repite automáticamente.
-        if previo.get("estado") == "revision_manual" and not video_id:
-            resumen.append(
-                f"| {tag} | ⚠️ Revisión manual: subida incierta. |"
-            )
+        if previo.get("estado") == "error" and pedido.get("request_id") == previo.get("request_id"):
+            resumen.append(f"| {tag} | ⏸ error confirmado; requiere una nueva autorización desde el editor |")
             continue
 
-        with tempfile.TemporaryDirectory() as carpeta:
-
-            try:
+        subida_iniciada = False
+        try:
+            with tempfile.TemporaryDirectory() as carpeta:
+                vinculo = validar_pareja(rel, pedido)
+                pareja = vinculo["pareja"]
+                nota_editorial = vinculo["nota"]
+                video_editorial = vinculo["video"]
                 meta = leer_datos(rel, carpeta)
-
+                meta["titulo"] = str(video_editorial.get("title") or meta.get("titulo") or "").strip()
+                if not meta.get("descripcion"):
+                    meta["descripcion"] = str(video_editorial.get("summary") or nota_editorial.get("summary") or "").strip()
+                validar_archivo_tecnico(rel, carpeta)
                 if pedido.get("fecha"):
                     meta["fecha_publicacion"] = pedido["fecha"]
-
                 faltan = validar(meta, rel)
-
                 if faltan:
-                    raise Faltante(
-                        "Falta o es inválido: " + "; ".join(faltan)
-                    )
-
+                    raise Faltante("falta o es inválido: " + "; ".join(faltan))
                 cuando = fecha_programada(meta)
-
                 if cuando and cuando > AHORA:
-                    resumen.append(
-                        f"| {tag} | ⏳ Programado para "
-                        f"{cuando.astimezone(ZONA):%d-%m-%Y %H:%M} Chile |"
-                    )
+                    resumen.append(f"| {tag} | ⏳ programado para {cuando.astimezone(ZONA):%d-%m-%Y %H:%M} (Chile) |")
                     continue
-
                 if not ACTIVO:
-                    resumen.append(
-                        f"| {tag} | 🧪 Listo para publicar: "
-                        f"{meta['titulo']} |"
-                    )
+                    resumen.append(f"| {tag} | ✅ listo para publicar: {meta['titulo']} |")
+                    nota = ("**YouTube:** 🧪 Modo prueba: vínculo y validación correctos, pero la publicación está apagada "
+                            "(variable PUBLICACION_ACTIVA no está en si). No se subió nada.")
+                    if nota not in (rel.get("body") or ""):
+                        anotar_en_release(rel, nota)
                     continue
 
+                # Persistir el estado ANTES de iniciar la carga. Si el proceso cae,
+                # la siguiente ejecución se detiene y no duplica una subida incierta.
+                reg[tag] = {"estado": "subiendo", "news_id": pareja["news_id"], "nota_id": pareja["nota_id"],
+                            "video_id_nova": pareja["video_id"], "release_tag": tag, "request_id": pareja.get("request_id"), "fecha": AHORA.isoformat()}
+                guardar_registro(reg)
+                estado_marker = {"estado": "subiendo", "fecha": AHORA.isoformat(), "news_id": pareja["news_id"]}
+                body_estado = (rel.get("body") or "").rstrip() + "\n\n<!-- NOVA_YOUTUBE_STATE " + json.dumps(estado_marker) + " -->"
+                r = requests.patch(f"{GH}/repos/{REPO}/releases/{rel['id']}", headers=GH_HEADERS,
+                                   json={"body": body_estado}, timeout=30)
+                r.raise_for_status()
+                rel["body"] = body_estado
+                subida_iniciada = True
                 if yt is None:
                     yt = cliente_youtube()
+                vid, estado, nota = publicar(yt, rel, meta, carpeta)
 
-                # Recuperación: no volver a subir un video existente.
-                if video_id:
-                    estado, nota = recuperar_video(
-                        yt,
-                        video_id,
-                        meta.get("privacidad", "public"),
-                    )
-
-                    aviso_miniatura = aplicar_miniatura(
-                        yt,
-                        rel,
-                        meta,
-                        carpeta,
-                        video_id,
-                    )
-
-                    if aviso_miniatura:
-                        nota = (
-                            (nota + " " if nota else "")
-                            + aviso_miniatura
-                        )
-
-                else:
-
-                    def guardar_id(vid):
-                        if vid is None:
-                            reg[tag] = {
-                                **previo,
-                                "estado": "subiendo",
-                                "titulo": meta["titulo"],
-                                "fecha": AHORA.isoformat(),
-                            }
-                        else:
-                            reg[tag] = {
-                                **previo,
-                                "estado": "recibido",
-                                "video_id": vid,
-                                "titulo": meta["titulo"],
-                                "fecha": AHORA.isoformat(),
-                            }
-
-                        guardar_registro(reg)
-
-                    vid, estado, nota = publicar(
-                        yt,
-                        rel,
-                        meta,
-                        carpeta,
-                        guardar_id,
-                    )
-
-                    video_id = vid
-
-                enlace = (
-                    f"https://www.youtube.com/watch?v={video_id}"
-                )
-
-                reg[tag] = {
-                    **reg.get(tag, {}),
-                    "estado": estado,
-                    "video_id": video_id,
-                    "enlace": enlace,
-                    "titulo": meta["titulo"],
-                    "nota": nota,
-                    "fecha": AHORA.isoformat(),
-                }
-
-                guardar_registro(reg)
-
-                icono = "✅" if estado == "publicado" else "⚠️"
-
-                texto = (
-                    f"**YouTube:** {icono} {estado} — {enlace}\n"
-                    f"{nota}\n"
-                    f"<!-- YOUTUBE_ID:{video_id} -->"
-                )
-
+            enlace = f"https://www.youtube.com/watch?v={vid}"
+            reg[tag] = {"estado": estado, "video_id": vid, "enlace": enlace, "titulo": meta["titulo"],
+                        "nota": nota, "news_id": pareja["news_id"], "nota_id": pareja["nota_id"],
+                        "video_id_nova": pareja["video_id"], "release_tag": tag, "request_id": pareja.get("request_id"), "fecha": AHORA.isoformat()}
+            icono = "✅" if estado == "publicado" else "⚠️"
+            texto = f"**YouTube:** {icono} {estado} — {enlace}\n{nota}\n<!-- YOUTUBE_ID:{vid} -->"
+            try:
+                anotar_en_release(rel, texto)
+            except requests.RequestException:
+                pass
+            notificar(f"Nova News · YouTube: {estado}", f"{meta['titulo']}\n{enlace}\n{nota}".strip())
+            resumen.append(f"| {tag} | {icono} {estado}: {enlace} {nota} |")
+            if estado != "publicado":
+                hubo_error = True
+        except Faltante as e:
+            hubo_error = True
+            registrar_error(reg, rel, str(e), pedido)
+        except HttpError as e:
+            hubo_error = True
+            if subida_iniciada:
+                reg[tag] = {**reg.get(tag, {}), "estado": "revision_manual", "nota": f"Error durante una carga iniciada: {detalle(e)}", "fecha": AHORA.isoformat()}
+                resumen.append(f"| {tag} | ⚠️ revisión manual tras inicio de carga: {detalle(e)} |")
                 try:
-                    anotar_en_release(rel, texto)
-                except requests.RequestException as e:
-                    print(
-                        f"AVISO: no se pudo actualizar Release: {e}"
-                    )
-
-                notificar(
-                    f"Nova News · YouTube: {estado}",
-                    f"{meta['titulo']}\n{enlace}\n{nota}".strip(),
-                )
-
-                resumen.append(
-                    f"| {tag} | {icono} {estado}: {enlace} {nota} |"
-                )
-
-                if estado != "publicado":
-                    hubo_error = True
-
-            except Faltante as e:
-                hubo_error = True
-                registrar_error(reg, rel, str(e))
-                continue
-
-            except HttpError as e:
-                hubo_error = True
-                registrar_error(
-                    reg,
-                    rel,
-                    f"Error de YouTube: {detalle(e)}",
-                )
-                continue
-
-            except Exception as e:
-                hubo_error = True
-
-                mensaje = str(e)
-
-                if "invalid_grant" in mensaje:
-                    mensaje = (
-                        "Google rechazó el acceso a YouTube "
-                        "(invalid_grant). Revisa el Refresh Token, "
-                        "Client ID y Client Secret."
-                    )
-                else:
-                    mensaje = (
-                        f"Error de conexión o configuración: {mensaje}"
-                    )
-
-                registrar_error(reg, rel, mensaje)
-                continue
+                    anotar_en_release(rel, f"**YouTube:** ⚠️ revisión manual obligatoria — {detalle(e)}")
+                except requests.RequestException:
+                    pass
+            else:
+                registrar_error(reg, rel, f"error de YouTube: {detalle(e)}", pedido)
+        except Exception as e:
+            hubo_error = True
+            if subida_iniciada:
+                reg[tag] = {**reg.get(tag, {}), "estado": "revision_manual", "nota": f"Resultado incierto después de iniciar la carga: {e}", "fecha": AHORA.isoformat()}
+                resumen.append(f"| {tag} | ⚠️ revisión manual: resultado de carga incierto |")
+                try:
+                    anotar_en_release(rel, f"**YouTube:** ⚠️ revisión manual obligatoria — resultado de carga incierto: {e}")
+                except requests.RequestException:
+                    pass
+            elif "invalid_grant" in str(e):
+                registrar_error(reg, rel, "Google rechazó el acceso a YouTube (invalid_grant): revisa YT_CLIENT_ID, YT_CLIENT_SECRET y YT_REFRESH_TOKEN.", pedido)
+            else:
+                registrar_error(reg, rel, f"error de conexión o configuración: {e}", pedido)
 
     guardar_registro(reg)
-
     salida = os.environ.get("GITHUB_STEP_SUMMARY")
-
     if salida:
         with open(salida, "a", encoding="utf-8") as f:
-            f.write(
-                f"## Publicación en YouTube "
-                f"({'activa' if ACTIVO else 'modo prueba'})\n\n"
-            )
-
-            f.write(
-                "| Versión | Resultado |\n"
-                "|---|---|\n"
-            )
-
-            f.write(
-                "\n".join(resumen)
-                or "| — | Nada pendiente |"
-            )
-
-            f.write("\n")
-
+            f.write(f"## Publicación en YouTube ({'activa' if ACTIVO else 'modo prueba'})\n\n")
+            f.write("| Versión | Resultado |\n|---|---|\n" + ("\n".join(resumen) or "| — | Nada pendiente |") + "\n")
     print("\n".join(resumen) or "Nada pendiente.")
-
     sys.exit(1 if hubo_error else 0)
 
 
