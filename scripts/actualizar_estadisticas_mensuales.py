@@ -24,26 +24,6 @@ def api_request(url, data=None, headers=None):
         return json.loads(response.read().decode("utf-8"))
 
 
-def obtener_videos():
-    contenido = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
-    videos = contenido.get("videos", [])
-
-    resultado = []
-    vistos = set()
-
-    for video in videos:
-        if video.get("estado") != "publicado":
-            continue
-
-        video_id = video.get("video_id")
-
-        if video_id and video_id not in vistos:
-            resultado.append(video_id)
-            vistos.add(video_id)
-
-    return resultado
-
-
 def main():
     client_id = os.environ["YT_CLIENT_ID"]
     client_secret = os.environ["YT_CLIENT_SECRET"]
@@ -53,6 +33,21 @@ def main():
     inicio = ahora.replace(day=1).date()
     fin = ahora.date()
 
+    contenido = json.loads(VIDEOS_FILE.read_text(encoding="utf-8"))
+    videos = contenido.get("videos", [])
+
+    ids = list(dict.fromkeys(
+        video["video_id"]
+        for video in videos
+        if video.get("estado") == "publicado"
+        and video.get("video_id")
+    ))
+
+    if not ids:
+        raise RuntimeError("No se encontraron videos publicados en videos.json")
+
+    print(f"Videos publicados encontrados: {len(ids)}")
+
     token_data = urllib.parse.urlencode({
         "client_id": client_id,
         "client_secret": client_secret,
@@ -60,21 +55,17 @@ def main():
         "grant_type": "refresh_token"
     }).encode("utf-8")
 
-    token_response = api_request(
+    token = api_request(
         "https://oauth2.googleapis.com/token",
         data=token_data,
         headers={"Content-Type": "application/x-www-form-urlencoded"}
     )
 
-    access_token = token_response["access_token"]
-    videos = obtener_videos()
+    access_token = token["access_token"]
+    total = 0
+    detalle = []
 
-    print(f"Videos publicados encontrados: {len(videos)}")
-
-    total_visualizaciones = 0
-    resultados = []
-
-    for video_id in videos:
+    for video_id in ids:
         params = urllib.parse.urlencode({
             "ids": f"channel=={CHANNEL_ID}",
             "startDate": inicio.isoformat(),
@@ -93,25 +84,24 @@ def main():
         filas = respuesta.get("rows", [])
         vistas = int(filas[0][0]) if filas else 0
 
-        total_visualizaciones += vistas
-
-        resultados.append({
+        total += vistas
+        detalle.append({
             "video_id": video_id,
             "visualizaciones": vistas
         })
 
-        print(f"Video {video_id}: {vistas} visualizaciones")
+        print(f"{video_id}: {vistas} visualizaciones")
 
     resultado = {
         "actualizado": ahora.isoformat(),
         "fuente": "YouTube Analytics API v2",
-        "metodo": "Consulta individual de cada video publicado",
+        "metodo": "Consulta individual de videos publicados",
         "periodo": ahora.strftime("%Y-%m"),
         "inicio": inicio.isoformat(),
         "fin": fin.isoformat(),
-        "videos_consultados": len(resultados),
-        "visualizaciones": total_visualizaciones,
-        "detalle": resultados
+        "videos_consultados": len(detalle),
+        "visualizaciones": total,
+        "detalle": detalle
     }
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
