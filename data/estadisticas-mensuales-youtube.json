@@ -1,40 +1,9 @@
 {
-  "actualizado": "2026-12-16T13:05:17.025378-03:00",
+  "actualizado": "2026-12-16T13:11:11.489079-03:00",
   "fuente": "YouTube Analytics API v2",
-  "metodo": "Consulta individual de videos publicados",
-  "periodo": "2026-12",
-  "inicio": "2026-12-01",
-  "fin": "2026-12-16",
-  "videos_consultados": 7,
-  "visualizaciones": 19,
-  "detalle": [
-    {
-      "video_id": "fqMMb91n8QA",
-      "visualizaciones": 19
-    },
-    {
-      "video_id": "IpIpYeD1o-I",
-      "visualizaciones": 0
-    },
-    {
-      "video_id": "LiE3KXmua1o",
-      "visualizaciones": 0
-    },
-    {
-      "video_id": "yRYw4aaUknI",
-      "visualizaciones": 0
-    },
-    {
-      "video_id": "LSDyQUdhEqs",
-      "visualizaciones": 0
-    },
-    {
-      "video_id": "LYrjJOzHzJk",
-      "visualizaciones": 0
-    },
-    {
-      "video_id": "0PpFNkOURU8",
-      "visualizaciones": 0
-    }
-  ]
+  "metodo": "Consulta total del canal",
+  "periodo": "Últimos 7 días",
+  "inicio": "2026-12-09",
+  "fin": "2026-12-15",
+  "visualizaciones": 19
 }
