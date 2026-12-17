@@ -1,6 +1,22 @@
 {
-  "actualizado": "2026-12-17T15:34:13.315354+00:00",
+  "actualizado": "2026-12-17T21:48:09.931493+00:00",
   "videos": [
+    {
+      "estado": "publicado",
+      "video_id": "7sY4vD-5XUQ",
+      "titulo": "La renuncia de Tomás Rau: diferencias con Quiroz",
+      "tema": "pol",
+      "categoria": "Actualidad",
+      "descripcion": "La renuncia de Tomás Rau como ministro del Trabajo se debió a diferencias con el ministro de Hacienda, Jorge Quiroz, sobre el Plan Chile Despega y la política económica.",
+      "fuentes": [
+        "The Clinic"
+      ],
+      "url": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
+      "miniatura": "https://img.youtube.com/vi/7sY4vD-5XUQ/maxresdefault.jpg",
+      "fecha": "2026-12-17T21:47:58.470276+00:00",
+      "position": -1797544078,
+      "release": "borrador-20261217-174458"
+    },
     {
       "estado": "publicado",
       "video_id": "fqMMb91n8QA",
