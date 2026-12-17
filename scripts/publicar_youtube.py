@@ -34,6 +34,7 @@ PREFIJOS_EXCLUIR = ("borrador:", "no aprobado:", "archivado:", "rechazado:", "pe
 PRIVACIDADES = ("public", "unlisted", "private")
 INI, FIN = "<!-- NOVA-YOUTUBE-INICIO -->", "<!-- NOVA-YOUTUBE-FIN -->"
 ACTIVO = os.environ.get("PUBLICACION_ACTIVA", "").strip().lower() == "si"
+REVISAR_RELEASE = os.environ.get("REVISAR_RELEASE", "").strip()
 AHORA = dt.datetime.now(dt.timezone.utc)
 resumen = []
 
@@ -438,12 +439,17 @@ def publicar(yt, rel, meta, carpeta):
 
     vid = respuesta["id"]
 
+    aviso_miniatura = ""
     try:
         yt.thumbnails().set(
             videoId=vid,
             media_body=MediaFileUpload(mini),
         ).execute()
+    except HttpError as e:
+        # Una miniatura fallida no debe ocultar el resultado de la carga.
+        aviso_miniatura = "Miniatura pendiente: " + detalle(e)
 
+    try:
         if destino != "private":
             yt.videos().update(
                 part="status",
@@ -455,22 +461,50 @@ def publicar(yt, rel, meta, carpeta):
                     },
                 },
             ).execute()
-
-        real = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]["privacyStatus"]
-
+        items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+        real = items[0]["status"]["privacyStatus"] if items else None
     except HttpError as e:
         return vid, "incompleto", (
-            "subido como privado, pero falló la miniatura o el cambio de visibilidad: "
-            + detalle(e)
+            "Video cargado; no se confirmó la visibilidad: " + detalle(e)
+            + (". " + aviso_miniatura if aviso_miniatura else "")
         )
 
     if real != destino:
         return vid, "restringido", (
-            f"YouTube lo dejó como «{real}» en vez de «{destino}» "
-            "(proyecto de API sin auditar)"
+            f"YouTube confirmó «{real}» en vez de «{destino}». "
+            "Si la API no está auditada, requiere auditoría de YouTube."
+            + (" " + aviso_miniatura if aviso_miniatura else "")
         )
 
-    return vid, "publicado", ""
+    if real != "public":
+        return vid, "no_publico", f"Video cargado con visibilidad {real}; no se publicará en la web."
+    return vid, "publicado", aviso_miniatura
+
+
+def revisar_visibilidad_existente(yt, rel, previo):
+    """Actualiza solo un ID previamente cargado, nunca vuelve a subir."""
+    vid = str(previo.get("video_id") or "")
+    if previo.get("estado") not in ("restringido", "incompleto", "no_publico") or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+        raise Faltante("esta revisión requiere un video cargado y restringido o incompleto")
+    pareja = validar_pareja(rel, publicacion_solicitada(rel))["pareja"]
+    if pareja["request_id"] != previo.get("request_id"):
+        raise Faltante("el identificador de autorización cambió")
+    if not ACTIVO:
+        raise Faltante("la publicación está desactivada")
+    with tempfile.TemporaryDirectory() as carpeta:
+        meta = leer_datos(rel, carpeta)
+    destino = meta.get("privacidad", "public")
+    if destino != "public":
+        raise Faltante("la visibilidad solicitada no está habilitada para la web")
+    items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+    if len(items) != 1 or items[0].get("id") != vid:
+        raise Faltante("YouTube no confirmó el video existente")
+    real = items[0]["status"]["privacyStatus"]
+    if real != destino:
+        yt.videos().update(part="status", body={"id":vid,"status":{"privacyStatus":destino,"selfDeclaredMadeForKids":meta["para_ninos"]}}).execute()
+        items = yt.videos().list(part="status", id=vid).execute().get("items", [])
+        real = items[0]["status"]["privacyStatus"] if items else None
+    return real == destino, real, destino
 
 
 # ---------- Principal ----------
@@ -522,6 +556,23 @@ def main():
             continue
 
         previo = reg.get(tag, {})
+        if REVISAR_RELEASE:
+            if tag != REVISAR_RELEASE:
+                continue
+            try:
+                if yt is None:
+                    yt = cliente_youtube()
+                confirmado, real, destino = revisar_visibilidad_existente(yt, rel, previo)
+                mensaje = f"Visibilidad verificada: {real}; solicitada: {destino}."
+                reg[tag] = {**previo, "estado":"publicado" if confirmado else "restringido", "privacidad_confirmada":real,"nota":mensaje, "fecha":AHORA.isoformat()}
+                guardar_registro(reg)
+                anotar_en_release(rel, f"**YouTube:** {reg[tag]['estado']} — {previo['enlace']}\n{mensaje}\n<!-- YOUTUBE_ID:{previo['video_id']} -->")
+                resumen.append(f"| {tag} | {mensaje} |")
+                hubo_error = hubo_error or not confirmado
+            except Exception as e:
+                hubo_error = True
+                resumen.append(f"| {tag} | Revisión de visibilidad bloqueada: {e} |")
+            continue
         if previo.get("video_id") or "YOUTUBE_ID:" in (rel.get("body") or ""):
             continue
 
@@ -683,6 +734,7 @@ def main():
             enlace = f"https://www.youtube.com/watch?v={vid}"
             reg[tag] = {
                 "estado": estado,
+                "privacidad_confirmada": meta.get("privacidad","public") if estado == "publicado" else None,
                 "video_id": vid,
                 "enlace": enlace,
                 "titulo": meta["titulo"],
