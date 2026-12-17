@@ -395,23 +395,41 @@ def detalle(e):
         return str(e)
 
 
-def consultar_visibilidad(yt, vid):
+def consultar_estado(yt, vid):
     items = yt.videos().list(part="status", id=vid).execute().get("items", [])
     if len(items) != 1 or items[0].get("id") != vid:
-        return None
-    return items[0]["status"].get("privacyStatus")
+        return {}
+    return items[0].get("status") or {}
 
 
-def esperar_visibilidad(yt, vid, destino, intentos=7):
-    """Confirma el estado informado por YouTube, permitiendo su propagación."""
-    real = None
+def consultar_visibilidad(yt, vid):
+    return consultar_estado(yt, vid).get("privacyStatus")
+
+
+def actualizar_estado(yt, vid, destino, para_ninos, actual):
+    # videos.update reemplaza varios campos de status: si se omite
+    # embeddable, YouTube lo cambia a false. Preservar la licencia y
+    # habilitar inserción/estadísticas para las publicaciones Nova.
+    status = {
+        "privacyStatus": destino,
+        "selfDeclaredMadeForKids": para_ninos,
+        "embeddable": True,
+        "publicStatsViewable": True,
+        "license": actual.get("license") or "youtube",
+    }
+    yt.videos().update(part="status", body={"id": vid, "status": status}).execute()
+
+
+def esperar_estado(yt, vid, destino, intentos=7):
+    """Confirma visibilidad y reproducción embebida, con propagación."""
+    actual = {}
     for intento in range(intentos):
         if intento:
             time.sleep(5)
-        real = consultar_visibilidad(yt, vid)
-        if real == destino:
+        actual = consultar_estado(yt, vid)
+        if actual.get("privacyStatus") == destino and (destino != "public" or actual.get("embeddable") is True):
             break
-    return real
+    return actual
 
 
 def publicar(yt, rel, meta, carpeta):
@@ -439,6 +457,8 @@ def publicar(yt, rel, meta, carpeta):
         "status": {
             "privacyStatus": "private",
             "selfDeclaredMadeForKids": para_ninos,
+            "embeddable": True,
+            "publicStatsViewable": True,
         },
     }
 
@@ -471,39 +491,34 @@ def publicar(yt, rel, meta, carpeta):
 
     try:
         if destino != "private":
-            yt.videos().update(
-                part="status",
-                body={
-                    "id": vid,
-                    "status": {
-                        "privacyStatus": destino,
-                        "selfDeclaredMadeForKids": para_ninos,
-                    },
-                },
-            ).execute()
-        real = esperar_visibilidad(yt, vid, destino)
+            actualizar_estado(yt, vid, destino, para_ninos, consultar_estado(yt, vid))
+        actual = esperar_estado(yt, vid, destino)
+        real = actual.get("privacyStatus")
+        embebible = actual.get("embeddable")
     except HttpError as e:
         return vid, "incompleto", (
             "Video cargado; no se confirmó la visibilidad: " + detalle(e)
             + (". " + aviso_miniatura if aviso_miniatura else "")
-        ), None
+        ), None, None
 
     if real != destino:
         return vid, "restringido", (
             f"YouTube confirmó «{real}» en vez de «{destino}». "
             "Queda pendiente de confirmación; no se enviará a la portada."
             + (" " + aviso_miniatura if aviso_miniatura else "")
-        ), real
+        ), real, embebible
 
     if real != "public":
-        return vid, "no_publico", f"Video cargado con visibilidad {real}; no se publicará en la web.", real
-    return vid, "publicado", aviso_miniatura, real
+        return vid, "no_publico", f"Video cargado con visibilidad {real}; no se publicará en la web.", real, embebible
+    if embebible is not True:
+        return vid, "restringido", "Video público; YouTube aún no permite su reproducción embebida. Se conserva el ID.", real, embebible
+    return vid, "publicado", aviso_miniatura, real, embebible
 
 
 def revisar_visibilidad_existente(yt, rel, previo, intentar_cambio=False):
     """Actualiza solo un ID previamente cargado, nunca vuelve a subir."""
     vid = str(previo.get("video_id") or "")
-    if previo.get("estado") not in ("restringido", "incompleto", "no_publico") or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+    if previo.get("estado") not in ("restringido", "incompleto", "no_publico", "publicado") or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
         raise Faltante("esta revisión requiere un video cargado y restringido o incompleto")
     pareja = validar_pareja(rel, publicacion_solicitada(rel))["pareja"]
     if pareja["request_id"] != previo.get("request_id"):
@@ -515,13 +530,15 @@ def revisar_visibilidad_existente(yt, rel, previo, intentar_cambio=False):
     destino = meta.get("privacidad", "public")
     if destino != "public":
         raise Faltante("la visibilidad solicitada no está habilitada para la web")
-    real = consultar_visibilidad(yt, vid)
-    if real is None:
+    actual = consultar_estado(yt, vid)
+    if not actual:
         raise Faltante("YouTube no confirmó el video existente")
-    if real != destino and intentar_cambio:
-        yt.videos().update(part="status", body={"id":vid,"status":{"privacyStatus":destino,"selfDeclaredMadeForKids":meta["para_ninos"]}}).execute()
-        real = esperar_visibilidad(yt, vid, destino)
-    return real == destino, real, destino
+    if intentar_cambio and (actual.get("privacyStatus") != destino or actual.get("embeddable") is not True):
+        actualizar_estado(yt, vid, destino, meta["para_ninos"], actual)
+        actual = esperar_estado(yt, vid, destino)
+    real = actual.get("privacyStatus")
+    embebible = actual.get("embeddable")
+    return real == destino and embebible is True, real, destino, embebible
 
 
 # ---------- Principal ----------
@@ -582,11 +599,11 @@ def main():
             try:
                 if yt is None:
                     yt = cliente_youtube()
-                confirmado, real, destino = revisar_visibilidad_existente(
+                confirmado, real, destino, embebible = revisar_visibilidad_existente(
                     yt, rel, previo, intentar_cambio=bool(REVISAR_RELEASE))
-                mensaje = f"Visibilidad verificada: {real}; solicitada: {destino}."
-                if confirmado or REVISAR_RELEASE or previo.get("privacidad_confirmada") != real:
-                    reg[tag] = {**previo, "estado":"publicado" if confirmado else "restringido", "privacidad_confirmada":real,"nota":mensaje, "fecha":AHORA.isoformat()}
+                mensaje = f"Visibilidad verificada: {real}; solicitada: {destino}; inserción en web: {embebible}."
+                if confirmado or REVISAR_RELEASE or previo.get("privacidad_confirmada") != real or previo.get("embebible_confirmado") != embebible:
+                    reg[tag] = {**previo, "estado":"publicado" if confirmado else "restringido", "privacidad_confirmada":real,"embebible_confirmado":embebible,"nota":mensaje, "fecha":AHORA.isoformat()}
                     guardar_registro(reg)
                     anotar_en_release(rel, f"**YouTube:** {reg[tag]['estado']} — {previo['enlace']}\n{mensaje}\n<!-- YOUTUBE_ID:{previo['video_id']} -->")
                 resumen.append(f"| {tag} | {mensaje} |")
@@ -648,11 +665,14 @@ def main():
                     enlace_existente = f"https://www.youtube.com/watch?v={video_id_existente}"
                     if yt is None:
                         yt = cliente_youtube()
-                    real = consultar_visibilidad(yt, video_id_existente)
-                    estado_existente = "publicado" if real == "public" else "restringido"
+                    actual = consultar_estado(yt, video_id_existente)
+                    real = actual.get("privacyStatus")
+                    embebible = actual.get("embeddable")
+                    estado_existente = "publicado" if real == "public" and embebible is True else "restringido"
                     reg[tag] = {
                         "estado": estado_existente,
                         "privacidad_confirmada": real,
+                        "embebible_confirmado": embebible,
                         "video_id": video_id_existente,
                         "enlace": enlace_existente,
                         "titulo": video_editorial.get("title") or rel.get("name", ""),
@@ -771,12 +791,13 @@ def main():
                 if yt is None:
                     yt = cliente_youtube()
 
-                vid, estado, nota, privacidad_real = publicar(yt, rel, meta, carpeta)
+                vid, estado, nota, privacidad_real, embebible = publicar(yt, rel, meta, carpeta)
 
             enlace = f"https://www.youtube.com/watch?v={vid}"
             reg[tag] = {
                 "estado": estado,
                 "privacidad_confirmada": privacidad_real,
+                "embebible_confirmado": embebible,
                 "video_id": vid,
                 "enlace": enlace,
                 "titulo": meta["titulo"],
