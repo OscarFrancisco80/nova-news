@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T21:33:00+00:00",
+  "actualizado": "2026-12-17T21:48:05.210561+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -90,10 +90,10 @@
       "source": "El Mostrador y The Clinic",
       "source_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/",
       "article_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/",
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
-      "publication_status": "pendiente_youtube",
-      "updated": "2026-12-17",
+      "publication_status": "publicado",
+      "updated": "2026-12-17T21:47:58.470276+00:00",
       "guion": ""
     }
   ],
@@ -123,20 +123,20 @@
       "news_id": "nova-rau-20261217",
       "title": "La renuncia de Tomás Rau: diferencias con Quiroz",
       "category": "Chile",
-      "youtube_url": "",
-      "thumbnail": "",
+      "youtube_url": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
+      "thumbnail": "https://img.youtube.com/vi/7sY4vD-5XUQ/maxresdefault.jpg",
       "duration": "01:27",
       "summary": "Tomás Rau dejó el Ministerio del Trabajo. Al anunciar su salida, señaló discrepancias en las prioridades de política económica y presupuestaria dentro del Gobierno.",
-      "source": "The Clinic",
-      "source_url": "https://www.theclinic.cl/2026/12/16/del-exabrupto-en-el-congreso-a-la-complicada-relacion-con-quiroz-los-turbulentos-10-meses-de-tomas-rau-en-el-ministerio-del-trabajo/",
+      "source": "El Mostrador y The Clinic",
+      "source_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/",
       "article_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/",
       "position": 2,
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
       "release_tag": "borrador-20261217-174458",
-      "publication_status": "pendiente_youtube",
-      "youtube_video_id": "",
-      "updated": "2026-12-17"
+      "publication_status": "publicado",
+      "youtube_video_id": "7sY4vD-5XUQ",
+      "updated": "2026-12-17T21:47:58.470276+00:00"
     }
   ]
 }
