@@ -1,6 +1,5 @@
-
 {
-  "actualizado": "2026-12-17T00:15:39.867Z",
+  "actualizado": "2026-12-17T15:34:10.116735+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -14,8 +13,9 @@
       "article_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
       "status": "aprobado",
       "approval_status": "aprobado",
-      "updated": "2026-12-12",
-      "guion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco.\n\nEsto te importa si vives en la costa o planeas viajar a la zona.\n\nSegún 24 Horas y BioBioChile, las marejadas anormales se extenderán por cuatro días.\n\nLa Armada emitió este aviso para que la gente tome precauciones.\n\nPero, ¿qué zonas exactamente serán afectadas?\n\nLo que sí sabemos es que las marejadas anormales durarán cuatro días.\n\nSin embargo, todavía no sabemos la fecha exacta de inicio y fin.\n"
+      "updated": "2026-12-16T21:57:29.428227+00:00",
+      "guion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco.\n\nEsto te importa si vives en la costa o planeas viajar a la zona.\n\nSegún 24 Horas y BioBioChile, las marejadas anormales se extenderán por cuatro días.\n\nLa Armada emitió este aviso para que la gente tome precauciones.\n\nPero, ¿qué zonas exactamente serán afectadas?\n\nLo que sí sabemos es que las marejadas anormales durarán cuatro días.\n\nSin embargo, todavía no sabemos la fecha exacta de inicio y fin.\n",
+      "publication_status": "publicado"
     },
     {
       "id": "nota-231a77e9cdb83ef5",
@@ -81,16 +81,19 @@
       "title": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
       "category": "Chile",
       "youtube_url": "https://www.youtube.com/watch?v=fqMMb91n8QA",
-      "thumbnail": "https://www.youtube.com/watch?v=fqMMb91n8QA",
+      "thumbnail": "https://img.youtube.com/vi/fqMMb91n8QA/maxresdefault.jpg",
       "duration": "00:35",
       "summary": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco.\n\nEsto te importa si vives en la costa o planeas viajar a la zona.\n\nSegún 24 Horas y BioBioChile, las marejadas anormales se extenderán por cuatro días.\n\nLa Armada emitió este aviso para que la gente tome precauciones.\n\nPero, ¿qué zonas exactamente serán afectadas?\n\nLo que sí sabemos es que las marejadas anormales durarán cuatro días.\n\nSin embargo, todavía no sabemos la fecha exacta de inicio y fin.\n\n",
       "source": "24 Horas y BioBioChile.",
       "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
-      "article_url": "manual-1797119391030",
+      "article_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
       "position": 1,
       "status": "aprobado",
       "approval_status": "aprobado",
-      "release_tag": "marejadas-youtube-fqMMb91n8QA"
+      "release_tag": "marejadas-youtube-fqMMb91n8QA",
+      "publication_status": "publicado",
+      "youtube_video_id": "fqMMb91n8QA",
+      "updated": "2026-12-16T21:57:29.428227+00:00"
     }
   ]
 }
