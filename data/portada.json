@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T00:14:06.113Z",
+  "actualizado": "2026-12-17T00:15:38.106Z",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -47,6 +47,27 @@
       "source": "La Tercera (Pulso)",
       "source_url": "https://www.latercera.com/pulso/noticia/banco-central-parten-contactos-por-nuevo-presidente-y-senadores-entregan-sus-primeras-definiciones",
       "article_url": "https://www.latercera.com/pulso/noticia/banco-central-parten-contactos-por-nuevo-presidente-y-senadores-entregan-sus-primeras-definiciones",
+      "status": "borrador",
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "nota-397aa43b37a6f8ba",
+      "news_id": "397aa43b37a6f8ba",
+      "title": "Dólar sube en la apertura: Mira de cerca los $1.030 y frena dos días de caídas - Emol",
+      "category": "Chile",
+      "categories": [
+        "Chile",
+        "Plata & futuro"
+      ],
+      "placements": [
+        "principal"
+      ],
+      "summary": "Dólar sube en la apertura: Mira de cerca los $1.030 y frena dos días de caídas Emol",
+      "body": "",
+      "guion": "",
+      "source": "Emol",
+      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNb3lKOHFjc05hUkFQdE5pNnBFaVliX2R6SGtuemJSUDNaaklZRmdqSmtmLWlSUzA0bjRKZVFLVzBOZTZ6MUs3OGRrSlV3ajdfa19OMDB4a2E2RkpXRUJadDRidlhubHZST01sbDI1UFU0NEotV0pDblJVY210YUVfTjdsM3dnWU9Ld3BLQTVUb0p3VjdLXzdkUDRKR0ZIWUU?oc=5",
+      "article_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNb3lKOHFjc05hUkFQdE5pNnBFaVliX2R6SGtuemJSUDNaaklZRmdqSmtmLWlSUzA0bjRKZVFLVzBOZTZ6MUs3OGRrSlV3ajdfa19OMDB4a2E2RkpXRUJadDRidlhubHZST01sbDI1UFU0NEotV0pDblJVY210YUVfTjdsM3dnWU9Ld3BLQTVUb0p3VjdLXzdkUDRKR0ZIWUU?oc=5",
       "status": "borrador",
       "updated": "2026-12-17"
     }
