@@ -140,8 +140,6 @@ border:1.5px solid;cursor:pointer;background:transparent
 .pe{border-color:var(--tally);color:var(--tally)}
 .pu{background:var(--ink)!important;border-color:var(--ink);color:var(--bg)}
 .b button:disabled{opacity:.4;cursor:default}
-.b .del{border-color:var(--no);color:var(--no)}
-.b .delall{background:var(--no)!important;border-color:var(--no);color:#fff}
 button:focus-visible,input:focus-visible,a:focus-visible{
 outline:3px solid var(--tally);outline-offset:2px
 }
@@ -243,7 +241,6 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases`;
 const ARCH_API = `https://api.github.com/repos/${OWNER}/${REPO_ARCHIVO}/releases`;
 const REG_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/publicaciones/registro.json`;
 const WORKFLOW = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/publicar-youtube.yml/dispatches`;
-const DELETE_WORKFLOW = `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/eliminar-video.yml/dispatches`;
 
 const via = u => PROXY ? `${PROXY}/?u=${encodeURIComponent(u)}` : u;
 
@@ -275,7 +272,6 @@ let filtro = "Pendiente";
 let metas = {};
 let registro = {};
 let registroOk = false;
-let registroComprobado = false;
 let archOk = true;
 let q = "";
 let ultimo = "";
@@ -287,11 +283,30 @@ const base = n => (n || "").replace(
   /^(Borrador|Aprobado|No aprobado|Archivado):\s*/, ""
 );
 
+const esBorrador = r =>
+  !!r.draft || !!r.prerelease ||
+  /^\s*(?:Borrador:|borrador[-_:])/i.test(String(r.name || "")) ||
+  /^borrador[-_:]/i.test(String(r.tag_name || ""));
+
 const estado = r => {
   if (r._arch || /^Archivado:/.test(r.name || "")) return "Archivado";
   if (/^No aprobado:/.test(r.name || "")) return "No aprobado";
-  return !r.prerelease ? "Aprobado" : "Pendiente";
+  return esBorrador(r) ? "Pendiente" : "Aprobado";
 };
+
+async function validarTecnica(r) {
+  const a = asset(r,"validacion.json");
+  if (!a) throw new Error("Falta validacion.json. No se puede aprobar ni publicar este video.");
+  const respuesta = await fetch(via(a.browser_download_url), {cache:"no-store"});
+  if (!respuesta.ok) throw new Error("No se pudo leer validacion.json. Aprobación bloqueada.");
+  let datos;
+  try { datos = await respuesta.json(); }
+  catch(e) { throw new Error("validacion.json no contiene JSON válido. Aprobación bloqueada."); }
+  if (datos.aprobado_tecnicamente !== true) {
+    throw new Error("La validación técnica no está aprobada. No se permitirá aprobar ni publicar.");
+  }
+  return datos;
+}
 
 /* IDENTIFICACIÓN YOUTUBE */
 
@@ -397,43 +412,31 @@ async function gh(url, opts = {}) {
 /* CARGAR REGISTRO YOUTUBE */
 
 async function cargarRegistro() {
-  let ultimoError = null;
+  try {
+    const res = await gh(`${REG_API}?ref=main`);
+    const archivo = await res.json();
 
-  /* Reintentar lecturas transitorias antes de bloquear el panel. */
-  for (let intento = 1; intento <= 3; intento++) {
-    try {
-      const res = await gh(`${REG_API}?ref=main`);
-      const archivo = await res.json();
+    if (!archivo.content) throw new Error("El registro no contiene datos.");
 
-      if (!archivo.content) throw new Error("El registro no contiene datos.");
+    const binario = atob(archivo.content.replace(/\s/g, ""));
+    const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
+    const contenido = new TextDecoder("utf-8").decode(bytes);
+    const datos = JSON.parse(contenido);
 
-      const binario = atob(archivo.content.replace(/\s/g, ""));
-      const bytes = Uint8Array.from(binario, c => c.charCodeAt(0));
-      const contenido = new TextDecoder("utf-8").decode(bytes);
-      const datos = JSON.parse(contenido);
-
-      if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
-        throw new Error("Formato de registro incorrecto.");
-      }
-
-      registro = datos;
-      registroOk = true;
-      registroComprobado = true;
-      return true;
-    } catch(e) {
-      ultimoError = e;
-      if (intento < 3) {
-        await new Promise(resolve => setTimeout(resolve, 700 * intento));
-      }
+    if (!datos || typeof datos !== "object" || Array.isArray(datos)) {
+      throw new Error("Formato de registro incorrecto.");
     }
-  }
 
-  /* No conservar un registro antiguo si fallaron las tres lecturas. */
-  registro = {};
-  registroOk = false;
-  registroComprobado = true;
-  console.warn("No se pudo leer publicaciones/registro.json tras 3 intentos:", ultimoError);
-  return false;
+    registro = datos;
+    registroOk = true;
+    return true;
+  } catch(e) {
+    /* Nunca conservar un registro antiguo si falló la lectura fresca. */
+    registro = {};
+    registroOk = false;
+    console.warn("No se pudo leer publicaciones/registro.json:", e);
+    return false;
+  }
 }
 
 /* METADATOS */
@@ -573,6 +576,8 @@ function tarjeta(r) {
    */
   const puedePublicar =
     st === "Aprobado" &&
+    !esBorrador(r) &&
+    !!asset(r,"validacion.json") &&
     !publicado &&
     pub !== "revision_manual" &&
     pub !== "en_proceso" &&
@@ -668,8 +673,6 @@ function tarjeta(r) {
             }
 
             <button class="ar" data-a="ar" ${st === "Archivado" ? "disabled" : ""}>Archivar</button>
-            <button class="del" data-a="dn">Borrar solo de Nova News</button>
-            ${idDeRegistro(r) ? `<button class="delall" data-a="dy">Borrar de YouTube y Nova News</button>` : ""}
           </div>
         `
       }
@@ -730,7 +733,7 @@ function render(forzar = false) {
   );
 
   const html = `
-    ${registroComprobado && !registroOk ? `
+    ${!registroOk ? `
       <div class="aviso-registro">
         No se pudo confirmar la lectura de publicaciones/registro.json.
         Los estados de YouTube podrían estar incompletos.
@@ -893,22 +896,13 @@ $("list").addEventListener("click",async ev => {
     pu:"¿Publicar este video en YouTube como público?",
     re:"¿Volver a enviar esta solicitud a GitHub Actions?",
     ar:"¿Archivar este video? Se marcará como archivado.",
-    dn:`¿Eliminar «${t}» de Nova News?\n\nEl video de YouTube NO será eliminado. Esta acción borra la versión y sus archivos del repositorio.`,
-    dy:`¿ELIMINAR DEFINITIVAMENTE «${t}»?\n\nSe borrará de YouTube y también de Nova News. Esta acción no se puede deshacer.`,
-    ap:b.dataset.n === "1"
-      ? "Este video NO pasó la validación técnica. ¿Aprobarlo igualmente?"
-      : ""
+    ap:"Aprobar este video solo después de verificar su validación técnica."
   }[accion];
 
   if (pregunta && !confirm(pregunta)) return;
 
-  if ((accion === "dn" || accion === "dy") && !registroOk) {
-    aviso("No se pudo verificar el registro de YouTube. Eliminación bloqueada por seguridad.");
-    return;
-  }
-
-  if (accion === "dy" && !idDeRegistro(v)) {
-    aviso("No existe un ID de YouTube confirmado para este video. No se puede ejecutar esta eliminación.");
+  if ((accion === "ap" || accion === "pu" || accion === "re") && esBorrador(v)) {
+    aviso("Esta versión sigue identificada como borrador. No se puede aprobar ni publicar.");
     return;
   }
 
@@ -956,48 +950,22 @@ $("list").addEventListener("click",async ev => {
   };
 
   try {
-    /* ELIMINAR DE NOVA NEWS / YOUTUBE + NOVA NEWS */
-    if (accion === "dn" || accion === "dy") {
-      const registroFrescoOk = await cargarRegistro();
-      if (!registroFrescoOk) {
-        throw new Error("No se pudo leer el registro actualizado. La eliminación fue bloqueada.");
-      }
-
-      const fresh = await (await gh(`${v._api || API}/${id}`)).json();
-      const idConfirmado = idDeRegistro(fresh);
-      const idSolicitado = accion === "dy" ? idConfirmado : "";
-
-      if (accion === "dy" && (!idSolicitado || idSolicitado !== idDeRegistro(v))) {
-        throw new Error("El ID de YouTube cambió o no coincide con el registro. No se eliminó nada.");
-      }
-
-      const body = {
-        ref:"main",
-        inputs:{
-          accion:accion === "dy" ? "youtube_y_nova" : "solo_nova",
-          release_id:String(fresh.id),
-          tag_name:String(fresh.tag_name),
-          video_id:idSolicitado
-        }
-      };
-
-      await gh(DELETE_WORKFLOW,{
-        method:"POST",
-        body:JSON.stringify(body)
-      });
-
-      aviso(accion === "dy"
-        ? "Solicitud de eliminación enviada. YouTube y Nova News se actualizarán al completarse el proceso."
-        : "Solicitud enviada. Se eliminará de Nova News y se conservará en YouTube.");
-
-      await cargar();
-      return;
-    }
-
     /* APROBAR / RECHAZAR / PENDIENTES / ARCHIVAR */
 
     if (["ap","na","pe","ar"].includes(accion)) {
       let cambio = mapa[accion];
+
+      if (accion === "ap") {
+        const fresh = await (await gh(`${API}/${id}`)).json();
+        if (esBorrador(fresh)) {
+          throw new Error("GitHub todavía identifica esta versión como borrador. No se aprobará.");
+        }
+        if (!(fresh.assets || []).some(a => a.name === "video.mp4")) {
+          throw new Error("Falta video.mp4. No se puede aprobar una versión sin el video final.");
+        }
+        await validarTecnica(fresh);
+        throw new Error("Validación técnica correcta. La aprobación conjunta de nota y video aún requiere vincular esta versión con data/portada.json; no se modificó ningún registro.");
+      }
 
       if (accion !== "ap") {
         const fresh = await (await gh(`${API}/${id}`)).json();
@@ -1049,6 +1017,12 @@ $("list").addEventListener("click",async ev => {
       const fresh = await (await gh(`${API}/${id}`)).json();
       const estadoFresco = estadoPublicacion(fresh);
 
+      if (esBorrador(fresh)) {
+        throw new Error("Esta versión conserva un identificador de borrador. Publicación bloqueada.");
+      }
+
+      await validarTecnica(fresh);
+
       if (fresh.draft || fresh.prerelease) {
         throw new Error("El video ya no está aprobado. Actualiza la página y revisa su estado.");
       }
@@ -1082,6 +1056,9 @@ $("list").addEventListener("click",async ev => {
       }
 
       const bodyActual = fresh.body || "";
+      if (!/<!--\s*NOVA_PAREJA\s*\{[\s\S]*?\}\s*-->/.test(bodyActual)) {
+        throw new Error("Falta NOVA_PAREJA con la asociación confirmada de nota y video. Publicación bloqueada para evitar una publicación huérfana.");
+      }
       const solicitudExistente =
         /<!--\s*NOVA_PUBLICAR(?:\s+[\s\S]*?)?\s*-->/.exec(bodyActual);
 
@@ -1101,7 +1078,17 @@ $("list").addEventListener("click",async ev => {
           fechaProgramada = {fecha:fecha.toISOString()};
         }
 
-        marca = `<!-- NOVA_PUBLICAR ${JSON.stringify(fechaProgramada)} -->`;
+        const parejaMatch = /<!--\s*NOVA_PAREJA\s*(\{[\s\S]*?\})\s*-->/.exec(bodyActual);
+        let pareja;
+        try { pareja = JSON.parse(parejaMatch[1]); }
+        catch(e) { throw new Error("El bloque NOVA_PAREJA no contiene JSON válido."); }
+        const campos = ["news_id","nota_id","video_id","release_tag"];
+        if (campos.some(k => !String(pareja[k] || "").trim()) || pareja.release_tag !== fresh.tag_name) {
+          throw new Error("NOVA_PAREJA está incompleto o su release_tag no coincide con esta versión.");
+        }
+        const requestId = `nova-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+        const publicar = {...pareja,...fechaProgramada,request_id:requestId};
+        marca = `<!-- NOVA_PUBLICAR ${JSON.stringify(publicar)} -->`;
       } else {
         /*
          * El reintento conserva la marca y su fecha programada.
@@ -1233,7 +1220,6 @@ $("save").onclick = () => {
   metas = {};
   registro = {};
   registroOk = false;
-  registroComprobado = false;
 
   aviso("Clave guardada. Conectando con GitHub…");
   cargar();
