@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T14:14:18.077839-03:00",
+  "actualizado": "2026-12-17T18:20:24.006110-03:00",
   "fuente": "YouTube Analytics API v2",
   "metodo": "Desglose por video y canal autenticado",
   "canal": "NovaNewsCL",
@@ -7,24 +7,36 @@
   "periodo": "Últimos 7 días",
   "inicio": "2026-12-10",
   "fin": "2026-12-16",
-  "videos_consultados": 4,
-  "visualizaciones": 388,
+  "videos_consultados": 7,
+  "visualizaciones": 1959,
   "detalle": [
     {
-      "video_id": "0PpFNkOURU8",
-      "visualizaciones": 323
+      "video_id": "LSDyQUdhEqs",
+      "visualizaciones": 927
     },
     {
       "video_id": "IpIpYeD1o-I",
-      "visualizaciones": 29
+      "visualizaciones": 554
+    },
+    {
+      "video_id": "0PpFNkOURU8",
+      "visualizaciones": 427
     },
     {
       "video_id": "fqMMb91n8QA",
-      "visualizaciones": 20
+      "visualizaciones": 21
     },
     {
-      "video_id": "LSDyQUdhEqs",
-      "visualizaciones": 16
+      "video_id": "yRYw4aaUknI",
+      "visualizaciones": 15
+    },
+    {
+      "video_id": "LYrjJOzHzJk",
+      "visualizaciones": 13
+    },
+    {
+      "video_id": "LiE3KXmua1o",
+      "visualizaciones": 2
     }
   ]
 }
