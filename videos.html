@@ -367,13 +367,13 @@ const estadoPublicacion = r => {
   const s = normalizarEstado(r);
   const id = idDeRegistro(r);
 
+  if (["restringido","incompleto","no_publico"].includes(s)) return s;
+  if (s === "revision_manual" || s === "revisión_manual") return "revision_manual";
   if (s === "publicado" || id) return "publicado";
   if (s === "error" || s === "fallido") {
     const solicitud = marcador(r,"NOVA_PUBLICAR");
     return solicitud && solicitud.request_id && solicitud.request_id !== p.request_id ? "en_proceso" : "error";
   }
-  if (s === "revision_manual" || s === "revisión_manual") return "revision_manual";
-
   if ([
     "subiendo","recibido","incompleto","procesando","en_proceso"
   ].includes(s)) return "en_proceso";
@@ -538,6 +538,10 @@ const ytHtml = r => {
       </p>`;
   }
 
+  if (s === "restringido" || s === "incompleto" || s === "no_publico") {
+    return `<p class="al">YouTube: CARGADO, VISIBILIDAD NO CONFIRMADA.<br>${esc(p.nota || "Revisa la visibilidad en YouTube Studio.")}${id ? `<br>ID: ${esc(id)}<br><a href="https://studio.youtube.com/video/${encodeURIComponent(id)}/edit" target="_blank" rel="noopener">Ver en YouTube Studio</a>` : ""}</p>`;
+  }
+
   if (s === "error") {
     return `<p class="al">YouTube: ERROR DE PUBLICACIÓN.<br>${esc(p.ultimo_error || p.error || "Error sin detalle disponible.")}</p>`;
   }
@@ -610,6 +614,9 @@ function tarjeta(r) {
     publicado:"PUBLICADO",
     error:"ERROR",
     revision_manual:"REVISIÓN MANUAL",
+    restringido:"PRIVADO / RESTRINGIDO",
+    incompleto:"CARGADO SIN CONFIRMACIÓN",
+    no_publico:"NO PÚBLICO",
     en_proceso:"EN PROCESO",
     sin_solicitud:"SIN SOLICITUD"
   }[pub];
@@ -691,7 +698,7 @@ function tarjeta(r) {
                 ? `<button class="pu" data-a="re">Reintentar envío</button>`
                 : `<button class="pu" data-a="pu" ${!mp4 ? "disabled" : ""}>Publicar</button>`
               : `<button class="pu" disabled>
-                  ${publicado ? "Publicado ✓" : pub === "en_proceso" ? "En proceso…" : pub === "revision_manual" ? "Revisión manual" : pub === "error" ? "Error: revisar" : "Publicar"}
+                  ${publicado ? "Publicado ✓" : pub === "en_proceso" ? "En proceso…" : pub === "revision_manual" ? "Revisión manual" : ["restringido","incompleto","no_publico"].includes(pub) ? "Cargado · revisar visibilidad" : pub === "error" ? "Error: revisar" : "Publicar"}
                 </button>`
             }
 
@@ -714,7 +721,7 @@ const coincide = (r,s) => {
   if (s === "Todos") return editorial !== "Archivado";
   if (s === "Publicado") return pub === "publicado" && editorial !== "Archivado";
   if (s === "En proceso") return pub === "en_proceso" && editorial !== "Archivado";
-  if (s === "Errores") return (pub === "error" || pub === "revision_manual") && editorial !== "Archivado";
+  if (s === "Errores") return (["error","revision_manual","restringido","incompleto","no_publico"].includes(pub)) && editorial !== "Archivado";
   if (s === "Archivado") return editorial === "Archivado";
   return editorial === s;
 };
@@ -1051,7 +1058,7 @@ $("list").addEventListener("click",async ev => {
         const fresh = await (await gh(`${API}/${id}`)).json();
 
         if (!await cargarRegistro()) throw new Error("No se pudo verificar el registro actualizado.");
-        if (["en_proceso","revision_manual"].includes(estadoPublicacion(fresh))) throw new Error("La publicación tiene una solicitud activa o requiere revisión manual.");
+        if (["en_proceso","revision_manual","restringido","incompleto","no_publico"].includes(estadoPublicacion(fresh))) throw new Error("La publicación tiene una solicitud activa o requiere revisión manual.");
         /* No borrar una solicitud si YouTube ya confirmó el video. */
         if (/NOVA_PUBLICAR/.test(fresh.body || "") && !idDeRegistro(fresh)) {
           cambio = {
