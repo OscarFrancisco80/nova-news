@@ -73,11 +73,12 @@
     "ultimo_error": "el Release no tiene vínculo NOVA_PAREJA"
   },
   "borrador-20261217-174458": {
+    "embebible_confirmado": true,
     "enlace": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
     "estado": "publicado",
-    "fecha": "2026-12-17T21:47:58.470276+00:00",
+    "fecha": "2026-12-17T21:53:24.524687+00:00",
     "news_id": "nova-rau-20261217",
-    "nota": "Visibilidad verificada: public; solicitada: public.",
+    "nota": "Visibilidad verificada: public; solicitada: public; inserción en web: True.",
     "nota_id": "nota-rau-20261217",
     "privacidad_confirmada": "public",
     "release_tag": "borrador-20261217-174458",
