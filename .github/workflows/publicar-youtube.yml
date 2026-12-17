@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: nova-publicar-youtube
@@ -57,12 +58,37 @@ jobs:
           git add publicaciones/registro.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualiza registro de publicaciones YouTube"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
+      - name: Registrar versión de portada previa a la sincronización
+        id: previa
+        if: always() && steps.instalar.outcome == 'success' && steps.publicar.outcome != 'cancelled'
+        run: |
+          git fetch origin main
+          echo "portada=$(git rev-parse origin/main:data/portada.json)" >> "$GITHUB_OUTPUT"
+
       - name: Sincronizar videos y parejas confirmadas en Nova News
+        id: sincronizar
         if: always() && steps.instalar.outcome == 'success' && steps.publicar.outcome != 'cancelled'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/sincronizar_videos_web.py
+
+
+      - name: Solicitar actualización de novanews.cl
+        if: always() && steps.previa.outcome == 'success' && steps.sincronizar.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORTADA_PREVIA: ${{ steps.previa.outputs.portada }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          git fetch origin main
+          PORTADA_ACTUAL=$(git rev-parse origin/main:data/portada.json)
+          if [ "$PORTADA_ACTUAL" != "$PORTADA_PREVIA" ] || [ "$EVENTO" = "workflow_dispatch" ]; then
+            gh workflow run sincronizar-portada-hosting.yml --ref main
+          else
+            echo "La portada no cambió; no es necesario sincronizar el hosting."
+          fi
