@@ -13,6 +13,7 @@ import re
 import sys
 import tempfile
 from zoneinfo import ZoneInfo
+from urllib.parse import urlparse, parse_qs
 
 import requests
 from google.oauth2.credentials import Credentials
@@ -60,7 +61,7 @@ def listar_releases():
 
 
 def es_aprobado(rel):
-    """Bloquea borradores por estado, nombre y etiqueta."""
+    """Exige aprobación explícita para etiquetas históricas de borrador."""
     if rel.get("draft") or rel.get("prerelease"):
         return False
 
@@ -71,7 +72,7 @@ def es_aprobado(rel):
         return False
 
     if tag.startswith(("borrador-", "borrador_", "draft-")):
-        return False
+        return nombre.startswith("aprobado:")
 
     return True
 
@@ -118,12 +119,24 @@ def cargar_portada():
 
 def extraer_id_youtube(url):
     """Devuelve el ID de un video de YouTube o None si la URL no es reconocible."""
-    valor = str(url or "").strip()
-    m = re.search(
-        r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})",
-        valor,
-    )
-    return m.group(1) if m else None
+    try:
+        parsed = urlparse(str(url or "").strip())
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme not in ("http", "https"):
+            return None
+        if host in ("youtu.be", "www.youtu.be"):
+            video_id = parsed.path.strip("/").split("/")[0]
+        elif host in ("youtube.com", "www.youtube.com", "m.youtube.com"):
+            if parsed.path == "/watch":
+                video_id = parse_qs(parsed.query).get("v", [""])[0]
+            else:
+                match = re.fullmatch(r"/(?:shorts|embed|live)/([A-Za-z0-9_-]{11})/?", parsed.path)
+                video_id = match.group(1) if match else ""
+        else:
+            return None
+        return video_id if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id) else None
+    except ValueError:
+        return None
 
 
 def validar_pareja(rel, pedido):
