@@ -133,6 +133,47 @@ def meta_desde_release(release: dict[str, Any]) -> dict[str, Any]:
     return meta
 
 
+def narracion_desde_srt(release: dict[str, Any]) -> str:
+    """Recupera el texto realmente narrado, no las instrucciones de producción."""
+    asset = next((a for a in release.get("assets", [])
+                  if str(a.get("name", "")).lower() == "subtitulos.srt"), None)
+    if not asset:
+        return ""
+    respuesta = requests.get(
+        asset.get("url") or asset.get("browser_download_url"),
+        headers={**HEADERS, "Accept": "application/octet-stream"},
+        timeout=90,
+    )
+    respuesta.raise_for_status()
+    texto = respuesta.content.decode("utf-8-sig")
+    partes = []
+    for bloque in re.split(r"\n\s*\n", texto.replace("\r\n", "\n").strip()):
+        lineas = bloque.splitlines()
+        tiempo = next((i for i, linea in enumerate(lineas)
+                      if re.match(r"^\s*\d{1,2}:\d{2}:\d{2}[,.]\d{3}\s+-->", linea)), None)
+        if tiempo is None:
+            continue
+        frase = re.sub(r"\s+", " ", " ".join(lineas[tiempo+1:])).strip()
+        if frase:
+            partes.append(frase)
+    return " ".join(partes)
+
+
+def hashtags_desde_meta(meta: dict[str, Any]) -> list[str]:
+    valor = meta.get("hashtags") or meta.get("etiquetas") or []
+    if isinstance(valor, str):
+        encontrados = re.findall(r"#[\w]+", valor, flags=re.UNICODE)
+        valor = encontrados or re.split(r"[,;\s]+", valor)
+    if not isinstance(valor, list):
+        return []
+    salida = []
+    for etiqueta in valor:
+        limpia = re.sub(r"[^\w]", "", str(etiqueta).strip().lstrip("#"), flags=re.UNICODE)
+        if limpia and ("#" + limpia).casefold() not in {x.casefold() for x in salida}:
+            salida.append("#" + limpia)
+    return salida
+
+
 def fecha_timestamp(valor: Any) -> int:
     if not valor:
         return 0
@@ -207,6 +248,10 @@ def registro_a_video(
     if estado != "publicado" or not re.fullmatch(
         r"[A-Za-z0-9_-]{11}", video_id
     ):
+        return None
+
+    if fila.get("privacidad_confirmada") not in (None, "public"):
+        print(f"OMITIDO {video_id}: visibilidad pública no confirmada.")
         return None
 
     meta = meta_desde_release(release)
@@ -393,7 +438,7 @@ def guardar_json_github(
 def sincronizar_portada(
     registro: dict[str, Any],
     releases: dict[str, dict[str, Any]],
-) -> set[str]:
+) -> dict[str, dict[str, Any]]:
     portada, sha = leer_json_github(RUTA_PORTADA)
     notas = portada.get("notas")
     videos = portada.get("videos")
@@ -406,7 +451,7 @@ def sincronizar_portada(
 
     actualizados = 0
     omitidos = 0
-    permitidos: set[str] = set()
+    permitidos: dict[str, dict[str, Any]] = {}
 
     for tag_registro, fila in registro.items():
         if (
@@ -433,6 +478,11 @@ def sincronizar_portada(
                 f"AVISO: no se encontró el Release {release_tag} "
                 f"asociado al registro {tag_registro}."
             )
+            omitidos += 1
+            continue
+
+        if fila.get("privacidad_confirmada") not in (None, "public"):
+            print(f"AVISO: {release_tag} no tiene visibilidad pública confirmada.")
             omitidos += 1
             continue
 
@@ -492,6 +542,46 @@ def sincronizar_portada(
 
         nota_antes = nota.copy()
         video_antes = video.copy()
+        contenido_editorial: dict[str, Any] = {}
+
+        # Para nuevas publicaciones: misma pieza audiovisual, texto narrado
+        # y datos editoriales juntos. No se modifica el texto histórico.
+        if fila.get("privacidad_confirmada") == "public":
+            narracion = str(nota.get("narracion") or "").strip()
+            if not narracion or nota.get("narracion_release_tag") != release_tag:
+                try:
+                    narracion = narracion_desde_srt(release)
+                except Exception as error:
+                    print(f"AVISO: no se pudo leer narración de {release_tag}: {error}")
+                    narracion = ""
+            hashtags = hashtags_desde_meta(meta)
+            titulo = str(nota.get("title") or meta.get("titulo") or fila.get("titulo") or "").strip()
+            bajada = str(nota.get("summary") or meta.get("bajada") or meta.get("resumen") or meta.get("descripcion") or "").strip()
+            if not (narracion and hashtags and titulo and bajada):
+                print(f"AVISO: {release_tag} falta contenido editorial completo; no se habilitará una nueva pareja.")
+                omitidos += 1
+                continue
+            enlace = f"https://www.youtube.com/watch?v={yt_id}"
+            contenido_editorial = {
+                "news_id": news_id, "nota_id": nota["id"],
+                "narracion": narracion, "hashtags": hashtags,
+                "titulo": titulo, "bajada": bajada,
+                "youtube_url": enlace, "youtube_video_id": yt_id,
+            }
+            nota.update({
+                "title": titulo, "summary": bajada,
+                "narracion": narracion, "narracion_release_tag": release_tag,
+                "hashtags": hashtags, "youtube_url": enlace,
+                "youtube_video_id": yt_id, "video_id": video_nova_id,
+                "release_tag": release_tag,
+                "thumbnail": f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg",
+            })
+            if not str(nota.get("guion") or "").strip():
+                nota["guion"] = narracion
+            if not str(nota.get("body") or "").strip():
+                nota["body"] = narracion
+            video.update({"narracion": narracion, "hashtags": hashtags,
+                          "title": titulo, "summary": bajada})
 
         fecha_actualizacion = (
             fila.get("fecha")
@@ -537,7 +627,7 @@ def sincronizar_portada(
 
         # Se autoriza el tag real del Release, no la clave histórica
         # que identifica el registro original de YouTube.
-        permitidos.add(release_tag)
+        permitidos[release_tag] = contenido_editorial
 
     if actualizados:
         portada["actualizado"] = dt.datetime.now(
@@ -618,6 +708,8 @@ def main() -> None:
         if not nuevo:
             continue
 
+        if release_tag in permitidos:
+            nuevo.update(permitidos[release_tag])
         vid = nuevo["video_id"]
         anterior = por_id.get(vid)
 
