@@ -72,6 +72,19 @@
     "request_id": null,
     "ultimo_error": "el Release no tiene vínculo NOVA_PAREJA"
   },
+  "borrador-20261217-174458": {
+    "enlace": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
+    "estado": "restringido",
+    "fecha": "2026-12-17T21:37:00.748654+00:00",
+    "news_id": "nova-rau-20261217",
+    "nota": "YouTube lo dejó como «private» en vez de «unlisted» (proyecto de API sin auditar)",
+    "nota_id": "nota-rau-20261217",
+    "release_tag": "borrador-20261217-174458",
+    "request_id": "nova-test-20261217-rau-1",
+    "titulo": "La renuncia de Tomás Rau: diferencias con Quiroz",
+    "video_id": "7sY4vD-5XUQ",
+    "video_id_nova": "video-rau-20261217"
+  },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
     "fecha": "2026-12-12T00:42:11.625643+00:00",
