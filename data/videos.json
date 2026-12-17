@@ -1,6 +1,35 @@
 {
-  "actualizado": "2026-12-17T21:53:41.083238+00:00",
+  "actualizado": "2026-12-17T23:00:59.210542+00:00",
   "videos": [
+    {
+      "estado": "publicado",
+      "video_id": "siZF1Dc_qIA",
+      "titulo": "Presidente Kast apoya futuro Metro de Antofagasta",
+      "tema": "pol",
+      "categoria": "Actualidad",
+      "descripcion": "Presidente Kast da apoyo al futuro Metro de Antofagasta.",
+      "fuentes": [
+        "Diario Financiero"
+      ],
+      "url": "https://www.youtube.com/watch?v=siZF1Dc_qIA",
+      "miniatura": "https://img.youtube.com/vi/siZF1Dc_qIA/maxresdefault.jpg",
+      "fecha": "2026-12-17T23:00:35.681419+00:00",
+      "position": -1797548435,
+      "release": "borrador-20261217-220621",
+      "news_id": "nova-release-borrador-20261217-220621",
+      "nota_id": "nota-nova-release-borrador-20261217-220621",
+      "narracion": "El Presidente Kast dio un fuerte apoyo al futuro Metro de Antofagasta. Te cuento, este proyecto es importante para la ciudad. El proyecto contempla 22 estaciones y beneficiará a más de 286 mil habitantes. El municipio prevé licitar el estudio de la red en enero de 2027. El Presidente Kast dijo que “la ciudad está perfecta”. Pero, ¿qué detalles se conocen sobre este proyecto? Aún no se saben detalles sobre la alianza público-privada. Según el Diario Financiero, el Presidente Kast dio este apoyo.",
+      "hashtags": [
+        "#MetroDeAntofagasta",
+        "#PresidenteKast",
+        "#TransportePúblico",
+        "#Antofagasta",
+        "#Chile"
+      ],
+      "bajada": "El mandatario respaldó iniciar los estudios de factibilidad del Metran. La propuesta municipal contempla 22 estaciones y una cobertura potencial de más de 286 mil habitantes.",
+      "youtube_url": "https://www.youtube.com/watch?v=siZF1Dc_qIA",
+      "youtube_video_id": "siZF1Dc_qIA"
+    },
     {
       "estado": "publicado",
       "video_id": "7sY4vD-5XUQ",
