@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T23:00:59.210542+00:00",
+  "actualizado": "2026-12-17T23:42:55.841845+00:00",
   "videos": [
     {
       "estado": "publicado",
@@ -28,7 +28,14 @@
       ],
       "bajada": "El mandatario respaldó iniciar los estudios de factibilidad del Metran. La propuesta municipal contempla 22 estaciones y una cobertura potencial de más de 286 mil habitantes.",
       "youtube_url": "https://www.youtube.com/watch?v=siZF1Dc_qIA",
-      "youtube_video_id": "siZF1Dc_qIA"
+      "youtube_video_id": "siZF1Dc_qIA",
+      "release_tag": "borrador-20261217-220621",
+      "title": "Presidente Kast apoya futuro Metro de Antofagasta",
+      "summary": "El mandatario respaldó iniciar los estudios de factibilidad del Metran. La propuesta municipal contempla 22 estaciones y una cobertura potencial de más de 286 mil habitantes.",
+      "body": "El Presidente José Antonio Kast manifestó su respaldo a la propuesta de un tren urbano para Antofagasta durante una actividad del plan Chile Despega, el 16 de diciembre. El alcalde Sacha Razmilic solicitó apoyo para comenzar los estudios de factibilidad del proyecto, denominado Metran.\n\nLa propuesta busca aprovechar el corredor ferroviario de la ciudad y contempla 22 estaciones entre la Rotonda Sur y La Chimba, según antecedentes municipales recogidos por Diario Financiero y Emol. Su cobertura estimada supera los 286 mil habitantes.\n\nKast planteó explorar una alianza público-privada. El biministro de Obras Públicas y Transportes, Louis de Grange, valoró la iniciativa y señaló la necesidad de evaluaciones técnicas que definan su viabilidad.\n\nEl municipio prevé licitar el estudio de la red en enero de 2027. El proyecto sigue en etapa de preinversión: no existe todavía una decisión definitiva de construcción ni de financiamiento.",
+      "article_url": "https://www.df.cl/regiones/antofagasta/la-ciudad-esta-perfecta-el-espaldarazo-de-kast-al-futuro-metro-de",
+      "source": "Diario Financiero; Municipalidad de Antofagasta; Emol",
+      "source_url": "https://www.df.cl/regiones/antofagasta/la-ciudad-esta-perfecta-el-espaldarazo-de-kast-al-futuro-metro-de"
     },
     {
       "estado": "publicado",
@@ -57,7 +64,14 @@
       ],
       "bajada": "Tomás Rau dejó el Ministerio del Trabajo. Al anunciar su salida, señaló discrepancias en las prioridades de política económica y presupuestaria dentro del Gobierno.",
       "youtube_url": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
-      "youtube_video_id": "7sY4vD-5XUQ"
+      "youtube_video_id": "7sY4vD-5XUQ",
+      "release_tag": "borrador-20261217-174458",
+      "title": "La renuncia de Tomás Rau: diferencias con Quiroz",
+      "summary": "Tomás Rau dejó el Ministerio del Trabajo. Al anunciar su salida, señaló discrepancias en las prioridades de política económica y presupuestaria dentro del Gobierno.",
+      "body": "El presidente José Antonio Kast aceptó la renuncia de Tomás Rau al Ministerio del Trabajo y Previsión Social. El economista explicó que las diferencias en las prioridades económicas y presupuestarias dificultaban continuar con su labor. Su salida ocurre en medio de las preocupaciones por el desempleo. El Mostrador informó la salida este jueves; The Clinic había descrito las discrepancias con Hacienda en los días anteriores.",
+      "article_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/",
+      "source": "El Mostrador y The Clinic",
+      "source_url": "https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/"
     },
     {
       "estado": "publicado",
