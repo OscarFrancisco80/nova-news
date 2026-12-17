@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T21:48:05.210561+00:00",
+  "actualizado": "2026-12-17T21:53:36.400340+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -93,8 +93,22 @@
       "status": "aprobado",
       "approval_status": "aprobado",
       "publication_status": "publicado",
-      "updated": "2026-12-17T21:47:58.470276+00:00",
-      "guion": ""
+      "updated": "2026-12-17T21:53:24.524687+00:00",
+      "guion": "El ministro del Trabajo, Tomás Rau, renunció por diferencias con el ministro de Hacienda, Jorge Quiroz. Según fuentes, las diferencias entre Rau y Quiroz comenzaron tempranamente y se acrecentaron en octubre por el Plan Chile Despega. Rau presentó su primera renuncia en octubre por diferencias con Quiroz, pero el presidente Kast no manifestó reparos. Rau admitió en una reunión privada que su estilo de hacer política era diferente al de Quiroz, prefiriendo dialogar de manera directa. Rau mencionó que durante su periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria. Quiroz propuso un crédito tributario al empleo en la Ley de Reconstrucción que Rau estuvo en contra. Rau demandó la entrega de más subsidios, al menos el doble que los 100 mil anunciados, y por más tiempo para el programa Chile Despega. Trabajo propuso exigir el requisito de planilla a las empresas para asegurar que los subsidios se entregaran a empleos nuevos, pero Hacienda lo desechó. Rau convocó una Mesa de Reactivación Laboral con expertos de distintas sensibilidades. Las diferencias entre Rau y Quiroz comenzaron desde que asumieron en el gabinete. Rau: \"Durante este periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria que afectaron tanto a mi cartera como al desempeño de la economía\". Fuentes: The Clinic.",
+      "narracion": "El ministro del Trabajo, Tomás Rau, renunció por diferencias con el ministro de Hacienda, Jorge Quiroz. Según fuentes, las diferencias entre Rau y Quiroz comenzaron tempranamente y se acrecentaron en octubre por el Plan Chile Despega. Rau presentó su primera renuncia en octubre por diferencias con Quiroz, pero el presidente Kast no manifestó reparos. Rau admitió en una reunión privada que su estilo de hacer política era diferente al de Quiroz, prefiriendo dialogar de manera directa. Rau mencionó que durante su periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria. Quiroz propuso un crédito tributario al empleo en la Ley de Reconstrucción que Rau estuvo en contra. Rau demandó la entrega de más subsidios, al menos el doble que los 100 mil anunciados, y por más tiempo para el programa Chile Despega. Trabajo propuso exigir el requisito de planilla a las empresas para asegurar que los subsidios se entregaran a empleos nuevos, pero Hacienda lo desechó. Rau convocó una Mesa de Reactivación Laboral con expertos de distintas sensibilidades. Las diferencias entre Rau y Quiroz comenzaron desde que asumieron en el gabinete. Rau: \"Durante este periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria que afectaron tanto a mi cartera como al desempeño de la economía\". Fuentes: The Clinic.",
+      "narracion_release_tag": "borrador-20261217-174458",
+      "hashtags": [
+        "#TomásRau",
+        "#JorgeQuiroz",
+        "#PlanChileDespega",
+        "#MinisterioDelTrabajo",
+        "#MinisterioDeHacienda"
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=7sY4vD-5XUQ",
+      "youtube_video_id": "7sY4vD-5XUQ",
+      "video_id": "video-rau-20261217",
+      "release_tag": "borrador-20261217-174458",
+      "thumbnail": "https://img.youtube.com/vi/7sY4vD-5XUQ/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -136,7 +150,15 @@
       "release_tag": "borrador-20261217-174458",
       "publication_status": "publicado",
       "youtube_video_id": "7sY4vD-5XUQ",
-      "updated": "2026-12-17T21:47:58.470276+00:00"
+      "updated": "2026-12-17T21:53:24.524687+00:00",
+      "narracion": "El ministro del Trabajo, Tomás Rau, renunció por diferencias con el ministro de Hacienda, Jorge Quiroz. Según fuentes, las diferencias entre Rau y Quiroz comenzaron tempranamente y se acrecentaron en octubre por el Plan Chile Despega. Rau presentó su primera renuncia en octubre por diferencias con Quiroz, pero el presidente Kast no manifestó reparos. Rau admitió en una reunión privada que su estilo de hacer política era diferente al de Quiroz, prefiriendo dialogar de manera directa. Rau mencionó que durante su periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria. Quiroz propuso un crédito tributario al empleo en la Ley de Reconstrucción que Rau estuvo en contra. Rau demandó la entrega de más subsidios, al menos el doble que los 100 mil anunciados, y por más tiempo para el programa Chile Despega. Trabajo propuso exigir el requisito de planilla a las empresas para asegurar que los subsidios se entregaran a empleos nuevos, pero Hacienda lo desechó. Rau convocó una Mesa de Reactivación Laboral con expertos de distintas sensibilidades. Las diferencias entre Rau y Quiroz comenzaron desde que asumieron en el gabinete. Rau: \"Durante este periodo existieron diferencias de criterio respecto de decisiones y prioridades de política económica y presupuestaria que afectaron tanto a mi cartera como al desempeño de la economía\". Fuentes: The Clinic.",
+      "hashtags": [
+        "#TomásRau",
+        "#JorgeQuiroz",
+        "#PlanChileDespega",
+        "#MinisterioDelTrabajo",
+        "#MinisterioDeHacienda"
+      ]
     }
   ]
 }
