@@ -12,6 +12,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
       "article_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
       "status": "aprobado",
+      "approval_status": "aprobado",
       "updated": "2026-12-12",
       "guion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco.\n\nEsto te importa si vives en la costa o planeas viajar a la zona.\n\nSegún 24 Horas y BioBioChile, las marejadas anormales se extenderán por cuatro días.\n\nLa Armada emitió este aviso para que la gente tome precauciones.\n\nPero, ¿qué zonas exactamente serán afectadas?\n\nLo que sí sabemos es que las marejadas anormales durarán cuatro días.\n\nSin embargo, todavía no sabemos la fecha exacta de inicio y fin.\n"
     },
@@ -85,8 +86,9 @@
       "source": "24 Horas y BioBioChile.",
       "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZXozMnduWFd5TmxiVFBaaFF6aFNIWjNLTkNMU1BPUWplS2prZ3BQVXBMQnR0bko0WTdMRlJQUDFPcWFrRmRNckYyeE5PX09UV2pIMUJBTVZ3ZzJmU2ZjQ3pyeFljMEtTQi0ydm5FOGVzNEdPVy15ZUVtSmZ0bW45eTBKLUl3d3FNaG9kbHVRN0t1QXlfWG1odzFMcGZ5a2g5cDNXcDJNZTFmWVdIWmNYMFZwQmxueTNZRVowSmZqNW8zQWNjankyc1VFeTdsVG4yZlJadWVxMG1qSVpDc29NY0k3ZmRFODh1NEN1VVAtWkVGWW1taU40?oc=5",
       "article_url": "manual-1797119391030",
-      "position": 1,
-      "status": "aprobado"
+     "position": 1,
+      "status": "aprobado",
+      "approval_status": "aprobado"
     }
   ]
 }
