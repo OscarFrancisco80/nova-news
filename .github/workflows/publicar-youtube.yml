@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      revisar_release:
+        description: "Opcional: tag exacto de video ya cargado (revisar visibilidad después de auditoría de YouTube; no volver a subir)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -46,6 +52,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           PUBLICACION_ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
+          REVISAR_RELEASE: ${{ inputs.revisar_release }}
         run: python scripts/publicar_youtube.py
 
       - name: Guardar registro de publicaciones
