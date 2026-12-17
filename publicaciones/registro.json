@@ -87,6 +87,21 @@
     "video_id": "7sY4vD-5XUQ",
     "video_id_nova": "video-rau-20261217"
   },
+  "borrador-20261217-220621": {
+    "embebible_confirmado": true,
+    "enlace": "https://www.youtube.com/watch?v=siZF1Dc_qIA",
+    "estado": "publicado",
+    "fecha": "2026-12-17T23:00:35.681419+00:00",
+    "news_id": "nova-release-borrador-20261217-220621",
+    "nota": "",
+    "nota_id": "nota-nova-release-borrador-20261217-220621",
+    "privacidad_confirmada": "public",
+    "release_tag": "borrador-20261217-220621",
+    "request_id": "nova-1797548338145-metro",
+    "titulo": "Presidente Kast apoya futuro Metro de Antofagasta",
+    "video_id": "siZF1Dc_qIA",
+    "video_id_nova": "video-nova-release-borrador-20261217-220621"
+  },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
     "fecha": "2026-12-12T00:42:11.625643+00:00",
