@@ -18,13 +18,13 @@
     "enlace": "https://www.youtube.com/watch?v=fqMMb91n8QA",
     "estado": "publicado",
     "fecha": "2026-12-16T21:57:29.428227+00:00",
+    "news_id": "manual-1797119391030",
     "nota": "Miniatura pendiente: HTTP 429 | motivo: uploadRateLimitExceeded | detalle: The user has uploaded too many thumbnails recently. Please try the request again later.",
+    "nota_id": "manual-1797119391030",
+    "release_tag": "marejadas-youtube-fqMMb91n8QA",
     "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
     "video_id": "fqMMb91n8QA",
-    "news_id": "manual-1797119391030",
-    "nota_id": "manual-1797119391030",
-    "video_id_nova": "video-1797118842581",
-    "release_tag": "marejadas-youtube-fqMMb91n8QA"
+    "video_id_nova": "video-1797118842581"
   },
   "borrador-20261214-010258": {
     "enlace": "https://www.youtube.com/watch?v=0PpFNkOURU8",
