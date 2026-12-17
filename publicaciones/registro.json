@@ -62,6 +62,12 @@
     "titulo": "Kast reaviva presión por cambio de gabinete",
     "video_id": "yRYw4aaUknI"
   },
+  "borrador-20261217-005635": {
+    "estado": "error",
+    "fecha": "2026-12-17T01:09:54.292182+00:00",
+    "request_id": null,
+    "ultimo_error": "el Release no tiene vínculo NOVA_PAREJA"
+  },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
     "fecha": "2026-12-12T00:42:11.625643+00:00",
