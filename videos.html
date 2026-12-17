@@ -165,10 +165,10 @@ color:var(--bg);cursor:pointer
 position:fixed;left:50%;
 bottom:calc(20px + env(safe-area-inset-bottom,0px));
 transform:translateX(-50%);background:var(--ink);
-color:var(--bg);padding:10px 18px;border-radius:999px;
+color:var(--bg);padding:10px 18px;border-radius:14px;
 font-weight:600;opacity:0;pointer-events:none;
-transition:opacity .2s;z-index:20;max-width:90%;
-text-align:center
+transition:opacity .2s;z-index:20;max-width:90%;width:max-content;
+text-align:center;overflow-wrap:anywhere
 }
 #toast.on{opacity:1}
 .pf{display:block;font-size:.85rem;color:var(--soft);margin-top:12px}
@@ -299,11 +299,15 @@ function parejaCompleta(p,r) {
   return !!p && camposPareja.every(k => typeof p[k] === "string" && p[k].trim()) && p.release_tag === r.tag_name;
 }
 const nuevoRequest = () => "nova-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+const aprobacionVideo = r => {
+  const a = marcador(r,"NOVA_APROBACION_VIDEO");
+  return !!a && a.release_tag === r.tag_name && a.estado === "aprobado" && typeof a.fecha === "string";
+};
 const esBorrador = r => {
   if (r.draft || r.prerelease || /^\s*(?:Borrador:|Pendiente:|borrador[-_:])/i.test(r.name || "")) return true;
   if (idDeRegistro(r)) return false;
   if (/^(?:borrador[-_:]|draft[-_:])/i.test(r.tag_name || ""))
-    return !(/^\s*Aprobado:/i.test(r.name || "") && parejaCompleta(marcador(r,"NOVA_PAREJA"),r));
+    return !(/^\s*Aprobado:/i.test(r.name || "") && (aprobacionVideo(r) || parejaCompleta(marcador(r,"NOVA_PAREJA"),r)));
   return false;
 };
 
@@ -607,7 +611,7 @@ function tarjeta(r) {
     !publicado &&
     pub !== "revision_manual" &&
     pub !== "en_proceso" &&
-    registroOk && parejaCompleta(marcador(r,"NOVA_PAREJA"),r) &&
+    registroOk && (aprobacionVideo(r) || parejaCompleta(marcador(r,"NOVA_PAREJA"),r)) &&
     (pub === "error" || (!solicitud && pub === "sin_solicitud"));
 
   const estadoYt = {
@@ -883,40 +887,139 @@ function validarParejaPortada(p,r,datos,aprobada=true) {
     throw new Error("La nota y el video no tienen aprobación editorial conjunta.");
   return {nota,video};
 }
-async function aprobarPareja(fresh,titulo) {
+/* Primer paso: aprobar el video, independientemente de la portada.
+   No crea solicitudes de publicación, no dispara Actions ni cambia portada. */
+async function aprobarVideo(fresh,titulo) {
   if (!await cargarRegistro()) throw new Error("No se pudo verificar el registro de YouTube.");
-  if (fresh.draft || /^Archivado:/i.test(fresh.name || "") || idDeRegistro(fresh) || ytSol(fresh) || ["en_proceso","revision_manual","publicado"].includes(estadoPublicacion(fresh)))
+  if (fresh.draft || /^Archivado:/i.test(fresh.name || "") || idDeRegistro(fresh) || ytSol(fresh) || ["en_proceso","revision_manual","publicado","restringido","incompleto","no_publico"].includes(estadoPublicacion(fresh)))
     throw new Error("La versión está archivada, publicada o con una solicitud activa. No se puede volver a aprobar.");
-  for (const nombre of ["video.mp4","validacion.json","metadata.json","portada.jpg"])
+  for (const nombre of ["video.mp4","validacion.json","metadata.json"])
     if (!asset(fresh,nombre)) throw new Error("Falta "+nombre+". Aprobación bloqueada.");
   await validarTecnica(fresh);
-  const {archivo,datos} = await leerPortada();
-  let pareja=marcador(fresh,"NOVA_PAREJA"), nota, video;
+  const actual=await (await gh(API+"/"+fresh.id)).json();
+  if (ytSol(actual) || idDeRegistro(actual) || actual.body!==fresh.body || actual.name!==fresh.name || actual.draft || actual.prerelease!==fresh.prerelease)
+    throw new Error("La versión cambió durante la aprobación. Actualiza y vuelve a intentar.");
+  const marca={release_tag:fresh.tag_name,estado:"aprobado",fecha:new Date().toISOString()};
+  await gh(API+"/"+fresh.id,{method:"PATCH",body:JSON.stringify({draft:false,prerelease:false,name:"Aprobado: "+titulo,body:conMarcador(actual.body,"NOVA_APROBACION_VIDEO",marca)})});
+  const verificado=await (await gh(API+"/"+fresh.id)).json();
+  if (estado(verificado)!=="Aprobado" || !aprobacionVideo(verificado) || ytSol(verificado) || idDeRegistro(verificado))
+    throw new Error("No se pudo confirmar la aprobación del video. Actualiza la página antes de continuar.");
+  return true;
+}
+
+async function archivoRelease(r,nombre) {
+  const a=asset(r,nombre);
+  if (!a) throw new Error("Falta "+nombre+" en la versión; el video sigue aprobado, pero no se enviará a YouTube.");
+  const respuesta=await fetch(via(a.browser_download_url),{cache:"no-store"});
+  if(!respuesta.ok) throw new Error("No se pudo leer "+nombre+". El video sigue aprobado; vuelve a intentar.");
+  return respuesta;
+}
+function textoSrt(texto) {
+  return String(texto || "").replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").split(/\n\s*\n/).map(b=>{
+    const ls=b.split("\n"),t=ls.findIndex(l=>/^\s*\d{1,2}:\d{2}:\d{2}[,.]\d{3}\s+-->/.test(l));
+    return t<0?"":ls.slice(t+1).join(" ").replace(/\s+/g," ").trim();
+  }).filter(Boolean).join(" ");
+}
+function hashtagsMeta(meta) {
+  let val=meta.hashtags || meta.etiquetas || [];
+  if(typeof val==="string") val=val.match(/#[\p{L}\p{N}_]+/gu) || val.split(/[,;\s]+/);
+  if(!Array.isArray(val))return [];
+  const vistos=new Set();
+  return val.map(x=>"#"+String(x).trim().replace(/[^\p{L}\p{N}_]/gu,"")).filter(x=>{
+    const k=x.toLocaleLowerCase("es");if(x==="#"||vistos.has(k))return false;vistos.add(k);return true;
+  });
+}
+function fuentesMeta(meta) {
+  let valores=meta.fuentes || meta.sources || meta.fuente || meta.source || [];
+  if(!Array.isArray(valores))valores=[valores];
+  const lista=valores.map(x=>{
+    if(typeof x==="string")return urlSegura(x)?{nombre:new URL(x).hostname.replace(/^www\./,""),url:x}:{nombre:x.trim(),url:""};
+    if(!x||typeof x!=="object")return {nombre:"",url:""};
+    const url=[x.url,x.link,x.enlace,x.source_url,x.article_url].find(urlSegura)||"";
+    return {nombre:String(x.nombre||x.medio||x.fuente||x.name||x.source||(url?new URL(url).hostname.replace(/^www\./,""):"")).trim(),url};
+  }).filter(x=>x.nombre);
+  return lista;
+}
+function categoriaMeta(meta) {
+  const tema=String(meta.tema||meta.seccion||meta.section||"").toLowerCase();
+  const cat=String(meta.categoria_web||meta.categoria_publicacion||meta.categoria||"").trim();
+  const nombres={pol:"Actualidad",gen:"Chile",dep:"Deportes",eco:"Plata & futuro",mun:"Mundo",cul:"Cultura",tec:"Plata & futuro",amb:"Actualidad",soc:"Actualidad",seg:"Chile"};
+  return nombres[tema] || (cat && !/^\d+$/.test(cat) ? cat : "Actualidad");
+}
+async function contenidoRelease(r) {
+  const meta={...(metaDeNotas(r.body)||{}),...await (await archivoRelease(r,"metadata.json")).json()};
+  const narracion=textoSrt(await (await archivoRelease(r,"subtitulos.srt")).text());
+  const titulo=String(meta.titulo||meta.title||base(r.name)||"").trim();
+  const bajada=String(meta.bajada||meta.resumen||meta.descripcion||meta.summary||"").trim();
+  const hashtags=hashtagsMeta(meta);
+  const fuentes=fuentesMeta(meta);
+  if (!titulo || !bajada || !narracion || !hashtags.length || !fuentes.length)
+    throw new Error("El video sigue aprobado, pero faltan datos periodísticos en sus archivos (título, bajada, narración, hashtags o fuentes). Completa los datos antes de publicar.");
+  const url=[meta.article_url,meta.source_url,meta.enlace,...fuentes.map(f=>f.url)].find(urlSegura)||"";
+  const body=[meta.nota,meta.body,meta.articulo].find(x=>typeof x==="string"&&x.trim())||narracion;
+  return {meta,titulo,bajada,narracion,hashtags,fuentes,url,body,categoria:categoriaMeta(meta)};
+}
+
+async function guardarPortada(archivo,datos,mensaje) {
+  datos.actualizado=new Date().toISOString();
+  const bytes=new TextEncoder().encode(JSON.stringify(datos,null,2)+"\n");
+  let bin="";for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  await gh(PORTADA_API,{method:"PUT",body:JSON.stringify({message:mensaje,content:btoa(bin),sha:archivo.sha,branch:"main"})});
+}
+
+/* Segundo paso: solo al pulsar Publicar, asocia el Release a su propia
+   nota y narración, o conserva un vínculo explícito existente.
+   Nunca se buscan coincidencias por titular ni se sobrescribe una nota previa. */
+async function prepararPareja(fresh) {
+  const contenido=await contenidoRelease(fresh);
+  const {archivo,datos}=await leerPortada();
+  let pareja=marcador(fresh,"NOVA_PAREJA"),nota,video;
   if (pareja) {
     ({nota,video}=validarParejaPortada(pareja,fresh,datos,false));
   } else {
-    const vinculados=datos.videos.filter(v=>v.release_tag===fresh.tag_name);
-    if (vinculados.length!==1) throw new Error("Primero guarda un video vinculado a esta versión y a su nota en https://novanews.cl/editor-portada.html. No se asociarán noticias automáticamente.");
-    video=vinculados[0];
-    const notas=datos.notas.filter(n=>newsIdDe(n)===String(video.news_id));
-    if(notas.length!==1) throw new Error("No existe una nota única vinculada. Corrige la relación en el editor de portada.");
-    nota=notas[0];
+    const vs=datos.videos.filter(v=>v.release_tag===fresh.tag_name);
+    if(vs.length>1)throw new Error("Hay más de un video vinculado a esta versión. No se modificó la portada.");
+    if(vs.length===1) {
+      video=vs[0];
+      const ns=datos.notas.filter(n=>newsIdDe(n)===String(video.news_id));
+      if(ns.length!==1)throw new Error("El vínculo guardado requiere una nota única. No se modificó la portada.");
+      nota=ns[0];
+    } else {
+      const {titulo,bajada,narracion,hashtags,fuentes,url,body,categoria,meta}=contenido;
+      const clave="nova-release-"+fresh.tag_name;
+      const notaId="nota-"+clave,videoId="video-"+clave;
+      // Identidad determinista por Release; jamás reutilizar una nota por similitud de texto.
+      if(datos.notas.some(n=>String(n.id)===notaId||newsIdDe(n)===clave)||datos.videos.some(v=>String(v.id)===videoId||String(v.news_id)===clave))
+        throw new Error("Existe una pareja incompleta para esta versión. Revisa su identidad antes de publicar.");
+      nota={id:notaId,news_id:clave,title:titulo,category:categoria,summary:bajada,body,guion:narracion,narracion,hashtags,
+        sources:fuentes,source:fuentes.map(f=>f.nombre).join("; "),source_url:url,article_url:url,status:"borrador"};
+      video={id:videoId,news_id:clave,release_tag:fresh.tag_name,title:titulo,category:categoria,summary:bajada,narracion,hashtags,
+        source:nota.source,source_url:url,article_url:url,youtube_url:"",duration:String(meta.duracion||meta.duracion_segundos||""),status:"borrador"};
+      datos.notas.push(nota);datos.videos.push(video);
+    }
     pareja={news_id:newsIdDe(nota),nota_id:String(nota.id),video_id:String(video.id),release_tag:fresh.tag_name,request_id:nuevoRequest()};
     validarParejaPortada(pareja,fresh,datos,false);
   }
-  if (!nota.title || !nota.source || !urlSegura(nota.source_url) || !urlSegura(nota.article_url) || !video.title)
-    throw new Error("Completa los titulares, fuente y enlaces en el editor de portada.");
-  if (!confirm("¿Aprobar esta pareja para revisión final?\nNota: "+nota.title+"\nVideo: "+video.title+"\nEsta acción no publica en YouTube.")) return false;
-  const fecha=new Date().toISOString().slice(0,10);
-  for (const x of [nota,video]) Object.assign(x,{status:"revision",approval_status:"aprobado",publication_status:"pendiente_youtube",updated:fecha});
-  datos.actualizado=new Date().toISOString();
-  const bytes=new TextEncoder().encode(JSON.stringify(datos,null,2)+"\n");
-  let bin=""; for(let i=0;i<bytes.length;i+=8192) bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
-  await gh(PORTADA_API,{method:"PUT",body:JSON.stringify({message:"Aprueba nota y video vinculados para revisión",content:btoa(bin),sha:archivo.sha,branch:"main"})});
-  const actual=await (await gh(API+"/"+fresh.id)).json();
-  if (ytSol(actual) || idDeRegistro(actual) || actual.body!==fresh.body || actual.draft) throw new Error("La versión cambió durante la aprobación. Revisa el estado y vuelve a cargar.");
-  await gh(API+"/"+fresh.id,{method:"PATCH",body:JSON.stringify({draft:false,prerelease:false,name:"Aprobado: "+titulo,body:conMarcador(actual.body,"NOVA_PAREJA",pareja)})});
-  return true;
+  // Conserva el trabajo del editor. Adjunta los campos propios de esta versión.
+  for(const x of [nota,video]){
+    if(!String(x.title||"").trim())x.title=contenido.titulo;
+    if(!String(x.summary||"").trim())x.summary=contenido.bajada;
+    if(!String(x.source||"").trim())x.source=contenido.fuentes.map(f=>f.nombre).join("; ");
+    if(!x.source_url&&contenido.url)x.source_url=contenido.url;
+    if(!x.article_url&&contenido.url)x.article_url=contenido.url;
+    x.narracion=contenido.narracion;x.hashtags=contenido.hashtags.slice();
+    Object.assign(x,{status:"revision",approval_status:"aprobado",publication_status:"pendiente_youtube",updated:new Date().toISOString().slice(0,10)});
+  }
+  if(!String(nota.body||"").trim())nota.body=contenido.body;
+  if(!String(nota.guion||"").trim())nota.guion=contenido.narracion;
+  validarParejaPortada(pareja,fresh,datos,true);
+  // Si las fuentes originales solo incluyen nombres, se registran como tales;
+  // no inventamos enlaces. La segunda aprobación autoriza la pieza completa.
+  if (!confirm("¿Confirmar el envío de esta pieza completa a YouTube?\n"+nota.title+"\n"+nota.summary+"\nFuentes: "+nota.source+"\n"+nota.hashtags.join(" ")+"\n"+(!nota.source_url?"Aviso: los metadatos traen fuentes por nombre, pero no enlaces.\n":"")+"La noticia se publicará en la web solo cuando YouTube confirme el video público.")) return null;
+  await guardarPortada(archivo,datos,"Prepara nota y video aprobados desde su versión para publicación");
+  const comprobado=await leerPortada();
+  validarParejaPortada(pareja,fresh,comprobado.datos,true);
+  return pareja;
 }
 
 /* INICIAR GITHUB ACTIONS */
@@ -985,10 +1088,10 @@ $("list").addEventListener("click",async ev => {
   if (!v) return;
 
   const pregunta = {
-    pu:"¿Publicar este video en YouTube como público?",
-    re:"¿Volver a enviar esta solicitud a GitHub Actions?",
+    pu:null,
+    re:null,
     ar:"¿Archivar este video? Se marcará como archivado.",
-    ap:"Aprobar este video solo después de verificar su validación técnica."
+    ap:"¿Aprobar este video para moverlo a Aprobados? No se enviará a YouTube."
   }[accion];
 
   if (pregunta && !confirm(pregunta)) return;
@@ -1049,7 +1152,10 @@ $("list").addEventListener("click",async ev => {
 
       if (accion === "ap") {
         const fresh = await (await gh(`${API}/${id}`)).json();
-        if (await aprobarPareja(fresh,t)) aviso("Nota y video aprobados. Aún no se ha solicitado publicación.");
+        if (await aprobarVideo(fresh,t)) {
+          filtro="Aprobado";
+          aviso("Video aprobado ✓. Puedes publicarlo desde Aprobados. No se ha enviado a YouTube.");
+        }
         await cargar();
         return;
       }
@@ -1145,9 +1251,15 @@ $("list").addEventListener("click",async ev => {
       }
 
       const bodyActual = fresh.body || "";
-      const pareja = marcador(fresh,"NOVA_PAREJA");
-      const {datos} = await leerPortada();
-      validarParejaPortada(pareja,fresh,datos);
+      const pareja = await prepararPareja(fresh);
+      if(!pareja){await cargar();return;}
+      // Comprobar que no se revocó la aprobación ni apareció otro envío
+      // mientras se preparaba la nota. No registrar solicitudes en conflicto.
+      const actual=await (await gh(`${API}/${id}`)).json();
+      if(actual.body!==fresh.body || actual.name!==fresh.name || esBorrador(actual) || idDeRegistro(actual)||actual.draft||actual.prerelease)
+        throw new Error("El video cambió durante la preparación. No se inició la publicación.");
+      if(!await cargarRegistro() || idDeRegistro(actual) || estadoPublicacion(actual)!==estadoFresco)
+        throw new Error("El registro cambió durante la preparación. No se inició la publicación.");
       const solicitudExistente = marcador(fresh,"NOVA_PUBLICAR");
       let fechaProgramada = {};
       const programacion = card.querySelector(".pf input");
