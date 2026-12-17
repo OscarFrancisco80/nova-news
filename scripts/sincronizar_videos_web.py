@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """Sincroniza las publicaciones confirmadas de YouTube con data/videos.json.
 
@@ -30,8 +31,6 @@ HEADERS = {
     "X-GitHub-Api-Version": "2022-11-28",
 }
 
-# Se conservan desde el catálogo inicial de Nova News si el archivo del
-# repositorio todavía no existe. No se vuelven a subir a YouTube.
 VIDEOS_INICIALES = [
     {
         "estado": "publicado",
@@ -97,7 +96,10 @@ def listar_releases() -> list[dict[str, Any]]:
 def meta_desde_release(release: dict[str, Any]) -> dict[str, Any]:
     meta: dict[str, Any] = {}
     cuerpo = release.get("body") or ""
-    coincidencia = re.search(r"<!--\s*NOVA_META\s*([\s\S]*?)\s*NOVA_META\s*-->", cuerpo)
+    coincidencia = re.search(
+        r"<!--\s*NOVA_META\s*([\s\S]*?)\s*NOVA_META\s*-->",
+        cuerpo,
+    )
     if coincidencia:
         try:
             valor = json.loads(coincidencia.group(1).strip())
@@ -123,8 +125,11 @@ def meta_desde_release(release: dict[str, Any]) -> dict[str, Any]:
                 datos = json.loads(respuesta.content.decode("utf-8-sig"))
             if isinstance(datos, dict):
                 meta.update(datos)
-        except Exception as error:  # metadata embebida puede bastar
-            print(f"AVISO: no se pudo leer {nombre} de {release.get('tag_name')}: {error}")
+        except Exception as error:
+            print(
+                f"AVISO: no se pudo leer {nombre} "
+                f"de {release.get('tag_name')}: {error}"
+            )
     return meta
 
 
@@ -141,8 +146,18 @@ def fecha_timestamp(valor: Any) -> int:
 
 
 def categoria_y_tema(meta: dict[str, Any]) -> tuple[str, str]:
-    tema = str(meta.get("tema") or meta.get("seccion") or meta.get("section") or "").strip().lower()
-    categoria = str(meta.get("categoria_web") or meta.get("categoria_publicacion") or "").strip()
+    tema = str(
+        meta.get("tema")
+        or meta.get("seccion")
+        or meta.get("section")
+        or ""
+    ).strip().lower()
+    categoria = str(
+        meta.get("categoria_web")
+        or meta.get("categoria_publicacion")
+        or ""
+    ).strip()
+
     if tema == "gen":
         return "gen", "Chile"
     if tema == "pol":
@@ -152,24 +167,46 @@ def categoria_y_tema(meta: dict[str, Any]) -> tuple[str, str]:
     if candidata.isdigit() or not candidata:
         candidata = "Actualidad"
     if not tema:
-        tema = "pol" if candidata.lower() in ("actualidad", "política", "politica", "mundo") else "gen"
+        tema = (
+            "pol"
+            if candidata.lower() in (
+                "actualidad", "política", "politica", "mundo"
+            )
+            else "gen"
+        )
     return tema, candidata
 
 
 def fuentes_normalizadas(meta: dict[str, Any]) -> list[str] | str:
-    valor = meta.get("fuentes") or meta.get("sources") or meta.get("fuente") or "Nova News"
+    valor = (
+        meta.get("fuentes")
+        or meta.get("sources")
+        or meta.get("fuente")
+        or "Nova News"
+    )
     if isinstance(valor, list):
         return [str(x).strip() for x in valor if str(x).strip()]
     if isinstance(valor, str):
-        partes = [x.strip() for x in re.split(r"[,;\n]", valor) if x.strip()]
+        partes = [
+            x.strip()
+            for x in re.split(r"[,;\n]", valor)
+            if x.strip()
+        ]
         return partes or "Nova News"
     return "Nova News"
 
 
-def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) -> dict[str, Any] | None:
+def registro_a_video(
+    tag: str,
+    fila: dict[str, Any],
+    release: dict[str, Any],
+) -> dict[str, Any] | None:
     estado = str(fila.get("estado") or "").strip().lower()
     video_id = str(fila.get("video_id") or "").strip()
-    if estado != "publicado" or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+
+    if estado != "publicado" or not re.fullmatch(
+        r"[A-Za-z0-9_-]{11}", video_id
+    ):
         return None
 
     meta = meta_desde_release(release)
@@ -177,10 +214,31 @@ def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) ->
     if privacidad == "private":
         print(f"OMITIDO {video_id}: el video está configurado como privado.")
         return None
+
     tema, categoria = categoria_y_tema(meta)
-    titulo = str(fila.get("titulo") or meta.get("titulo") or release.get("name") or "Video Nova News").strip()
-    descripcion = str(meta.get("descripcion") or meta.get("resumen") or meta.get("bajada") or "").strip()
-    formato = " ".join(str(meta.get(k) or "") for k in ("formato", "tipo_video", "tipo", "orientacion", "duracion")).lower()
+    titulo = str(
+        fila.get("titulo")
+        or meta.get("titulo")
+        or release.get("name")
+        or "Video Nova News"
+    ).strip()
+    descripcion = str(
+        meta.get("descripcion")
+        or meta.get("resumen")
+        or meta.get("bajada")
+        or ""
+    ).strip()
+
+    formato = " ".join(
+        str(meta.get(k) or "")
+        for k in (
+            "formato",
+            "tipo_video",
+            "tipo",
+            "orientacion",
+            "duracion",
+        )
+    ).lower()
     es_short = any(p in formato for p in ("short", "vertical", "9:16"))
     url = (
         f"https://www.youtube.com/shorts/{video_id}"
@@ -188,8 +246,14 @@ def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) ->
         else f"https://www.youtube.com/watch?v={video_id}"
     )
 
-    fecha = fila.get("fecha") or release.get("published_at") or release.get("created_at") or ""
+    fecha = (
+        fila.get("fecha")
+        or release.get("published_at")
+        or release.get("created_at")
+        or ""
+    )
     marca = fecha_timestamp(fecha)
+
     video: dict[str, Any] = {
         "estado": "publicado",
         "video_id": video_id,
@@ -199,7 +263,9 @@ def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) ->
         "descripcion": descripcion,
         "fuentes": fuentes_normalizadas(meta),
         "url": url,
-        "miniatura": f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg",
+        "miniatura": (
+            f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg"
+        ),
         "fecha": fecha,
         "position": -marca if marca else 999,
         "release": tag,
@@ -211,34 +277,53 @@ def registro_a_video(tag: str, fila: dict[str, Any], release: dict[str, Any]) ->
 
 def leer_catalogo() -> tuple[dict[str, Any], str | None]:
     url = f"{API}/repos/{REPO}/contents/{RUTA_CATALOGO}"
-    respuesta = requests.get(url, headers=HEADERS, params={"ref": "main"}, timeout=45)
+    respuesta = requests.get(
+        url,
+        headers=HEADERS,
+        params={"ref": "main"},
+        timeout=45,
+    )
     if respuesta.status_code == 404:
         return {"actualizado": "", "videos": []}, None
+
     respuesta.raise_for_status()
     contenido = respuesta.json()
+
     try:
         texto = base64.b64decode(contenido["content"]).decode("utf-8-sig")
         catalogo = json.loads(texto)
     except Exception as error:
-        raise RuntimeError(f"El archivo {RUTA_CATALOGO} existe pero no es JSON válido: {error}")
+        raise RuntimeError(
+            f"El archivo {RUTA_CATALOGO} existe pero no es JSON válido: {error}"
+        )
+
     if isinstance(catalogo, list):
         catalogo = {"actualizado": "", "videos": catalogo}
     if not isinstance(catalogo, dict):
-        raise RuntimeError(f"{RUTA_CATALOGO} debe ser un objeto o una lista JSON.")
+        raise RuntimeError(
+            f"{RUTA_CATALOGO} debe ser un objeto o una lista JSON."
+        )
     if not isinstance(catalogo.get("videos"), list):
         catalogo["videos"] = []
+
     return catalogo, contenido.get("sha")
 
 
-def guardar_catalogo(catalogo: dict[str, Any], sha: str | None) -> None:
+def guardar_catalogo(
+    catalogo: dict[str, Any],
+    sha: str | None,
+) -> None:
     contenido = json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n"
     cuerpo: dict[str, Any] = {
         "message": "Sincroniza videos publicados de YouTube con Nova News",
-        "content": base64.b64encode(contenido.encode("utf-8")).decode("ascii"),
+        "content": base64.b64encode(
+            contenido.encode("utf-8")
+        ).decode("ascii"),
         "branch": "main",
     }
     if sha:
         cuerpo["sha"] = sha
+
     respuesta = requests.put(
         f"{API}/repos/{REPO}/contents/{RUTA_CATALOGO}",
         headers=HEADERS,
@@ -248,102 +333,245 @@ def guardar_catalogo(catalogo: dict[str, Any], sha: str | None) -> None:
     respuesta.raise_for_status()
 
 
-
-def leer_json_github(ruta: str) -> tuple[dict[str, Any], str | None]:
-    respuesta = requests.get(f"{API}/repos/{REPO}/contents/{ruta}", headers=HEADERS,
-                             params={"ref": "main"}, timeout=45)
+def leer_json_github(
+    ruta: str,
+) -> tuple[dict[str, Any], str | None]:
+    respuesta = requests.get(
+        f"{API}/repos/{REPO}/contents/{ruta}",
+        headers=HEADERS,
+        params={"ref": "main"},
+        timeout=45,
+    )
     if respuesta.status_code == 404:
-        raise RuntimeError(f"No existe {ruta}; se detiene la sincronización para no crear una estructura incorrecta.")
+        raise RuntimeError(
+            f"No existe {ruta}; se detiene la sincronización "
+            "para no crear una estructura incorrecta."
+        )
+
     respuesta.raise_for_status()
     contenido = respuesta.json()
+
     try:
-        datos = json.loads(base64.b64decode(contenido["content"]).decode("utf-8-sig"))
+        datos = json.loads(
+            base64.b64decode(contenido["content"]).decode("utf-8-sig")
+        )
     except Exception as error:
         raise RuntimeError(f"{ruta} existe pero no es JSON válido: {error}")
+
     if not isinstance(datos, dict):
         raise RuntimeError(f"{ruta} debe contener un objeto JSON.")
+
     return datos, contenido.get("sha")
 
 
-def guardar_json_github(ruta: str, datos: dict[str, Any], sha: str | None, mensaje: str) -> None:
+def guardar_json_github(
+    ruta: str,
+    datos: dict[str, Any],
+    sha: str | None,
+    mensaje: str,
+) -> None:
     texto = json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
-    cuerpo: dict[str, Any] = {"message": mensaje,
-        "content": base64.b64encode(texto.encode("utf-8")).decode("ascii"), "branch": "main"}
+    cuerpo: dict[str, Any] = {
+        "message": mensaje,
+        "content": base64.b64encode(
+            texto.encode("utf-8")
+        ).decode("ascii"),
+        "branch": "main",
+    }
     if sha:
         cuerpo["sha"] = sha
-    respuesta = requests.put(f"{API}/repos/{REPO}/contents/{ruta}", headers=HEADERS,
-                             json=cuerpo, timeout=60)
+
+    respuesta = requests.put(
+        f"{API}/repos/{REPO}/contents/{ruta}",
+        headers=HEADERS,
+        json=cuerpo,
+        timeout=60,
+    )
     respuesta.raise_for_status()
 
 
-def sincronizar_portada(registro: dict[str, Any], releases: dict[str, dict[str, Any]]) -> set[str]:
+def sincronizar_portada(
+    registro: dict[str, Any],
+    releases: dict[str, dict[str, Any]],
+) -> set[str]:
     portada, sha = leer_json_github(RUTA_PORTADA)
     notas = portada.get("notas")
     videos = portada.get("videos")
+
     if not isinstance(notas, list) or not isinstance(videos, list):
-        raise RuntimeError("data/portada.json no contiene las listas notas y videos; no se modificó.")
+        raise RuntimeError(
+            "data/portada.json no contiene las listas notas y videos; "
+            "no se modificó."
+        )
+
     actualizados = 0
     omitidos = 0
     permitidos: set[str] = set()
-    for tag, fila in registro.items():
-        if not isinstance(fila, dict) or str(fila.get("estado") or "").lower() != "publicado":
+
+    for tag_registro, fila in registro.items():
+        if (
+            not isinstance(fila, dict)
+            or str(fila.get("estado") or "").lower() != "publicado"
+        ):
             continue
+
         news_id = str(fila.get("news_id") or "")
         video_nova_id = str(fila.get("video_id_nova") or "")
-        release_tag = str(fila.get("release_tag") or tag)
+        release_tag = str(fila.get("release_tag") or tag_registro)
         yt_id = str(fila.get("video_id") or "")
-        if not (news_id and video_nova_id and re.fullmatch(r"[A-Za-z0-9_-]{11}", yt_id)):
+
+        if not (
+            news_id
+            and video_nova_id
+            and re.fullmatch(r"[A-Za-z0-9_-]{11}", yt_id)
+        ):
             continue
+
         release = releases.get(release_tag)
         if not release:
+            print(
+                f"AVISO: no se encontró el Release {release_tag} "
+                f"asociado al registro {tag_registro}."
+            )
             omitidos += 1
             continue
+
         meta = meta_desde_release(release)
         if str(meta.get("privacidad") or "public").strip().lower() == "private":
-            print(f"AVISO: {tag} es privado; no se mostrará en la portada pública.")
+            print(
+                f"AVISO: {release_tag} es privado; "
+                "no se mostrará en la portada pública."
+            )
             omitidos += 1
             continue
-        nota = next((x for x in notas if isinstance(x, dict) and str(x.get("id")) == str(fila.get("nota_id"))), None)
-        video = next((x for x in videos if isinstance(x, dict) and str(x.get("id")) == video_nova_id), None)
-        if not nota or not video or str(nota.get("news_id") or nota.get("id")) != news_id or str(video.get("news_id") or "") != news_id:
-            print(f"AVISO: no se encontró la pareja editorial de {tag}; no se inventó una asociación.")
+
+        nota = next(
+            (
+                x for x in notas
+                if isinstance(x, dict)
+                and str(x.get("id")) == str(fila.get("nota_id"))
+            ),
+            None,
+        )
+        video = next(
+            (
+                x for x in videos
+                if isinstance(x, dict)
+                and str(x.get("id")) == video_nova_id
+            ),
+            None,
+        )
+
+        if (
+            not nota
+            or not video
+            or str(nota.get("news_id") or nota.get("id")) != news_id
+            or str(video.get("news_id") or "") != news_id
+        ):
+            print(
+                f"AVISO: no se encontró la pareja editorial "
+                f"de {tag_registro}; no se inventó una asociación."
+            )
             omitidos += 1
             continue
-        if nota.get("approval_status") != "aprobado" or video.get("approval_status") != "aprobado" or nota.get("status") not in ("revision", "aprobado") or video.get("status") not in ("revision", "aprobado") or str(video.get("release_tag") or "") != release_tag:
-            print(f"AVISO: la pareja de {tag} ya no tiene aprobación conjunta o no coincide con el Release; se omitió.")
+
+        if (
+            nota.get("approval_status") != "aprobado"
+            or video.get("approval_status") != "aprobado"
+            or nota.get("status") not in ("revision", "aprobado")
+            or video.get("status") not in ("revision", "aprobado")
+            or str(video.get("release_tag") or "") != release_tag
+        ):
+            print(
+                f"AVISO: la pareja de {tag_registro} ya no tiene "
+                "aprobación conjunta o no coincide con el Release; "
+                "se omitió."
+            )
             omitidos += 1
             continue
+
         nota_antes = nota.copy()
         video_antes = video.copy()
-        nota.update({"status": "aprobado", "approval_status": "aprobado", "publication_status": "publicado", "updated": fila.get("fecha") or dt.datetime.now(dt.timezone.utc).isoformat()})
+
+        fecha_actualizacion = (
+            fila.get("fecha")
+            or dt.datetime.now(dt.timezone.utc).isoformat()
+        )
+
+        nota.update({
+            "status": "aprobado",
+            "approval_status": "aprobado",
+            "publication_status": "publicado",
+            "updated": fecha_actualizacion,
+        })
+
         video.update({
             "status": "aprobado",
             "approval_status": "aprobado",
             "publication_status": "publicado",
-            "youtube_url": fila.get("enlace") or f"https://www.youtube.com/watch?v={yt_id}",
-            "thumbnail": f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg",
+            "youtube_url": (
+                fila.get("enlace")
+                or f"https://www.youtube.com/watch?v={yt_id}"
+            ),
+            "thumbnail": (
+                f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg"
+            ),
             "youtube_video_id": yt_id,
-            "updated": fila.get("fecha") or dt.datetime.now(dt.timezone.utc).isoformat(),
-            "article_url": nota.get("article_url") or video.get("article_url") or "",
+            "release_tag": release_tag,
+            "updated": fecha_actualizacion,
+            "article_url": (
+                nota.get("article_url")
+                or video.get("article_url")
+                or ""
+            ),
             "source": nota.get("source") or video.get("source") or "",
-            "source_url": nota.get("source_url") or video.get("source_url") or "",
+            "source_url": (
+                nota.get("source_url")
+                or video.get("source_url")
+                or ""
+            ),
         })
+
         if nota != nota_antes or video != video_antes:
             actualizados += 1
+
+        # Se autoriza el tag real del Release, no la clave histórica
+        # que identifica el registro original de YouTube.
         permitidos.add(release_tag)
+
     if actualizados:
-        portada["actualizado"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        guardar_json_github(RUTA_PORTADA, portada, sha, "Sincroniza videos confirmados con su nota aprobada en portada")
-    print(f"PORTADA: parejas actualizadas: {actualizados}; omitidas por vínculo no verificable: {omitidos}.")
+        portada["actualizado"] = dt.datetime.now(
+            dt.timezone.utc
+        ).isoformat()
+        guardar_json_github(
+            RUTA_PORTADA,
+            portada,
+            sha,
+            "Sincroniza videos confirmados con su nota aprobada en portada",
+        )
+
+    print(
+        f"PORTADA: parejas actualizadas: {actualizados}; "
+        f"omitidas por vínculo no verificable: {omitidos}."
+    )
     return permitidos
+
 
 def main() -> None:
     if not REPO or not TOKEN:
-        raise RuntimeError("Faltan GITHUB_REPOSITORY o GITHUB_TOKEN.")
+        raise RuntimeError(
+            "Faltan GITHUB_REPOSITORY o GITHUB_TOKEN."
+        )
 
     registro = cargar_registro()
-    releases = {str(x.get("tag_name")): x for x in listar_releases() if x.get("tag_name")}
+    releases = {
+        str(x.get("tag_name")): x
+        for x in listar_releases()
+        if x.get("tag_name")
+    }
+
     permitidos = sincronizar_portada(registro, releases)
+
     catalogo, sha = leer_catalogo()
     videos = catalogo["videos"]
 
@@ -351,33 +579,57 @@ def main() -> None:
     for fila in videos:
         if not isinstance(fila, dict):
             continue
-        vid = str(fila.get("video_id") or fila.get("youtube_id") or fila.get("id") or "").strip()
+        vid = str(
+            fila.get("video_id")
+            or fila.get("youtube_id")
+            or fila.get("id")
+            or ""
+        ).strip()
         if vid:
             por_id[vid] = fila
 
-    # Garantiza que los dos videos ya publicados permanezcan visibles, incluso
-    # en la primera ejecución si data/videos.json aún no existe en GitHub.
+    # Conserva los videos iniciales ya publicados.
     for fila in VIDEOS_INICIALES:
         por_id.setdefault(fila["video_id"], fila.copy())
 
     agregados = 0
     actualizados = 0
-    for tag, fila in registro.items():
+
+    for tag_registro, fila in registro.items():
         if not isinstance(fila, dict):
             continue
-        if fila.get("news_id") and str(tag) not in permitidos:
-            print(f"OMITIDO {tag}: no superó la verificación de la pareja editorial.")
+
+        # El registro puede conservar su clave histórica, pero el Release
+        # asociado se determina por release_tag cuando está disponible.
+        release_tag = str(fila.get("release_tag") or tag_registro)
+
+        if fila.get("news_id") and release_tag not in permitidos:
+            print(
+                f"OMITIDO {tag_registro}: no superó "
+                "la verificación de la pareja editorial."
+            )
             continue
-        release = releases.get(str(tag))
+
+        release = releases.get(release_tag)
         if not release:
             continue
-        nuevo = registro_a_video(str(tag), fila, release)
+
+        nuevo = registro_a_video(release_tag, fila, release)
         if not nuevo:
             continue
+
         vid = nuevo["video_id"]
         anterior = por_id.get(vid)
+
         if anterior:
-            combinado = {**anterior, **{k: v for k, v in nuevo.items() if v not in ("", [], None)}}
+            combinado = {
+                **anterior,
+                **{
+                    k: v
+                    for k, v in nuevo.items()
+                    if v not in ("", [], None)
+                },
+            }
             if combinado != anterior:
                 actualizados += 1
             por_id[vid] = combinado
@@ -385,22 +637,41 @@ def main() -> None:
             por_id[vid] = nuevo
             agregados += 1
 
-    # Orden cronológico descendente: lo más reciente aparece primero.
     salida = list(por_id.values())
-    salida.sort(key=lambda x: (int(x.get("position", 999)) if str(x.get("position", "999")).lstrip("-").isdigit() else 999, str(x.get("titulo") or "")))
+    salida.sort(
+        key=lambda x: (
+            int(x.get("position", 999))
+            if str(x.get("position", "999")).lstrip("-").isdigit()
+            else 999,
+            str(x.get("titulo") or ""),
+        )
+    )
+
     catalogo["videos"] = salida
+
     if agregados or actualizados or sha is None:
-        catalogo["actualizado"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        catalogo["actualizado"] = dt.datetime.now(
+            dt.timezone.utc
+        ).isoformat()
         guardar_catalogo(catalogo, sha)
-        print(f"CATÁLOGO WEB SINCRONIZADO: {len(salida)} videos; nuevos: {agregados}; actualizados: {actualizados}.")
+        print(
+            f"CATÁLOGO WEB SINCRONIZADO: {len(salida)} videos; "
+            f"nuevos: {agregados}; actualizados: {actualizados}."
+        )
         print(f"Archivo actualizado en GitHub: {RUTA_CATALOGO}")
     else:
-        print(f"CATÁLOGO WEB SIN CAMBIOS: {len(salida)} videos; no se creó un commit innecesario.")
+        print(
+            f"CATÁLOGO WEB SIN CAMBIOS: {len(salida)} videos; "
+            "no se creó un commit innecesario."
+        )
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print(f"ERROR AL SINCRONIZAR CATÁLOGO WEB: {error}", file=sys.stderr)
+        print(
+            f"ERROR AL SINCRONIZAR CATÁLOGO WEB: {error}",
+            file=sys.stderr,
+        )
         raise
