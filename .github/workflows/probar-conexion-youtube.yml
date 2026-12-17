@@ -1,0 +1,76 @@
+name: Probar conexión segura con YouTube
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install google-api-python-client google-auth
+
+      - name: Comprobar autorización de YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          from google.oauth2.credentials import Credentials
+          from googleapiclient.discovery import build
+          from googleapiclient.errors import HttpError
+
+          try:
+              cred = Credentials(
+                  None,
+                  refresh_token=os.environ["YT_REFRESH_TOKEN"],
+                  token_uri="https://oauth2.googleapis.com/token",
+                  client_id=os.environ["YT_CLIENT_ID"],
+                  client_secret=os.environ["YT_CLIENT_SECRET"],
+                  scopes=["https://www.googleapis.com/auth/youtube"]
+              )
+
+              youtube = build(
+                  "youtube",
+                  "v3",
+                  credentials=cred,
+                  cache_discovery=False
+              )
+
+              resultado = youtube.channels().list(
+                  part="snippet",
+                  mine=True
+              ).execute()
+
+              canales = resultado.get("items", [])
+
+              if not canales:
+                  print("ERROR: Google autorizó la solicitud, pero no devolvió canales.")
+                  sys.exit(1)
+
+              for canal in canales:
+                  print("CONEXIÓN CORRECTA CON YOUTUBE")
+                  print("Canal:", canal["snippet"]["title"])
+
+              print("PRUEBA FINALIZADA: no se subieron ni modificaron videos.")
+
+          except HttpError as e:
+              print("ERROR DE AUTORIZACIÓN O API:", e)
+              sys.exit(1)
+          except Exception as e:
+              print("ERROR DE CONEXIÓN:", type(e).__name__, str(e))
+              sys.exit(1)
+          PY
