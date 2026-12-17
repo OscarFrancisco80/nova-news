@@ -1,22 +1,21 @@
 {
-  "actualizado": "2026-12-16T21:57:45.681313+00:00",
+  "actualizado": "2026-12-17T15:34:13.315354+00:00",
   "videos": [
     {
       "estado": "publicado",
       "video_id": "fqMMb91n8QA",
       "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
-      "tema": "gen",
-      "categoria": "Chile",
+      "tema": "pol",
+      "categoria": "Actualidad",
       "descripcion": "La Armada emitió un aviso de marejadas anormales desde Arica hasta el Golfo de Arauco, que se extenderán por cuatro días.",
       "fuentes": [
-        "24 Horas",
-        "BioBioChile"
+        "Nova News"
       ],
       "url": "https://www.youtube.com/watch?v=fqMMb91n8QA",
       "miniatura": "https://img.youtube.com/vi/fqMMb91n8QA/maxresdefault.jpg",
       "fecha": "2026-12-16T21:57:29.428227+00:00",
       "position": -1797458249,
-      "release": "borrador-20261212-232935"
+      "release": "marejadas-youtube-fqMMb91n8QA"
     },
     {
       "estado": "publicado",
