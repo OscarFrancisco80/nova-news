@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T23:00:54.745953+00:00",
+  "actualizado": "2026-12-17T23:42:51.915332+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -179,7 +179,8 @@
       "release_tag": "marejadas-youtube-fqMMb91n8QA",
       "publication_status": "publicado",
       "youtube_video_id": "fqMMb91n8QA",
-      "updated": "2026-12-16T21:57:29.428227+00:00"
+      "updated": "2026-12-16T21:57:29.428227+00:00",
+      "nota_id": "manual-1797119391030"
     },
     {
       "id": "video-rau-20261217",
@@ -207,7 +208,9 @@
         "#PlanChileDespega",
         "#MinisterioDelTrabajo",
         "#MinisterioDeHacienda"
-      ]
+      ],
+      "nota_id": "nota-rau-20261217",
+      "body": "El presidente José Antonio Kast aceptó la renuncia de Tomás Rau al Ministerio del Trabajo y Previsión Social. El economista explicó que las diferencias en las prioridades económicas y presupuestarias dificultaban continuar con su labor. Su salida ocurre en medio de las preocupaciones por el desempleo. El Mostrador informó la salida este jueves; The Clinic había descrito las discrepancias con Hacienda en los días anteriores."
     },
     {
       "news_id": "nova-release-borrador-20261217-220621",
@@ -253,7 +256,9 @@
       "youtube_url": "https://www.youtube.com/watch?v=siZF1Dc_qIA",
       "duration": "00:36",
       "thumbnail": "https://img.youtube.com/vi/siZF1Dc_qIA/maxresdefault.jpg",
-      "youtube_video_id": "siZF1Dc_qIA"
+      "youtube_video_id": "siZF1Dc_qIA",
+      "nota_id": "nota-nova-release-borrador-20261217-220621",
+      "body": "El Presidente José Antonio Kast manifestó su respaldo a la propuesta de un tren urbano para Antofagasta durante una actividad del plan Chile Despega, el 16 de diciembre. El alcalde Sacha Razmilic solicitó apoyo para comenzar los estudios de factibilidad del proyecto, denominado Metran.\n\nLa propuesta busca aprovechar el corredor ferroviario de la ciudad y contempla 22 estaciones entre la Rotonda Sur y La Chimba, según antecedentes municipales recogidos por Diario Financiero y Emol. Su cobertura estimada supera los 286 mil habitantes.\n\nKast planteó explorar una alianza público-privada. El biministro de Obras Públicas y Transportes, Louis de Grange, valoró la iniciativa y señaló la necesidad de evaluaciones técnicas que definan su viabilidad.\n\nEl municipio prevé licitar el estudio de la red en enero de 2027. El proyecto sigue en etapa de preinversión: no existe todavía una decisión definitiva de construcción ni de financiamiento."
     }
   ]
 }
