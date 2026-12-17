@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Sincroniza las publicaciones confirmadas de YouTube con data/videos.json.
 
@@ -512,11 +511,15 @@ def sincronizar_portada(
             None,
         )
 
+        video_news_id = str((video or {}).get("news_id") or "").strip()
         if (
             not nota
             or not video
             or str(nota.get("news_id") or nota.get("id")) != news_id
-            or str(video.get("news_id") or "") != news_id
+            # Un news_id vacío en el video se puede completar SOLO porque
+            # nota_id, video_nova_id y release_tag ya se localizaron exactamente.
+            # Si existe un news_id distinto, nunca se fuerza la asociación.
+            or (video_news_id and video_news_id != news_id)
         ):
             print(
                 f"AVISO: no se encontró la pareja editorial "
@@ -554,19 +557,54 @@ def sincronizar_portada(
                 except Exception as error:
                     print(f"AVISO: no se pudo leer narración de {release_tag}: {error}")
                     narracion = ""
-            hashtags = hashtags_desde_meta(meta)
-            titulo = str(nota.get("title") or meta.get("titulo") or fila.get("titulo") or "").strip()
-            bajada = str(nota.get("summary") or meta.get("bajada") or meta.get("resumen") or meta.get("descripcion") or "").strip()
-            if not (narracion and hashtags and titulo and bajada):
-                print(f"AVISO: {release_tag} falta contenido editorial completo; no se habilitará una nueva pareja.")
+            hashtags = (
+                hashtags_desde_meta(meta)
+                or hashtags_desde_meta({"hashtags": nota.get("hashtags")})
+            )
+            titulo = str(
+                nota.get("title")
+                or meta.get("titulo")
+                or fila.get("titulo")
+                or ""
+            ).strip()
+            bajada = str(
+                nota.get("summary")
+                or meta.get("bajada")
+                or meta.get("resumen")
+                or meta.get("descripcion")
+                or ""
+            ).strip()
+            # body es la nota periodística; nunca se reemplaza por la narración.
+            body = str(nota.get("body") or "").strip()
+            if not (narracion and hashtags and titulo and bajada and body):
+                print(
+                    f"AVISO: {release_tag} no tiene narración, hashtags, "
+                    "titular, bajada y artículo completo; se omitió."
+                )
                 omitidos += 1
                 continue
+
             enlace = f"https://www.youtube.com/watch?v={yt_id}"
+            nota_id = str(nota.get("id") or fila.get("nota_id") or "")
+            article_url = str(nota.get("article_url") or "").strip()
+            source = nota.get("source") or ""
+            source_url = nota.get("source_url") or ""
             contenido_editorial = {
-                "news_id": news_id, "nota_id": nota["id"],
-                "narracion": narracion, "hashtags": hashtags,
-                "titulo": titulo, "bajada": bajada,
-                "youtube_url": enlace, "youtube_video_id": yt_id,
+                "news_id": news_id,
+                "nota_id": nota_id,
+                "release_tag": release_tag,
+                "youtube_video_id": yt_id,
+                "youtube_url": enlace,
+                "titulo": titulo,
+                "title": titulo,
+                "bajada": bajada,
+                "summary": bajada,
+                "body": body,
+                "narracion": narracion,
+                "hashtags": hashtags,
+                "article_url": article_url,
+                "source": source,
+                "source_url": source_url,
             }
             nota.update({
                 "title": titulo, "summary": bajada,
@@ -578,10 +616,22 @@ def sincronizar_portada(
             })
             if not str(nota.get("guion") or "").strip():
                 nota["guion"] = narracion
-            if not str(nota.get("body") or "").strip():
-                nota["body"] = narracion
-            video.update({"narracion": narracion, "hashtags": hashtags,
-                          "title": titulo, "summary": bajada})
+            # El artículo body se conserva íntegro; no se sustituye por el guion.
+            video.update({
+                "news_id": news_id,
+                "nota_id": nota_id,
+                "release_tag": release_tag,
+                "youtube_video_id": yt_id,
+                "youtube_url": enlace,
+                "narracion": narracion,
+                "hashtags": hashtags,
+                "title": titulo,
+                "summary": bajada,
+                "body": body,
+                "article_url": article_url,
+                "source": source,
+                "source_url": source_url,
+            })
 
         fecha_actualizacion = (
             fila.get("fecha")
@@ -596,6 +646,8 @@ def sincronizar_portada(
         })
 
         video.update({
+            "news_id": news_id,
+            "nota_id": str(nota.get("id") or fila.get("nota_id") or ""),
             "status": "aprobado",
             "approval_status": "aprobado",
             "publication_status": "publicado",
