@@ -6,6 +6,7 @@ versión sonora separada. El comando nunca autoriza YouTube ni escribe en GitHub
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -59,6 +60,7 @@ def main():
     p.add_argument("--estilo", choices=["auto"] + sorted(ESTILOS_TODOS), default="auto")
     p.add_argument("--flujo", choices=("actual", "nuevo"), default="actual")
     p.add_argument("--imagenes", choices=("auto", "ninguna"), default="auto")
+    p.add_argument("--graficas", action="store_true", help="usar gráficas conceptuales originales si faltan imágenes")
     p.add_argument("--musica", type=Path)
     p.add_argument("--licencia", type=Path)
     a = p.parse_args()
@@ -90,7 +92,10 @@ def main():
                "--voz", a.voz, "--imagenes", a.imagenes, "--flujo", a.flujo, "--motor-voz", "kokoro"]
         if a.estilo != "auto":
             cmd += ["--estilo", a.estilo]
-        subprocess.run(cmd, check=True)
+        env = os.environ.copy()
+        if a.graficas:
+            env["NOVA_GRAFICAS_FALLBACK"] = "1"
+        subprocess.run(cmd, check=True, env=env)
         subprocess.run([sys.executable, str(HERE / "validate.py"), str(original)], check=True)
         process(original, enhanced, a.musica, a.licencia)
         print("NOVA STUDIO: revisión técnica completada; PENDIENTE DE APROBACIÓN EDITORIAL.")
