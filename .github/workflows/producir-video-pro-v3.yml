@@ -1,0 +1,120 @@
+name: NOVA STUDIO PRO V3
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion completo NOVA NEWS"
+        required: true
+        type: string
+      perfil:
+        description: "Direccion audiovisual"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - cinema
+          - signal
+          - investigation
+          - live
+          - editorial
+          - human
+          - comic
+          - manga
+          - collage
+          - clay
+          - pop
+          - sketch
+          - data
+          - world
+          - explainer
+          - future
+          - science
+          - "3d"
+          - sport
+          - culture
+          - viral
+          - retro
+          - lifestyle
+          - experimental
+
+permissions:
+  contents: read
+
+jobs:
+  producir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    env:
+      U2NET_HOME: ${{ github.workspace }}/video/modelos/recorte
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Recuperar proyecto
+        uses: actions/checkout@v7
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            video/requirements.txt
+            video/requirements-pro.txt
+
+      - name: Preparar FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version
+
+      - name: Recuperar modelos IA
+        uses: actions/cache@v5
+        with:
+          path: video/modelos
+          key: nova-pro-v3-modelos-1
+
+      - name: Instalar motor profesional
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r video/requirements-pro.txt
+          pip check
+          bash video/get_models.sh
+
+      - name: Verificar componentes
+        run: |
+          python -m compileall -q video
+          cd video
+          python -c "import director_pro, compositor_pro, visual_pro, motion_pro, render_pro_v3; print('Componentes NOVA PRO disponibles')"
+
+      - name: Preparar guion
+        env:
+          GUION: ${{ inputs.guion }}
+        run: |
+          printf '%s\n' "$GUION" > guion_pro_v3.txt
+
+      - name: Produccion audiovisual
+        env:
+          PERFIL: ${{ inputs.perfil }}
+        run: |
+          python video/render_pro_v3.py \
+            --entrada guion_pro_v3.txt \
+            --perfil "$PERFIL" \
+            --salida salida_pro_v3
+
+      - name: Validacion tecnica
+        run: |
+          python video/validate.py salida_pro_v3
+
+      - name: Guardar produccion para revision
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NOVA-PRO-V3-${{ github.run_id }}
+          path: salida_pro_v3/
+          retention-days: 7
+          if-no-files-found: warn
