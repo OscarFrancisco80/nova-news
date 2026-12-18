@@ -1,0 +1,179 @@
+
+name: NOVA STUDIO 100
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  produccion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      CI: "true"
+
+    steps:
+
+      - name: Recuperar NOVA NEWS
+        uses: actions/checkout@v7
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar recursos audiovisuales
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y \
+            ffmpeg \
+            fonts-dejavu-core \
+            fonts-liberation \
+            fonts-noto-core
+
+          pip install "Pillow>=11,<13" "requests>=2.32,<3"
+
+      - name: Recuperar fotografias reales
+        run: |
+          python video/visual_lab.py \
+            --consulta "Arica Chile" \
+            --titular "Arica, entre el desierto y el mar"
+
+      - name: Preparar recursos del estudio
+        run: |
+          mkdir -p video/studio100/public
+          mkdir -p video/studio100/salida
+
+          cp salida_visual_lab/foto_1.jpg video/studio100/public/
+          cp salida_visual_lab/foto_2.jpg video/studio100/public/
+          cp salida_visual_lab/foto_3.jpg video/studio100/public/
+
+          cp salida_visual_lab/manifiesto.json \
+            video/studio100/salida/fuentes.json
+
+          cp salida_visual_lab/creditos_fotograficos.json \
+            video/studio100/salida/
+
+      - name: Instalar motor Remotion
+        working-directory: video/studio100
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion versions
+
+      - name: Verificar codigo audiovisual
+        working-directory: video/studio100
+        run: |
+          npm run check
+
+      - name: Preparar navegador de renderizado
+        working-directory: video/studio100
+        run: |
+          npx remotion browser ensure
+
+      - name: Generar portada de prueba
+        working-directory: video/studio100
+        run: |
+          npm run preview
+
+      - name: Renderizar video Full HD
+        working-directory: video/studio100
+        run: |
+          npx remotion render \
+            src/index.ts \
+            NovaStudio \
+            salida/video.mp4 \
+            --codec=h264 \
+            --concurrency=2 \
+            --crf=18
+
+      - name: Control tecnico audiovisual
+        working-directory: video/studio100
+        run: |
+          ffprobe \
+            -v error \
+            -show_format \
+            -show_streams \
+            -of json \
+            salida/video.mp4 > salida/validacion.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          carpeta = Path("salida")
+
+          datos = json.loads(
+              (carpeta / "validacion.json").read_text()
+          )
+
+          video = next(
+              s for s in datos["streams"]
+              if s["codec_type"] == "video"
+          )
+
+          assert video["width"] == 1080
+          assert video["height"] == 1920
+          assert video["codec_name"] == "h264"
+
+          duracion = float(datos["format"]["duration"])
+
+          assert 23.9 <= duracion <= 24.1
+
+          manifiesto = {
+              "sistema": "NOVA STUDIO 100",
+              "version": "1.0",
+              "motor": "Remotion",
+              "resolucion": "1080x1920",
+              "duracion": duracion,
+              "fps": 30,
+              "escenas": 3,
+              "narracion": False,
+              "revision_editorial": "pendiente",
+              "publicacion_autorizada": False
+          }
+
+          (carpeta / "produccion.json").write_text(
+              json.dumps(manifiesto, indent=2),
+              encoding="utf-8"
+          )
+
+          print("VIDEO VALIDADO")
+          print("Duracion:", duracion)
+          print("Resolucion: 1080x1920")
+          print("PUBLICACION NO AUTORIZADA")
+          PY
+
+      - name: Crear muestra de las tres escenas
+        working-directory: video/studio100
+        run: |
+          ffmpeg -y -ss 4 \
+            -i salida/video.mp4 \
+            -frames:v 1 salida/escena_01.jpg
+
+          ffmpeg -y -ss 12 \
+            -i salida/video.mp4 \
+            -frames:v 1 salida/escena_02.jpg
+
+          ffmpeg -y -ss 20 \
+            -i salida/video.mp4 \
+            -frames:v 1 salida/escena_03.jpg
+
+      - name: Guardar produccion para revision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-STUDIO-100-${{ github.run_id }}
+          path: |
+            video/studio100/salida/
+            salida_visual_lab/diagnostico_imagenes.json
+          retention-days: 7
+          if-no-files-found: warn
