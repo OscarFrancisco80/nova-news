@@ -97,7 +97,7 @@ jobs:
 
           cd cinematic-runtime
           npm ls --depth=0 > ../cinematic-report/node-packages.txt
-          npx remotion --version
+          npx remotion versions
 
       - name: Verificar Blender
         run: |
