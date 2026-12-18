@@ -48,12 +48,12 @@ def _norm(t):
 def _host_seguro(url):
     """Evita descargar desde direcciones internas (SSRF)."""
     p = urllib.parse.urlparse(url)
-    if p.scheme not in ("http", "https") or not p.hostname:
+    if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
         return False
     try:
         for fam, _, _, _, sock in socket.getaddrinfo(p.hostname, None):
             ip = ipaddress.ip_address(sock[0])
-            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+            if not ip.is_global:
                 return False
     except OSError:
         return False
@@ -66,11 +66,20 @@ def _get_json(url):
         return json.loads(r.read().decode("utf-8"))
 
 
+class _RedireccionPublica(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _host_seguro(newurl):
+            raise ValueError("redirección a dirección no permitida")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _descargar(url, destino):
+    if os.environ.get("NOVA_SIN_RED"):
+        raise ValueError("modo sin red: no se descargan imágenes")
     if not _host_seguro(url):
         raise ValueError("dirección no permitida")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.build_opener(_RedireccionPublica()).open(req, timeout=30) as r:
         tipo = r.headers.get("content-type", "")
         if not tipo.startswith("image/"):
             raise ValueError("no es una imagen")
@@ -139,15 +148,20 @@ def resolver_imagen_manual(valor, carpeta_local, trabajo):
     if not ref or _norm(ref) in ("ninguna", "ninguno", "no", "-"):
         return "ninguna"
     if re.match(r"^https?://", ref):
-        destino = trabajo / ("img_" + hashlib.sha1(ref.encode()).hexdigest()[:10] + ".img")
-        _descargar(ref, destino)
         autor = partes[1] if len(partes) > 1 else ""
         lic = partes[2] if len(partes) > 2 else ""
-        if not autor:
-            raise ValueError("falta el autor del enlace (formato: IMAGEN: URL | Autor | Licencia)")
+        if not autor or not lic:
+            raise ValueError("faltan autor y licencia (IMAGEN: URL | Autor | Licencia)")
+        if LICENCIA_PROHIBIDA.search(lic) or not (LICENCIAS_OK.search(lic) or _norm(lic) in ("permiso comercial confirmado", "archivo propio")):
+            raise ValueError("licencia de imagen no confirmada")
+        destino = trabajo / ("img_" + hashlib.sha1(ref.encode()).hexdigest()[:10] + ".img")
+        _descargar(ref, destino)
         return _guardar_info(None, destino, "editor", "Foto: " + autor, f"{autor} · {lic}".strip(" ·"), lic, autor, ref)
-    arch = Path(carpeta_local) / ref
-    if arch.suffix.lower() in EXT_OK and arch.exists():
+    base = Path(carpeta_local).resolve()
+    arch = (base / ref).resolve()
+    if arch.suffix.lower() in EXT_OK and not arch.is_relative_to(base):
+        raise ValueError("la imagen local debe estar dentro de la carpeta autorizada")
+    if arch.suffix.lower() in EXT_OK and arch.is_file():
         cred = ""
         cj = Path(carpeta_local) / "creditos.json"
         if cj.exists():
@@ -197,13 +211,18 @@ def resolver_imagenes(g, escenas, trabajo, modo="auto", carpeta_local=None, log=
         except Exception as exc:                                 # el video no se detiene por una imagen
             log(f"   imagen de la escena {n}: omitida ({str(exc)[:90]})")
     if os.environ.get("NOVA_GRAFICAS_FALLBACK") == "1":
-        from nova_studio_graficas import generar
+        from nova_studio_graficas import generar, concepto
+        conceptos_usados = {x["termino"] for x in resultado.values() if x.get("origen") == "nova_studio_graficas"}
         for e in escenas:
             pedido = (e.get("imagen") or "").strip()
             if e["n"] in resultado or _norm(pedido) in ("ninguna", "ninguno", "no", "-"):
                 continue
             try:
-                resultado[e["n"]] = generar(e, trabajo)
+                tema = concepto(e)
+                if tema in conceptos_usados:
+                    continue
+                resultado[e["n"]] = generar(e, trabajo, tema)
+                conceptos_usados.add(tema)
             except Exception as exc:
                 log(f"   gráfica conceptual de escena {e['n']}: omitida ({str(exc)[:90]})")
     return resultado
