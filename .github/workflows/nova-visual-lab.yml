@@ -1,0 +1,108 @@
+
+name: NOVA VISUAL LAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      consulta:
+        description: "Tema para buscar fotografias"
+        required: true
+        type: string
+        default: "Arica Chile"
+      titular:
+        description: "Titular de prueba"
+        required: true
+        type: string
+        default: "Arica, entre el desierto y el mar"
+
+permissions:
+  contents: read
+
+jobs:
+  laboratorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Recuperar NOVA NEWS
+        uses: actions/checkout@v7
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar recursos visuales
+        run: |
+          pip install "Pillow>=11,<13" "requests>=2.32,<3"
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core
+
+      - name: Verificar laboratorio
+        run: |
+          python -m py_compile video/visual_lab.py
+
+      - name: Generar composiciones fotograficas
+        env:
+          CONSULTA: ${{ inputs.consulta }}
+          TITULAR: ${{ inputs.titular }}
+        run: |
+          python video/visual_lab.py \
+            --consulta "$CONSULTA" \
+            --titular "$TITULAR"
+
+      - name: Control de calidad visual
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json
+          import hashlib
+
+          carpeta = Path("salida_visual_lab")
+          estilos = [
+              "cinema",
+              "editorial",
+              "collage",
+              "impacto",
+              "documental",
+              "duotono"
+          ]
+
+          hashes = set()
+
+          for estilo in estilos:
+              archivo = carpeta / f"{estilo}.jpg"
+              assert archivo.exists(), f"Falta {estilo}"
+
+              with Image.open(archivo) as imagen:
+                  assert imagen.size == (1080, 1920)
+
+              huella = hashlib.sha256(
+                  archivo.read_bytes()
+              ).hexdigest()
+
+              assert huella not in hashes, "Imagen duplicada"
+              hashes.add(huella)
+
+              print("VALIDADO:", estilo)
+
+          manifiesto = json.loads(
+              (carpeta / "manifiesto.json").read_text()
+          )
+
+          assert len(manifiesto["fotografias"]) >= 3
+          assert not manifiesto["publicacion_autorizada"]
+          assert (carpeta / "comparativa.jpg").exists()
+
+          print("NOVA VISUAL LAB: 6 composiciones verificadas")
+          PY
+
+      - name: Guardar galeria para revision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-VISUAL-LAB-${{ github.run_id }}
+          path: salida_visual_lab/
+          retention-days: 7
+          if-no-files-found: warn
