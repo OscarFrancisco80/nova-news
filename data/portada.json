@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T04:58:20.120Z",
+  "actualizado": "2026-12-18T08:42:26.300181+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -224,10 +224,16 @@
       "source": "La Tercera; La Tercera (Pulso)",
       "source_url": "",
       "article_url": "",
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
-      "publication_status": "pendiente_youtube",
-      "updated": "2026-12-18"
+      "publication_status": "publicado",
+      "updated": "2026-12-18T08:42:05.537239+00:00",
+      "narracion_release_tag": "borrador-20261218-045310",
+      "youtube_url": "https://www.youtube.com/watch?v=NwNHTW0JIJk",
+      "youtube_video_id": "NwNHTW0JIJk",
+      "video_id": "video-nova-release-borrador-20261218-045310",
+      "release_tag": "borrador-20261218-045310",
+      "thumbnail": "https://img.youtube.com/vi/NwNHTW0JIJk/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -377,12 +383,16 @@
       "source": "La Tercera; La Tercera (Pulso)",
       "source_url": "",
       "article_url": "",
-      "youtube_url": "",
+      "youtube_url": "https://www.youtube.com/watch?v=NwNHTW0JIJk",
       "duration": "",
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
-      "publication_status": "pendiente_youtube",
-      "updated": "2026-12-18"
+      "publication_status": "publicado",
+      "updated": "2026-12-18T08:42:05.537239+00:00",
+      "nota_id": "nota-nova-release-borrador-20261218-045310",
+      "youtube_video_id": "NwNHTW0JIJk",
+      "body": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "thumbnail": "https://img.youtube.com/vi/NwNHTW0JIJk/maxresdefault.jpg"
     }
   ]
 }
