@@ -375,7 +375,7 @@ def tipo_recurso(escena):
         return "mapa"
 
     if re.search(
-        r"estadistic|grafico|porcentaje|"
+        r"estadistic|\bgraficos?\b|porcentaje|"
         r"comparativa|infografia",
         texto
     ):
