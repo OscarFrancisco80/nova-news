@@ -3,6 +3,19 @@ name: NOVA STUDIO 100
 
 on:
   workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion periodistico completo"
+        required: true
+        type: string
+      voz:
+        description: "Voz de narracion"
+        type: choice
+        default: em_alex
+        options:
+          - em_alex
+          - ef_dora
+          - em_santa
 
 permissions:
   contents: read
@@ -10,11 +23,12 @@ permissions:
 jobs:
   produccion:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     env:
       PYTHONUNBUFFERED: "1"
       CI: "true"
+      HF_HOME: ${{ github.workspace }}/video/modelos/huggingface
 
     steps:
 
@@ -31,75 +45,137 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar recursos audiovisuales
+      - name: Instalar herramientas audiovisuales
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y \
-            ffmpeg \
-            fonts-dejavu-core \
-            fonts-liberation \
-            fonts-noto-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation fonts-noto-core espeak-ng libsndfile1
 
-          pip install "Pillow>=11,<13" "requests>=2.32,<3"
+      - name: Recuperar modelos almacenados
+        uses: actions/cache@v5
+        with:
+          path: video/modelos
+          key: nova-studio-100-modelos-v1
 
-      - name: Recuperar fotografias reales
+      - name: Instalar inteligencia audiovisual
         run: |
-          python video/visual_lab.py \
-            --consulta "Arica Chile" \
-            --titular "Arica, entre el desierto y el mar"
+          pip install -r video/requirements.txt
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.49,<5" "Pillow>=11,<13" requests soundfile numpy
 
-      - name: Preparar recursos del estudio
+      - name: Preparar modelos de voz
+        run: bash video/get_models.sh
+
+      - name: Preparar directorios
         run: |
+          mkdir -p nova_produccion/recursos
+          mkdir -p nova_produccion/audios
           mkdir -p video/studio100/public
           mkdir -p video/studio100/salida
 
-          cp salida_visual_lab/foto_1.jpg video/studio100/public/
-          cp salida_visual_lab/foto_2.jpg video/studio100/public/
-          cp salida_visual_lab/foto_3.jpg video/studio100/public/
+      - name: Recuperar guion periodistico
+        env:
+          GUION: ${{ inputs.guion }}
+        run: |
+          printf '%s\n' "$GUION" > nova_produccion/guion.txt
 
-          cp salida_visual_lab/manifiesto.json \
-            video/studio100/salida/fuentes.json
+      - name: Verificar codigo Python
+        run: |
+          python -m compileall -q video/studio100
 
-          cp salida_visual_lab/creditos_fotograficos.json \
-            video/studio100/salida/
+      - name: Direccion audiovisual
+        run: |
+          python video/studio100/director.py \
+            --entrada nova_produccion/guion.txt \
+            --salida nova_produccion/direccion.json
 
-      - name: Instalar motor Remotion
+      - name: Buscar fotografias y videos
+        run: |
+          python video/studio100/recursos.py \
+            --direccion nova_produccion/direccion.json \
+            --salida nova_produccion/recursos
+
+      - name: Inteligencia visual CLIP
+        run: |
+          python video/studio100/vision.py \
+            --recursos nova_produccion/recursos/recursos.json \
+            --salida nova_produccion/vision.json
+
+      - name: Generar narracion
+        env:
+          VOZ: ${{ inputs.voz }}
+        run: |
+          python video/studio100/narrador.py \
+            --direccion nova_produccion/direccion.json \
+            --salida nova_produccion/audios \
+            --voz "$VOZ"
+
+      - name: Componer produccion audiovisual
+        run: |
+          python video/studio100/compositor.py \
+            --direccion nova_produccion/direccion.json \
+            --vision nova_produccion/vision.json \
+            --recursos nova_produccion/recursos \
+            --audios nova_produccion/audios \
+            --public video/studio100/public
+
+      - name: Generar diseno sonoro
+        run: |
+          python video/studio100/sonido.py \
+            --produccion video/studio100/public/produccion.json \
+            --direccion nova_produccion/direccion.json
+
+      - name: Instalar Remotion
         working-directory: video/studio100
         run: |
           npm install --no-audit --no-fund
-          npx remotion versions
 
-      - name: Verificar codigo audiovisual
+      - name: Verificar motor audiovisual
+        working-directory: video/studio100
+        run: npm run check
+
+      - name: Preparar navegador
+        working-directory: video/studio100
+        run: npx remotion browser ensure
+
+      - name: Generar portada
         working-directory: video/studio100
         run: |
-          npm run check
+          npx remotion still src/index.ts NovaStudio \
+            salida/portada.png --frame=60
 
-      - name: Preparar navegador de renderizado
+      - name: Renderizar produccion Full HD
         working-directory: video/studio100
         run: |
-          npx remotion browser ensure
-
-      - name: Generar portada de prueba
-        working-directory: video/studio100
-        run: |
-          npm run preview
-
-      - name: Renderizar video Full HD
-        working-directory: video/studio100
-        run: |
-          npx remotion render \
-            src/index.ts \
-            NovaStudio \
-            salida/video.mp4 \
+          npx remotion render src/index.ts NovaStudio \
+            salida/video_original.mp4 \
             --codec=h264 \
             --concurrency=2 \
             --crf=18
 
-      - name: Control tecnico audiovisual
+      - name: Mezclar narracion y diseno sonoro
         working-directory: video/studio100
         run: |
-          ffprobe \
-            -v error \
+          if [ -f public/media/diseno_sonoro.wav ]; then
+            ffmpeg -y \
+              -i salida/video_original.mp4 \
+              -i public/media/diseno_sonoro.wav \
+              -filter_complex \
+              "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" \
+              -map 0:v \
+              -map "[a]" \
+              -c:v copy \
+              -c:a aac \
+              -b:a 192k \
+              -movflags +faststart \
+              salida/video.mp4
+          else
+            cp salida/video_original.mp4 salida/video.mp4
+          fi
+
+      - name: Validacion tecnica
+        working-directory: video/studio100
+        run: |
+          ffprobe -v error \
             -show_format \
             -show_streams \
             -of json \
@@ -109,10 +185,12 @@ jobs:
           import json
           from pathlib import Path
 
-          carpeta = Path("salida")
-
           datos = json.loads(
-              (carpeta / "validacion.json").read_text()
+              Path("salida/validacion.json").read_text()
+          )
+
+          produccion = json.loads(
+              Path("public/produccion.json").read_text()
           )
 
           video = next(
@@ -120,60 +198,67 @@ jobs:
               if s["codec_type"] == "video"
           )
 
+          audio = next(
+              s for s in datos["streams"]
+              if s["codec_type"] == "audio"
+          )
+
           assert video["width"] == 1080
           assert video["height"] == 1920
           assert video["codec_name"] == "h264"
+          assert audio["codec_name"] == "aac"
 
           duracion = float(datos["format"]["duration"])
 
-          assert 23.9 <= duracion <= 24.1
+          esperada = (
+              produccion["durationInFrames"] + 120
+          ) / produccion["fps"]
 
-          manifiesto = {
+          assert abs(duracion - esperada) < 0.5
+
+          informe = {
               "sistema": "NOVA STUDIO 100",
-              "version": "1.0",
-              "motor": "Remotion",
               "resolucion": "1080x1920",
               "duracion": duracion,
-              "fps": 30,
-              "escenas": 3,
-              "narracion": False,
+              "escenas": len(produccion["scenes"]),
+              "familias_utilizadas": sorted({
+                  e["family"]
+                  for e in produccion["scenes"]
+              }),
+              "escenas_con_recursos": sum(
+                  bool(e["media"])
+                  for e in produccion["scenes"]
+              ),
+              "escenas_con_narracion": sum(
+                  bool(e["audio"])
+                  for e in produccion["scenes"]
+              ),
+              "validacion_tecnica": True,
               "revision_editorial": "pendiente",
               "publicacion_autorizada": False
           }
 
-          (carpeta / "produccion.json").write_text(
-              json.dumps(manifiesto, indent=2),
+          Path("salida/informe.json").write_text(
+              json.dumps(informe, indent=2),
               encoding="utf-8"
           )
 
-          print("VIDEO VALIDADO")
-          print("Duracion:", duracion)
-          print("Resolucion: 1080x1920")
-          print("PUBLICACION NO AUTORIZADA")
+          print(json.dumps(informe, indent=2))
           PY
 
-      - name: Crear muestra de las tres escenas
-        working-directory: video/studio100
+      - name: Guardar registros de produccion
+        if: always()
         run: |
-          ffmpeg -y -ss 4 \
-            -i salida/video.mp4 \
-            -frames:v 1 salida/escena_01.jpg
+          cp video/studio100/public/*.json \
+            video/studio100/salida/ 2>/dev/null || true
 
-          ffmpeg -y -ss 12 \
-            -i salida/video.mp4 \
-            -frames:v 1 salida/escena_02.jpg
-
-          ffmpeg -y -ss 20 \
-            -i salida/video.mp4 \
-            -frames:v 1 salida/escena_03.jpg
-
-      - name: Guardar produccion para revision
+      - name: Guardar video para revision
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: NOVA-STUDIO-100-${{ github.run_id }}
           path: |
             video/studio100/salida/
-            salida_visual_lab/diagnostico_imagenes.json
+            nova_produccion/
           retention-days: 7
           if-no-files-found: warn
