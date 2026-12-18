@@ -1,53 +1,58 @@
 {
-  "actualizado": "2026-12-18T01:31:55+00:00",
+  "actualizado": "2026-12-18T08:25:23+00:00",
   "fuente": "YouTube Data API v3 · videos.list",
-  "videos_catalogo": 9,
-  "videos_consultados": 9,
+  "videos_catalogo": 10,
+  "videos_consultados": 10,
   "videos": {
     "fqMMb91n8QA": {
-      "viewCount": 23,
+      "viewCount": 24,
       "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "IpIpYeD1o-I": {
       "viewCount": 619,
       "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "LSDyQUdhEqs": {
-      "viewCount": 1202,
+      "viewCount": 1203,
       "titulo": "Marcelo Díaz publica video contra Colo Colo",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "0PpFNkOURU8": {
       "viewCount": 429,
       "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "LiE3KXmua1o": {
-      "viewCount": 14,
+      "viewCount": 15,
       "titulo": "El Grinch llegó al Senado: Diputados critican a Vlado Mirosevic",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "yRYw4aaUknI": {
-      "viewCount": 138,
+      "viewCount": 151,
       "titulo": "Kast reaviva presión por cambio de gabinete",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "LYrjJOzHzJk": {
       "viewCount": 26,
       "titulo": "Mirosevic convoca sesión para el 24 de diciembre por reforma migratoria",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "siZF1Dc_qIA": {
-      "viewCount": 104,
+      "viewCount": 341,
       "titulo": "Presidente Kast apoya futuro Metro de Antofagasta",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
     },
     "7sY4vD-5XUQ": {
-      "viewCount": 88,
+      "viewCount": 210,
       "titulo": "La renuncia de Tomás Rau: diferencias con Quiroz",
-      "actualizado": "2026-12-18T01:31:55+00:00"
+      "actualizado": "2026-12-18T08:25:23+00:00"
+    },
+    "NCL20dpFUyE": {
+      "viewCount": 59,
+      "titulo": "Mirosevic ironiza con republicanos por sesión del 24",
+      "actualizado": "2026-12-18T08:25:23+00:00"
     }
   }
 }
