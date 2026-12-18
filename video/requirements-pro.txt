@@ -1,0 +1,7 @@
+-r requirements.txt
+
+rembg[cpu]>=2.0.65,<3
+opencv-python-headless>=4.10,<5
+scipy>=1.13,<2
+fonttools>=4.55,<5
+uharfbuzz>=0.45,<1
