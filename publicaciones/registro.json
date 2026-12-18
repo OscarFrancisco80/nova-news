@@ -117,6 +117,21 @@
     "video_id": "NCL20dpFUyE",
     "video_id_nova": "video-nova-release-borrador-20261218-020613"
   },
+  "borrador-20261218-045310": {
+    "embebible_confirmado": true,
+    "enlace": "https://www.youtube.com/watch?v=NwNHTW0JIJk",
+    "estado": "publicado",
+    "fecha": "2026-12-18T08:42:05.537239+00:00",
+    "news_id": "nova-release-borrador-20261218-045310",
+    "nota": "",
+    "nota_id": "nota-nova-release-borrador-20261218-045310",
+    "privacidad_confirmada": "public",
+    "release_tag": "borrador-20261218-045310",
+    "request_id": "nova-1797569901857-7eb98wge",
+    "titulo": "El plan Schalper: propuesta laboral del gobierno",
+    "video_id": "NwNHTW0JIJk",
+    "video_id_nova": "video-nova-release-borrador-20261218-045310"
+  },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
     "fecha": "2026-12-12T00:42:11.625643+00:00",
