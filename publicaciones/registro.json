@@ -102,6 +102,21 @@
     "video_id": "siZF1Dc_qIA",
     "video_id_nova": "video-nova-release-borrador-20261217-220621"
   },
+  "borrador-20261218-020613": {
+    "embebible_confirmado": true,
+    "enlace": "https://www.youtube.com/watch?v=NCL20dpFUyE",
+    "estado": "publicado",
+    "fecha": "2026-12-18T02:29:37.386875+00:00",
+    "news_id": "nova-release-borrador-20261218-020613",
+    "nota": "",
+    "nota_id": "nota-nova-release-borrador-20261218-020613",
+    "privacidad_confirmada": "public",
+    "release_tag": "borrador-20261218-020613",
+    "request_id": "nova-1797559833546-wugtsg8r",
+    "titulo": "Mirosevic ironiza con republicanos por sesión del 24",
+    "video_id": "NCL20dpFUyE",
+    "video_id_nova": "video-nova-release-borrador-20261218-020613"
+  },
   "borrador-nuevo-20261208-035046": {
     "estado": "error",
     "fecha": "2026-12-12T00:42:11.625643+00:00",
