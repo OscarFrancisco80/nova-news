@@ -1,4 +1,4 @@
-name: NOVA Studio PRO LAB - prueba aislada
+name: NOVA Studio PRO LAB - direccion ChatGPT asistida
 on:
   push:
     branches: [nova-studio-pro-lab]
@@ -15,27 +15,43 @@ jobs:
   prueba:
     if: github.ref == 'refs/heads/nova-studio-pro-lab'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Dependencias ligeras
+      - name: Dependencias y voces existentes
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0 numpy==2.2.6
-          ffmpeg -version || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Comprobacion del modulo
-        run: python -m py_compile video/studio-pro/studio_pro.py
-      - name: Render del muestrario ilustrado
-        run: python video/studio-pro/studio_pro.py --demo --preview --out salida-lab
-      - name: Evidencia de la prueba
+          python -m pip install --disable-pip-version-check -r video/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng
+      - uses: actions/cache@v4
+        with:
+          path: video/modelos
+          key: nova-kokoro-v1-int8
+      - name: Reutilizar modelos Kokoro
+        run: bash video/get_models.sh
+      - name: Probar contrato y bloqueos de recursos
+        run: |
+          python -m py_compile video/studio-pro/studio_pro.py video/studio-pro/director_chatgpt.py
+          python video/studio-pro/director_chatgpt.py --self-test
+      - name: Producir explicador patrimonial dirigido por ChatGPT
+        run: python video/studio-pro/director_chatgpt.py --pilot --preview --out salida-lab
+      - name: Evidencia para revision editorial
         uses: actions/upload-artifact@v4
         with:
-          name: nova-studio-pro-lab-no-publicar
+          name: nova-chatgpt-piloto-no-publicar
           path: |
             salida-lab/video.mp4
             salida-lab/review.jpg
+            salida-lab/portada.jpg
             salida-lab/qa.json
+            salida-lab/plan.json
+            salida-lab/nota.md
+            salida-lab/guion.txt
+            salida-lab/subtitulos.srt
+            salida-lab/creditos.json
+            salida-lab/creditos.txt
           retention-days: 3
           if-no-files-found: error
