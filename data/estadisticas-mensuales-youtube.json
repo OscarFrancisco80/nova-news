@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-17T22:30:35.604463-03:00",
+  "actualizado": "2026-12-18T05:24:26.498670-03:00",
   "fuente": "YouTube Analytics API v2",
   "metodo": "Desglose por video y canal autenticado",
   "canal": "NovaNewsCL",
   "channel_id": "UCQ9SG21WHaeEVfAk6VCPocA",
   "periodo": "Últimos 7 días",
-  "inicio": "2026-12-10",
-  "fin": "2026-12-16",
+  "inicio": "2026-12-11",
+  "fin": "2026-12-17",
   "videos_consultados": 7,
   "visualizaciones": 1959,
   "detalle": [
