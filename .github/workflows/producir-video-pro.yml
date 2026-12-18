@@ -1,0 +1,95 @@
+name: NOVA STUDIO PRO
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Guion completo de NOVA NEWS"
+        required: true
+        type: string
+      perfil:
+        description: "Direccion audiovisual"
+        required: true
+        type: choice
+        default: auto
+        options:
+          - auto
+          - signal
+          - cinema
+          - data
+          - world
+          - sport
+          - culture
+          - live
+          - explainer
+
+permissions:
+  contents: read
+
+jobs:
+  producir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: video/requirements.txt
+
+      - name: Preparar FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version
+
+      - name: Recuperar modelos de voz
+        uses: actions/cache@v5
+        with:
+          path: video/modelos
+          key: kokoro-int8-v1
+
+      - name: Instalar motor audiovisual
+        run: |
+          pip install -r video/requirements.txt
+          bash video/get_models.sh
+
+      - name: Preparar guion
+        env:
+          GUION: ${{ inputs.guion }}
+        run: |
+          printf '%s\n' "$GUION" > guion_pro.txt
+
+      - name: Produccion NOVA PRO
+        env:
+          PERFIL: ${{ inputs.perfil }}
+        run: |
+          python video/render_pro.py \
+            --entrada guion_pro.txt \
+            --perfil "$PERFIL" \
+            --salida salida_pro
+
+      - name: Validacion tecnica
+        run: |
+          python video/validate.py salida_pro
+
+      - name: Guardar produccion para revision
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NOVA-PRO-${{ github.run_id }}
+          path: |
+            salida_pro/video.mp4
+            salida_pro/portada.jpg
+            salida_pro/subtitulos.srt
+            salida_pro/metadata.json
+            salida_pro/manifiesto.json
+            salida_pro/validacion.json
+            salida_pro/produccion_pro.json
+          retention-days: 7
+          if-no-files-found: warn
