@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T23:42:51.915332+00:00",
+  "actualizado": "2026-12-18T02:08:37.137Z",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -158,6 +158,36 @@
       "video_id": "video-nova-release-borrador-20261217-220621",
       "release_tag": "borrador-20261217-220621",
       "thumbnail": "https://img.youtube.com/vi/siZF1Dc_qIA/maxresdefault.jpg"
+    },
+    {
+      "id": "nota-nova-release-borrador-20261218-020613",
+      "news_id": "nova-release-borrador-20261218-020613",
+      "title": "Mirosevic ironiza con republicanos por sesión del 24",
+      "category": "Chile",
+      "summary": "Mirosevic ironiza con republicanos y desafía críticas por sesión del 24",
+      "body": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
+      "guion": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
+      "narracion": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
+      "hashtags": [
+        "#Mirosevic",
+        "#SesiónDel24",
+        "#BioBioChile",
+        "#Política",
+        "#Noticias"
+      ],
+      "sources": [
+        {
+          "nombre": "BioBioChile",
+          "url": ""
+        }
+      ],
+      "source": "BioBioChile",
+      "source_url": "",
+      "article_url": "",
+      "status": "revision",
+      "approval_status": "aprobado",
+      "publication_status": "pendiente_youtube",
+      "updated": "2026-12-18"
     }
   ],
   "videos": [
@@ -259,6 +289,31 @@
       "youtube_video_id": "siZF1Dc_qIA",
       "nota_id": "nota-nova-release-borrador-20261217-220621",
       "body": "El Presidente José Antonio Kast manifestó su respaldo a la propuesta de un tren urbano para Antofagasta durante una actividad del plan Chile Despega, el 16 de diciembre. El alcalde Sacha Razmilic solicitó apoyo para comenzar los estudios de factibilidad del proyecto, denominado Metran.\n\nLa propuesta busca aprovechar el corredor ferroviario de la ciudad y contempla 22 estaciones entre la Rotonda Sur y La Chimba, según antecedentes municipales recogidos por Diario Financiero y Emol. Su cobertura estimada supera los 286 mil habitantes.\n\nKast planteó explorar una alianza público-privada. El biministro de Obras Públicas y Transportes, Louis de Grange, valoró la iniciativa y señaló la necesidad de evaluaciones técnicas que definan su viabilidad.\n\nEl municipio prevé licitar el estudio de la red en enero de 2027. El proyecto sigue en etapa de preinversión: no existe todavía una decisión definitiva de construcción ni de financiamiento."
+    },
+    {
+      "id": "video-nova-release-borrador-20261218-020613",
+      "news_id": "nova-release-borrador-20261218-020613",
+      "release_tag": "borrador-20261218-020613",
+      "title": "Mirosevic ironiza con republicanos por sesión del 24",
+      "category": "Chile",
+      "summary": "Mirosevic ironiza con republicanos y desafía críticas por sesión del 24",
+      "narracion": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
+      "hashtags": [
+        "#Mirosevic",
+        "#SesiónDel24",
+        "#BioBioChile",
+        "#Política",
+        "#Noticias"
+      ],
+      "source": "BioBioChile",
+      "source_url": "",
+      "article_url": "",
+      "youtube_url": "",
+      "duration": "",
+      "status": "revision",
+      "approval_status": "aprobado",
+      "publication_status": "pendiente_youtube",
+      "updated": "2026-12-18"
     }
   ]
 }
