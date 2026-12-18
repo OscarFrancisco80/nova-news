@@ -170,6 +170,10 @@ def resolver_imagenes(g, escenas, trabajo, modo="auto", carpeta_local=None, log=
         n = e["n"]
         pedido = (e.get("imagen") or "").strip()
         try:
+            if pedido and _norm(pedido.split(":", 1)[0]) == "grafica":
+                from nova_studio_graficas import generar
+                resultado[n] = generar(e, trabajo, pedido.partition(":")[2])
+                continue
             if pedido:
                 r = resolver_imagen_manual(pedido, carpeta_local, trabajo)
                 if r == "ninguna":
@@ -192,6 +196,16 @@ def resolver_imagenes(g, escenas, trabajo, modo="auto", carpeta_local=None, log=
                 auto += 1
         except Exception as exc:                                 # el video no se detiene por una imagen
             log(f"   imagen de la escena {n}: omitida ({str(exc)[:90]})")
+    if os.environ.get("NOVA_GRAFICAS_FALLBACK") == "1":
+        from nova_studio_graficas import generar
+        for e in escenas:
+            pedido = (e.get("imagen") or "").strip()
+            if e["n"] in resultado or _norm(pedido) in ("ninguna", "ninguno", "no", "-"):
+                continue
+            try:
+                resultado[e["n"]] = generar(e, trabajo)
+            except Exception as exc:
+                log(f"   gráfica conceptual de escena {e['n']}: omitida ({str(exc)[:90]})")
     return resultado
 
 
