@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T02:10:31.470Z",
+  "actualizado": "2026-12-18T02:29:55.879776+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -184,10 +184,16 @@
       "source": "BioBioChile",
       "source_url": "",
       "article_url": "",
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
-      "publication_status": "pendiente_youtube",
-      "updated": "2026-12-18"
+      "publication_status": "publicado",
+      "updated": "2026-12-18T02:29:37.386875+00:00",
+      "narracion_release_tag": "borrador-20261218-020613",
+      "youtube_url": "https://www.youtube.com/watch?v=NCL20dpFUyE",
+      "youtube_video_id": "NCL20dpFUyE",
+      "video_id": "video-nova-release-borrador-20261218-020613",
+      "release_tag": "borrador-20261218-020613",
+      "thumbnail": "https://img.youtube.com/vi/NCL20dpFUyE/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -308,12 +314,16 @@
       "source": "BioBioChile",
       "source_url": "",
       "article_url": "",
-      "youtube_url": "",
+      "youtube_url": "https://www.youtube.com/watch?v=NCL20dpFUyE",
       "duration": "",
-      "status": "revision",
+      "status": "aprobado",
       "approval_status": "aprobado",
-      "publication_status": "pendiente_youtube",
-      "updated": "2026-12-18"
+      "publication_status": "publicado",
+      "updated": "2026-12-18T02:29:37.386875+00:00",
+      "nota_id": "nota-nova-release-borrador-20261218-020613",
+      "youtube_video_id": "NCL20dpFUyE",
+      "body": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
+      "thumbnail": "https://img.youtube.com/vi/NCL20dpFUyE/maxresdefault.jpg"
     }
   ]
 }
