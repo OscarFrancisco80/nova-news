@@ -9,7 +9,8 @@ class GraficasTest(unittest.TestCase):
     def test_explicita_fallback_y_ninguna(self):
         escenas=[{"n":1,"voz":"El transporte","pantalla":"Trenes","imagen":"grafica:transporte"},
                  {"n":2,"voz":"Cambios de ley","pantalla":"Cambios"},
-                 {"n":3,"voz":"Escena limpia","imagen":"ninguna"}]
+                 {"n":3,"voz":"Escena limpia","imagen":"ninguna"},
+                 {"n":4,"voz":"Otra ley", "pantalla":"Ley"}]
         with tempfile.TemporaryDirectory() as t, patch.dict(os.environ, {"NOVA_SIN_RED":"1","NOVA_GRAFICAS_FALLBACK":"0"}):
             self.assertEqual(set(resolver_imagenes({},escenas,t,modo="ninguna")),{1})
             os.environ["NOVA_GRAFICAS_FALLBACK"]="1"
