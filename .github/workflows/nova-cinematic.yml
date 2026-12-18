@@ -1,0 +1,122 @@
+
+name: NOVA CINEMATIC ENGINE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Recuperar NOVA NEWS
+        uses: actions/checkout@v7
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Preparar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar herramientas audiovisuales
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y \
+            ffmpeg \
+            blender \
+            fonts-inter \
+            fonts-liberation \
+            fonts-noto-core
+
+      - name: Crear entorno independiente
+        run: |
+          mkdir -p cinematic-runtime
+          mkdir -p cinematic-report
+          cd cinematic-runtime
+          npm init -y
+
+      - name: Instalar Remotion
+        working-directory: cinematic-runtime
+        run: |
+          npm install --save-exact \
+            remotion \
+            @remotion/cli \
+            @remotion/renderer \
+            @remotion/bundler \
+            @remotion/transitions \
+            @remotion/shapes \
+            @remotion/google-fonts \
+            @remotion/media-utils \
+            react \
+            react-dom
+
+      - name: Instalar Motion Canvas
+        working-directory: cinematic-runtime
+        run: |
+          npm install --save-exact \
+            @motion-canvas/core \
+            @motion-canvas/2d \
+            @motion-canvas/ffmpeg \
+            @motion-canvas/vite-plugin
+
+      - name: Instalar procesamiento visual IA
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            "rembg[cpu]" \
+            opencv-python-headless \
+            pillow \
+            numpy \
+            scipy \
+            requests \
+            fonttools \
+            uharfbuzz
+          pip check
+
+      - name: Instalar motor de voz Piper
+        run: |
+          pip install piper-tts
+
+      - name: Verificar motores audiovisuales
+        run: |
+          ffmpeg -version > cinematic-report/ffmpeg.txt
+          blender --version > cinematic-report/blender.txt
+          node --version > cinematic-report/node.txt
+          python --version > cinematic-report/python.txt
+          pip freeze > cinematic-report/python-packages.txt
+
+          python -c "import cv2, rembg, PIL, numpy, piper; print('Motores Python disponibles')"
+
+          cd cinematic-runtime
+          npm ls --depth=0 > ../cinematic-report/node-packages.txt
+          npx remotion --version
+
+      - name: Verificar Blender
+        run: |
+          blender -b -noaudio \
+            --python-expr "import bpy; print('NOVA Blender:', bpy.app.version_string)" \
+            > cinematic-report/blender-test.txt
+
+      - name: Registrar dependencias
+        if: always()
+        run: |
+          cp cinematic-runtime/package.json \
+            cinematic-report/ || true
+          cp cinematic-runtime/package-lock.json \
+            cinematic-report/ || true
+
+      - name: Guardar informe de instalacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-CINEMATIC-ENGINE
+          path: cinematic-report/
+          retention-days: 7
