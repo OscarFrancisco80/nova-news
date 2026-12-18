@@ -1,6 +1,43 @@
 {
-  "actualizado": "2026-12-18T02:30:00.003403+00:00",
+  "actualizado": "2026-12-18T08:42:31.198937+00:00",
   "videos": [
+    {
+      "estado": "publicado",
+      "video_id": "NwNHTW0JIJk",
+      "titulo": "El plan Schalper: propuesta laboral del gobierno",
+      "tema": "pol",
+      "categoria": "Actualidad",
+      "descripcion": "El gobierno presenta una propuesta para ampliar los subsidios laborales y reimpulsar el empleo.",
+      "fuentes": [
+        "La Tercera",
+        "La Tercera (Pulso)"
+      ],
+      "url": "https://www.youtube.com/watch?v=NwNHTW0JIJk",
+      "miniatura": "https://img.youtube.com/vi/NwNHTW0JIJk/maxresdefault.jpg",
+      "fecha": "2026-12-18T08:42:05.537239+00:00",
+      "position": -1797583325,
+      "release": "borrador-20261218-045310",
+      "news_id": "nova-release-borrador-20261218-045310",
+      "nota_id": "nota-nova-release-borrador-20261218-045310",
+      "release_tag": "borrador-20261218-045310",
+      "youtube_video_id": "NwNHTW0JIJk",
+      "youtube_url": "https://www.youtube.com/watch?v=NwNHTW0JIJk",
+      "title": "El plan Schalper: propuesta laboral del gobierno",
+      "bajada": "El gobierno presenta una propuesta para ampliar los subsidios laborales y reimpulsar el empleo.",
+      "summary": "El gobierno presenta una propuesta para ampliar los subsidios laborales y reimpulsar el empleo.",
+      "body": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "narracion": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "hashtags": [
+        "#SubsidiosLaborales",
+        "#Empleo",
+        "#Gobierno",
+        "#Economía",
+        "#Trabajo"
+      ],
+      "article_url": "",
+      "source": "La Tercera; La Tercera (Pulso)",
+      "source_url": ""
+    },
     {
       "estado": "publicado",
       "video_id": "NCL20dpFUyE",
