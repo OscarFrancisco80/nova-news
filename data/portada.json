@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T02:29:55.879776+00:00",
+  "actualizado": "2026-12-18T04:56:03.881Z",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -194,6 +194,40 @@
       "video_id": "video-nova-release-borrador-20261218-020613",
       "release_tag": "borrador-20261218-020613",
       "thumbnail": "https://img.youtube.com/vi/NCL20dpFUyE/maxresdefault.jpg"
+    },
+    {
+      "id": "nota-nova-release-borrador-20261218-045310",
+      "news_id": "nova-release-borrador-20261218-045310",
+      "title": "El plan Schalper: propuesta laboral del gobierno",
+      "category": "Actualidad",
+      "summary": "El gobierno presenta una propuesta para ampliar los subsidios laborales y reimpulsar el empleo.",
+      "body": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "guion": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "narracion": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "hashtags": [
+        "#SubsidiosLaborales",
+        "#Empleo",
+        "#Gobierno",
+        "#Economía",
+        "#Trabajo"
+      ],
+      "sources": [
+        {
+          "nombre": "La Tercera",
+          "url": ""
+        },
+        {
+          "nombre": "La Tercera (Pulso)",
+          "url": ""
+        }
+      ],
+      "source": "La Tercera; La Tercera (Pulso)",
+      "source_url": "",
+      "article_url": "",
+      "status": "revision",
+      "approval_status": "aprobado",
+      "publication_status": "pendiente_youtube",
+      "updated": "2026-12-18"
     }
   ],
   "videos": [
@@ -324,6 +358,31 @@
       "youtube_video_id": "NCL20dpFUyE",
       "body": "Te cuento sobre Mirosevic, que pasó de ser como el Grinch a ofrecer pan de Pascua Resulta que Mirosevic ironizó con republicanos por una sesión el 24 Según BioBioChile, Mirosevic desafió críticas por esta sesión Pero, ¿qué cargo tiene Mirosevic? Eso no se sabe Tampoco se sabe en qué año es la sesión del 24, más allá del 2026 que se menciona ¿Qué pasó en esa sesión? Eso es lo que falta saber Fuentes: BioBioChile",
       "thumbnail": "https://img.youtube.com/vi/NCL20dpFUyE/maxresdefault.jpg"
+    },
+    {
+      "id": "video-nova-release-borrador-20261218-045310",
+      "news_id": "nova-release-borrador-20261218-045310",
+      "release_tag": "borrador-20261218-045310",
+      "title": "El plan Schalper: propuesta laboral del gobierno",
+      "category": "Actualidad",
+      "summary": "El gobierno presenta una propuesta para ampliar los subsidios laborales y reimpulsar el empleo.",
+      "narracion": "El gobierno alista un nuevo plan para reimpulsar el empleo. La propuesta busca ampliar los subsidios laborales. El subsidio reforzado consiste en un beneficio fiscal a doce meses. El monto del subsidio sería de $221.421 mensuales. La propuesta incluye medidas de incentivo a la permanencia. La propuesta fue elaborada por economistas expertos. El objetivo es reducir la tasa de desempleo. Soledad Hormazábal recomienda triplicar los cupos. María José Abud sugiere monitorear con el Sence. El costo estimado de la propuesta es de $467 mil millones. Se estiman 82 mil y 108 mil empleos formales adicionales. El plan busca apoyar a 200 trabajadores por empresa. A la fecha se han postulado cerca de 200 mil personas. El gobierno anunció la ampliación de subsidios en septiembre. Aún no se define la fecha de anuncio del nuevo plan. Fuentes: La Tercera, La Tercera (Pulso).",
+      "hashtags": [
+        "#SubsidiosLaborales",
+        "#Empleo",
+        "#Gobierno",
+        "#Economía",
+        "#Trabajo"
+      ],
+      "source": "La Tercera; La Tercera (Pulso)",
+      "source_url": "",
+      "article_url": "",
+      "youtube_url": "",
+      "duration": "",
+      "status": "revision",
+      "approval_status": "aprobado",
+      "publication_status": "pendiente_youtube",
+      "updated": "2026-12-18"
     }
   ]
 }
