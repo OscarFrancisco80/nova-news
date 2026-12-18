@@ -690,7 +690,7 @@ class Estudio:
         for f in self.fuentes[:6] or ["Fuentes citadas en la descripción"]:
             self.texto_fade(d, (MARGEN_X, y), f, F("semi", 58), e["texto"], a)
             y += 84
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 32), ANCHO_UTIL)):
             self.texto_fade(d, (MARGEN_X, 1240 + k * 44), " ".join(ln), F("reg", 32), e["texto"], a * 0.75)
         self.texto_fade(d, (MARGEN_X, 1400), MARCA, F("bold", 44), e["acento"], a)
@@ -910,7 +910,7 @@ class EstudioComic(Estudio):
             d.rounded_rectangle([MARGEN_X, y, MARGEN_X + 700, y + 80], radius=16, fill=e["panel"], outline=tinta, width=5)
             d.text((MARGEN_X + 30, y + 40), f, font=F("pop", 40), fill=tinta, anchor="lm")
             y += 104
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("pop", 30), ANCHO_UTIL)):
             d.text((MARGEN_X, 1250 + k * 42), " ".join(ln), font=F("pop", 30), fill=tinta)
         con_trazo(d, (MARGEN_X, 1400), MARCA, F("pop", 52), e["acento"], tinta, 6)
@@ -1047,7 +1047,7 @@ class EstudioManga(Estudio):
             d.rectangle([MARGEN_X + 30, y + 14, MARGEN_X + 46, y + 62], fill=tinta)
             d.text((MARGEN_X + 70, y), f, font=F("pop", 52), fill=tinta)
             y += 92
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("pop", 28), ANCHO_UTIL - 60)):
             d.text((MARGEN_X + 30, 1130 + k * 40), " ".join(ln), font=F("pop", 28), fill=tinta)
         d.text((MARGEN_X, 1330), MARCA, font=F("pop", 52), fill=tinta)
@@ -1172,7 +1172,7 @@ class EstudioCine(Estudio):
         for f in self.fuentes[:6] or ["Citadas en la descripción"]:
             self.texto_fade(d, (MARGEN_X, y), f, F("semi", 56), e["texto"], a)
             y += 84
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 32), ANCHO_UTIL)):
             self.texto_fade(d, (MARGEN_X, 1240 + k * 44), " ".join(ln), F("reg", 32), e["texto"], a * 0.75)
         self.texto_fade(d, (MARGEN_X, 1400), MARCA, F("serif", 52), e["acento"], a)
@@ -1318,7 +1318,7 @@ class Estudio3D(Estudio):
         for f in self.fuentes[:6] or ["Citadas en la descripción"]:
             self.texto_fade(d, (MARGEN_X, y), f, F("semi", 58), e["texto"], a)
             y += 84
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 32), ANCHO_UTIL)):
             self.texto_fade(d, (MARGEN_X, 1240 + k * 44), " ".join(ln), F("reg", 32), e["texto"], a * 0.75)
         self.texto_fade(d, (MARGEN_X, 1400), MARCA, F("bold", 44), e["acento"], a)
@@ -1494,7 +1494,7 @@ class EstudioTitulares(Estudio):
             d.rectangle([MARGEN_X, y + 10, MARGEN_X + 10, y + 56], fill=e["acento"])
             self.texto_fade(d, (MARGEN_X + 34, y), f, F("semi", 54), e["texto"], a)
             y += 80
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 30), ANCHO_UTIL)):
             self.texto_fade(d, (MARGEN_X, 1260 + k * 42), " ".join(ln), F("reg", 30), e["texto"], a * 0.75)
 
@@ -1648,7 +1648,7 @@ class EstudioNoticiero(Estudio):
         for f in self.fuentes[:6] or ["Citadas en la descripción"]:
             self.texto_fade(d, (MARGEN_X, y), f, F("semi", 54), e["texto"], a)
             y += 80
-        nota = "Narración con voz sintética (IA). Contenido revisado y aprobado por un editor humano."
+        nota = "Narración con voz sintética (IA). Publicación sujeta a revisión editorial."
         for k, ln in enumerate(ajustar_lineas(nota.split(), F("reg", 30), ANCHO_UTIL)):
             self.texto_fade(d, (MARGEN_X, 1260 + k * 42), " ".join(ln), F("reg", 30), e["texto"], a * 0.75)
 
@@ -1799,7 +1799,7 @@ def main():
     estudio.imagenes = imgs
     estudio.portada().convert("RGB").save(salida / "portada.jpg", quality=90)
     mp4 = salida / "video.mp4"
-    n = renderizar(estudio, total, wav, mp4, limite_cuadros=a.max_cuadros)
+    cuadros_renderizados = renderizar(estudio, total, wav, mp4, limite_cuadros=a.max_cuadros)
 
     print("4/4 Metadatos…")
     sha = hashlib.sha256(mp4.read_bytes()).hexdigest()
@@ -1812,7 +1812,7 @@ def main():
     meta = {
         "titulo": g["titulo"], "descripcion": desc, "hashtags": g["hashtags"], "fuentes": g["fuentes"],
         "imagenes": [{"escena": n, **{k: v for k, v in imgs[n].items() if k != "ruta"}} for n in sorted(imgs)],
-        "tema": g["tema"], "estilo": estilo, "variante": estudio.var, "aviso_estilo": aviso, "voz": a.voz, "duracion_s": round(total, 2), "cuadros": n,
+        "tema": g["tema"], "estilo": estilo, "variante": estudio.var, "aviso_estilo": aviso, "voz": a.voz, "duracion_s": round(total, 2), "cuadros": cuadros_renderizados,
         "palabras_narracion": sum(len(e["voz"].split()) for e in g["escenas"]),
         "flujo": a.flujo, "voz_info": voz_info,
         "titulo_publicacion": g["titulo"] + ((" | " + voz_info["atribucion_requerida"]) if voz_info.get("atribucion_requerida") else ""),
