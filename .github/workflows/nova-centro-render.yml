@@ -1,0 +1,97 @@
+name: NOVA Centro - render para revision
+on:
+  push:
+    branches: [nova-studio-pro-lab]
+    paths:
+      - '.github/workflows/nova-centro-render.yml'
+  workflow_dispatch:
+    inputs:
+      director:
+        description: "Director (auto: reglas locales; chatgpt: plan asistido)"
+        type: choice
+        required: true
+        options: [auto, chatgpt]
+        default: chatgpt
+      plan:
+        description: "Plan JSON con fuentes publicas verificadas; no incluir secretos ni borradores confidenciales"
+        type: string
+        required: true
+      preview:
+        description: "Vista previa rapida (540x960); desmarcar para 1080x1920 escalado"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: nova-centro-render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/nova-studio-pro-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b59cdd05cf95e6cfcb5fd3b2bf46c4132e1e1af0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias existentes de NOVA
+        run: |
+          python -m pip install --disable-pip-version-check -r video/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Comprobar el director y personaje
+        run: |
+          python -m py_compile video/studio-pro/nova_center.py
+          python video/studio-pro/nova_center.py --self-test
+      - name: Recuperar modelos de voz existentes
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v4
+        with:
+          path: video/modelos
+          key: nova-kokoro-v1-int8
+      - name: Render para revision
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PLAN_JSON: ${{ inputs.plan }}
+          DIRECTOR: ${{ inputs.director }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          bash video/get_models.sh
+          python - <<'PY'
+          import os, json, subprocess
+          from pathlib import Path
+          plan=json.loads(os.environ["PLAN_JSON"])
+          assert len(os.environ["PLAN_JSON"])<=60000 and isinstance(plan,dict)
+          mode=os.environ["DIRECTOR"]
+          assert mode in ("auto","chatgpt")
+          Path("entrada-centro.json").write_text(json.dumps(plan,ensure_ascii=False),encoding="utf8")
+          # Workflow never accepts local-file assets from user input.
+          for s in plan.get("scenes",[]):
+              if s.get("asset",{}).get("local_file") or s.get("asset",{}).get("foreground"):
+                  raise ValueError("Solo recursos Wikimedia revisados o graficas propias en el runner.")
+          cmd=["python","video/studio-pro/nova_center.py","--mode",mode,"--plan","entrada-centro.json","--models","video/modelos","--out","salida-centro"]
+          if os.environ.get("PREVIEW")=="true": cmd.append("--preview")
+          subprocess.run(cmd,check=True)
+          PY
+      - name: Archivos para revision (sin release ni publicacion)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-centro-pendiente-de-revision
+          path: |
+            salida-centro/video.mp4
+            salida-centro/review.jpg
+            salida-centro/portada.jpg
+            salida-centro/qa.json
+            salida-centro/plan.json
+            salida-centro/nota.md
+            salida-centro/guion.txt
+            salida-centro/subtitulos.srt
+            salida-centro/creditos.json
+            salida-centro/creditos.txt
+          retention-days: 3
+          if-no-files-found: error
