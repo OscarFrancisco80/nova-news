@@ -26,12 +26,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 875726d16388c6c7d475a2340e915198d6c29c0f
+          ref: 07c9d04a25c048dc1692d9e1171ebfdd5129c64f
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
