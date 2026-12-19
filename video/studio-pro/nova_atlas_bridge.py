@@ -81,15 +81,20 @@ def composite_3d(frames,p):
 
 def make_3d(preset,out,preview=False):
     fam,v=split(preset);fam="contour" if fam=="terrain3d" else fam
-    dest=out/preset
+    dest=(out/preset).resolve()
     if not shutil.which("blender"):raise RuntimeError("Blender 4.x requerido para tratamiento 3D")
     dest.mkdir(exist_ok=False,parents=True)
     # Short native 3D animation, retimed by actual audio duration. No still-image substitute.
-    cmd=["blender","-b","-t","4","-P",str(HERE/"atlas3d.py"),"--","--family",fam,"--variant",str(v),"--out",str(dest),"--width","270" if preview else "432","--fps","8" if preview else "12","--seconds","1.5" if preview else "2","--samples","5" if preview else "12"]
-    with (dest/"blender.log").open("w") as log:
-        subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=360)
-    frames=sorted(dest.glob("frame-*.png"))
-    if len(frames)<10:raise RuntimeError("Blender no produjo secuencia completa")
+    cmd=["blender","-b","-t","4","--python-exit-code","1","-P",str(HERE/"atlas3d.py"),"--","--family",fam,"--variant",str(v),"--out",str(dest),"--width","270" if preview else "432","--fps","8" if preview else "12","--seconds","1.5" if preview else "2","--samples","5" if preview else "12"]
+    logpath=dest/"blender.log"
+    try:
+        with logpath.open("w") as log:
+            subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=360)
+        frames=sorted(dest.glob("frame-*.png"))
+        if len(frames)<10:raise RuntimeError("Blender no produjo secuencia completa")
+    except Exception:
+        print(logpath.read_text(errors="replace")[-5000:],file=sys.stderr)
+        raise
     return tuple(frames)
 
 def overlay(im,s,label):
