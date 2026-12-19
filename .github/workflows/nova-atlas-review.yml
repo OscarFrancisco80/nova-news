@@ -1,0 +1,146 @@
+name: NOVA Atlas 150 - revision
+on:
+  push:
+    branches: [nova-studio-pro-lab]
+    paths: ['.github/workflows/nova-atlas-review.yml']
+  workflow_dispatch:
+    inputs:
+      director:
+        description: 'Reglas locales, plan ChatGPT o API OpenAI autorizada'
+        type: choice
+        options: [auto, chatgpt, api]
+        default: auto
+      plan:
+        description: 'Plan JSON revisado de fuentes públicas, sin datos confidenciales'
+        required: true
+        type: string
+      preview:
+        description: 'Vista previa rápida 540x960'
+        type: boolean
+        default: true
+      authorize_api:
+        description: 'Solo API: autorizo una llamada de pago/acotada de dirección visual'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: nova-atlas-review-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias de render
+        run: |
+          python -m pip install --disable-pip-version-check -r video/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Preparar plan de revisión
+        env:
+          PLAN_JSON: ${{ inputs.plan }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          if os.environ["EVENT"]=="push":
+              source='''{"version":1,"state":"PENDIENTE DE APROBACIÓN EDITORIAL","type":"explicador patrimonial / prueba no publicar","title":"Chinchorro: una historia que comienza en el norte","article":"Mucho antes de que existieran las pirámides egipcias, grupos humanos del litoral del norte de Chile ya desarrollaban complejas prácticas funerarias. La UNESCO reconoce a los Chinchorro por las evidencias más antiguas conocidas de momificación artificial. Su modo de vida aprovechaba los recursos del océano en un territorio de extrema aridez.\n\nEn 2021, tres sitios asociados a esta cultura fueron inscritos en la Lista del Patrimonio Mundial: el faldeo norte del Morro de Arica, el museo de sitio Colón 10 y la desembocadura de Camarones. La Universidad de Tarapacá participó en la investigación que respaldó la candidatura.\n\nLos vestigios reúnen conocimientos sobre la vida, el entorno y las prácticas funerarias de los primeros habitantes del litoral. Su conservación permite estudiar una tradición cultural excepcional sin reducirla únicamente a las momias.","sources":[{"name":"UNESCO","url":"https://whc.unesco.org/en/list/1634/"},{"name":"Universidad de Tarapacá","url":"https://www.uta.cl/index.php/2023/07/27/este-27-de-julio-se-cumplieron-dos-anos-desde-la-declaratoria-de-chinchorro-como-patrimonio-mundial-por-parte-de-la-unesco/"},{"name":"Servicio Nacional del Patrimonio Cultural","url":"https://www.sfgp.gob.cl/galeria/asentamientos-y-momificacion-artificial-de-la-cultura-chinchorro-sitio-patrimonio-mundial"}],"scenes":[{"style":"editorial","title":"Antes de las pirámides","voice":"En el extremo norte de Chile, la cultura chinchorro practicó la momificación artificial miles de años antes de que se levantaran las pirámides de Egipto.","evidence":["https://whc.unesco.org/en/list/1634/","https://www.sfgp.gob.cl/galeria/asentamientos-y-momificacion-artificial-de-la-cultura-chinchorro-sitio-patrimonio-mundial"],"direction":"Prueba sin fotografías: gráficos editoriales y elementos verificados en el plan.","transition":"cut","director_reason":"Presentador ficticio en explicador patrimonial","allow_presenter":true,"presenter_labels":["Chinchorro","Patrimonio"],"preset":"papel-4","allow_conceptual":true},{"style":"cronologia","title":"Una tradición milenaria","voice":"Eran pescadores, cazadores y recolectores que se adaptaron a uno de los ambientes más áridos del mundo, aprovechando los recursos del mar.","evidence":["https://whc.unesco.org/en/list/1634/","https://www.sfgp.gob.cl/galeria/asentamientos-y-momificacion-artificial-de-la-cultura-chinchorro-sitio-patrimonio-mundial"],"direction":"Prueba sin fotografías: gráficos editoriales y elementos verificados en el plan.","transition":"diagonal","director_reason":"Dirección de prueba ChatGPT; respetar los hechos del texto.","preset":"wireframe-3","allow_conceptual":true},{"style":"mapa","title":"Tres sitios protegidos","voice":"Desde dos mil veintiuno, tres sitios son Patrimonio Mundial: el faldeo norte del Morro de Arica, Colón diez y la desembocadura de Camarones.","evidence":["https://whc.unesco.org/en/list/1634/","https://www.uta.cl/index.php/2023/07/27/este-27-de-julio-se-cumplieron-dos-anos-desde-la-declaratoria-de-chinchorro-como-patrimonio-mundial-por-parte-de-la-unesco/"],"direction":"Prueba sin fotografías: gráficos editoriales y elementos verificados en el plan.","sites":["Faldeo norte del Morro","Colón 10","Desembocadura de Camarones"],"transition":"iris","director_reason":"Dirección de prueba ChatGPT; respetar los hechos del texto."},{"style":"editorial","title":"Memoria del territorio","voice":"Investigaciones de la Universidad de Tarapacá ayudaron a respaldar ese reconocimiento. Conservar estos vestigios permite comprender cómo vivían y entendían la muerte sus primeros habitantes.","evidence":["https://www.uta.cl/index.php/2023/07/27/este-27-de-julio-se-cumplieron-dos-anos-desde-la-declaratoria-de-chinchorro-como-patrimonio-mundial-por-parte-de-la-unesco/","https://whc.unesco.org/en/list/1634/"],"direction":"Prueba sin fotografías: gráficos editoriales y elementos verificados en el plan.","transition":"film_gate","director_reason":"Dirección de prueba ChatGPT; respetar los hechos del texto.","preset":"kinetic-3","allow_conceptual":true}],"public_sources_reviewed":true}'''
+          else:
+              source=os.environ["PLAN_JSON"]
+          if len(source)>60000:raise ValueError("Plan demasiado largo")
+          p=json.loads(source)
+          for s in p.get("scenes",[]):
+              a=s.get("asset",{})
+              if a.get("local_file") or a.get("foreground"):raise ValueError("No se aceptan rutas locales en GitHub")
+          Path("entrada-atlas.json").write_text(json.dumps(p,ensure_ascii=False),encoding="utf8")
+          PY
+      - name: Prueba del catálogo y API sin conexión
+        run: |
+          python -m py_compile video/studio-pro/nova_atlas_bridge.py video/studio-pro/atlas2d_news.py video/studio-pro/nova_api_director.py
+          PYTHONPATH=video/studio-pro python - <<'PY'
+          import json
+          from nova_atlas_bridge import IDS, plan_for
+          from nova_api_director import direct
+          assert len(IDS)==150
+          p=json.load(open("entrada-atlas.json"))
+          if p.get("public_sources_reviewed") is True:
+              def mock(payload):
+                  rows=[{"index":s["index"],"motion":s["allowed"][0],"transition":"cut","reason":"Prueba local"} for s in json.loads(payload["input"])]
+                  return {"status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":json.dumps({"directions":rows})}]}]}
+              actual=direct(p,mock,"mock")
+              assert actual["article"]==p["article"] and actual["nova_director"]["api_used"] is False
+          print("CATÁLOGO 150 / API MOCK OK")
+          PY
+      - name: Preparar voz
+        run: bash video/get_models.sh
+      - name: Director sin API (no hay costo API)
+        if: github.event_name == 'push' || inputs.director != 'api'
+        env:
+          DIRECTOR: ${{ inputs.director }}
+          PREVIEW: ${{ inputs.preview }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os,subprocess,json
+          p=json.load(open("entrada-atlas.json"))
+          three={"city","mobility","energy","mechanism","origami","cellular","contour","waveform","assembly","swarm","terrain3d"}
+          if any(str(s.get("preset",s.get("motion",""))).rsplit("-",1)[0] in three for s in p["scenes"]):
+              subprocess.run(["sudo","apt-get","install","-y","blender"],check=True)
+          mode=os.environ["DIRECTOR"] or "auto"
+          cmd=["python","video/studio-pro/nova_atlas_bridge.py","--mode",mode,"--plan","entrada-atlas.json","--models","video/modelos","--out","salida-atlas"]
+          if os.environ["EVENT"]=="push" or os.environ["PREVIEW"]=="true":cmd.append("--preview")
+          subprocess.run(cmd,check=True)
+          PY
+      - name: Director OpenAI con autorización expresa
+        if: github.event_name == 'workflow_dispatch' && inputs.director == 'api'
+        env:
+          NOVA_ENABLE_OPENAI: ${{ inputs.authorize_api && '1' || '0' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NOVA_OPENAI_MODEL: ${{ vars.NOVA_OPENAI_MODEL }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          test "$NOVA_ENABLE_OPENAI" = 1
+          test -n "$OPENAI_API_KEY"
+          test -n "$NOVA_OPENAI_MODEL"
+          python video/studio-pro/nova_atlas_bridge.py --mode api --plan entrada-atlas.json --out direccion-atlas --plan-only
+          # API ya realizó una sola llamada. El render consume el plan resultante sin otra llamada.
+          python - <<'PY'
+          import json,subprocess,os
+          from pathlib import Path
+          p=json.load(open("direccion-atlas/plan.json"))
+          three={"city","mobility","energy","mechanism","origami","cellular","contour","waveform","assembly","swarm","terrain3d"}
+          if any(str(s.get("motion","")).rsplit("-",1)[0] in three for s in p["scenes"]):
+              subprocess.run(["sudo","apt-get","install","-y","blender"],check=True)
+          cmd=["python","video/studio-pro/nova_atlas_bridge.py","--mode","chatgpt","--plan","direccion-atlas/plan.json","--models","video/modelos","--out","salida-atlas"]
+          if os.environ["PREVIEW"]=="true":cmd.append("--preview")
+          subprocess.run(cmd,check=True)
+          o=Path("salida-atlas/qa.json");r=json.loads(o.read_text())
+          r.update(api_used=True,mode="api",director="OpenAI API / dirección visual",model=p["nova_director"]["model"])
+          o.write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          Path("salida-atlas/plan.json").write_text(json.dumps(p,ensure_ascii=False,indent=2))
+          PY
+      - name: Archivos pendientes de revisión
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-atlas-pendiente-revision
+          path: |
+            salida-atlas/video.mp4
+            salida-atlas/portada.jpg
+            salida-atlas/review.jpg
+            salida-atlas/plan.json
+            salida-atlas/qa.json
+            salida-atlas/nota.md
+            salida-atlas/guion.txt
+            salida-atlas/subtitulos.srt
+            salida-atlas/creditos.json
+            salida-atlas/creditos.txt
+          if-no-files-found: error
+          retention-days: 3
