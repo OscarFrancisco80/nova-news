@@ -44,9 +44,16 @@ def fnt(sz,bold=True,serif=False):
     return ImageFont.truetype(str(root/name),max(8,int(sz)))
 font=lru_cache(None)(fnt)
 def word(d,xy,s,size,color=CREAM,maxw=500,bold=True,serif=False,anchor=None):
+    if not s:return
+    x,y=xy
+    width=d._image.width
+    maxw=min(maxw,width-20)
     f=font(size,bold,serif)
     while f.getlength(s)>maxw and size>10:size-=1;f=font(size,bold,serif)
-    d.text(xy,s,font=f,fill=color,anchor=anchor)
+    if anchor is None:
+        # Keep required text readable even while it moves; masks/panels still animate independently.
+        x=max(8,min(x,width-10-f.getlength(s)))
+    d.text((x,y),s,font=f,fill=color,anchor=anchor)
 def base(c):return Image.new("RGBA",(W,H),c)
 def cover(im,size=(W,H),zoom=1,cx=.5,cy=.5):
     w,h=size; iw,ih=im.size; z=max(w/iw,h/ih)*zoom; sw,sh=w/z,h/z
