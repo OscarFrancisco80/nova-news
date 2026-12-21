@@ -285,6 +285,73 @@
       "video_id": "cast-0840103dce2d470d840adfc4190a6f54-video",
       "release_tag": "cast-0840103dce2d470d840adfc4190a6f54",
       "thumbnail": "https://img.youtube.com/vi/nUEoZ8ryQmQ/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+      "title": "Los Bronces: qué falló en el sistema de aguas y por qué persiste la emergencia",
+      "category": "Chile",
+      "summary": "El deshielo sobrecargó las instalaciones de la minera, donde fallaron bombas y equipos de tratamiento. Anglo American informó el cese de las descargas al estero San Francisco, pero debe estabilizar el sistema y enfrentar un proceso sancionatorio.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-21T20:27:44.233228+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#LosBronces",
+        "#RíoMapocho",
+        "#MedioAmbiente",
+        "#Minería",
+        "#AngloAmerican"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e-nota",
+      "body": "El origen de la emergencia ambiental en Los Bronces está en el sistema que recoge y trata los líquidos de la operación minera. Desde el 25 de noviembre, sucesivas fallas y descargas desde la faena de Anglo American, en la cordillera de Lo Barnechea, han afectado el estero San Francisco, que desemboca en el río Mapocho.\n\nLos Bronces extrae cobre y molibdeno a rajo abierto. Una parte del mineral se muele y viaja por un mineroducto hacia la planta de flotación Las Tórtolas. Otro circuito utiliza soluciones ácidas para recuperar cobre y producir cátodos. Esos líquidos deben captarse en piscinas, circular mediante bombas y pasar por sistemas de tratamiento que reduzcan su acidez y separen materiales antes de su reutilización o almacenamiento.\n\nLa Superintendencia del Medio Ambiente (SMA) informó que el 25 de noviembre una falla eléctrica interrumpió el bombeo y provocó un rebalse al estero. La empresa atribuyó la saturación del sistema a un volumen excepcional de agua proveniente del deshielo. Investigaciones de The Clinic y CIPER documentaron, además, dificultades para reparar el clarificador y nuevas filtraciones. El 19 de diciembre Anglo American reconoció otra falla mecánica en la neutralización, que produjo una descarga de líquido sin neutralizar.\n\nLa SMA formuló tres cargos el 17 de diciembre: por presuntas deficiencias en prevención y mitigación, información incompleta y fuera de plazo, y falta de transmisión de datos de monitoreo. El Segundo Tribunal Ambiental autorizó el 19 de diciembre una detención de diez días, exceptuando las actividades de emergencia, vigilancia y seguridad. Las responsabilidades deberán resolverse al término del procedimiento sancionatorio.\n\nEste lunes 21, Anglo American comunicó que las descargas cesaron durante la noche del domingo, según Reuters y La Tercera. El anuncio no equivale a la recuperación del río ni garantiza que no haya nuevos eventos. La compañía debe estabilizar el circuito de aguas mientras continúa el deshielo, y la autoridad debe verificar la calidad del cauce y el cumplimiento de las medidas. La SMA ya había exigido reportes diarios durante al menos siete días tras el cese total de las descargas.",
+      "guion": "En Los Bronces, extraer cobre también exige controlar soluciones ácidas con metales disueltos.\nSegún la autoridad ambiental, una falla eléctrica detuvo el bombeo en plena época de deshielos. Después hubo daños en equipos de tratamiento y nuevas filtraciones hacia un afluente del Mapocho.\nLa faena fue paralizada por diez días. Anglo American informó que frenó las descargas el domingo. Ahora falta comprobar que el sistema se mantenga estable.",
+      "narracion": "En Los Bronces, extraer cobre también exige controlar soluciones ácidas con metales disueltos. Según la autoridad ambiental, una falla eléctrica detuvo el bombeo en plena época de deshielos. Después hubo daños en equipos de tratamiento y nuevas filtraciones hacia un afluente del Mapocho. La faena fue paralizada por diez días. Anglo American informó que frenó las descargas el domingo. Ahora falta comprobar que el sistema se mantenga estable.",
+      "narracion_release_tag": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+      "source": "The Clinic — explicación del sistema de aguas y sus fallas (21 dic. 2026)",
+      "source_url": "https://www.theclinic.cl/2026/12/21/como-funciona-la-mina-los-bronces-y-por-que-anglo-american-no-logra-detener-las-descargas-de-agua-contaminada-al-rio/",
+      "sources": [
+        {
+          "name": "The Clinic — explicación del sistema de aguas y sus fallas (21 dic. 2026)",
+          "url": "https://www.theclinic.cl/2026/12/21/como-funciona-la-mina-los-bronces-y-por-que-anglo-american-no-logra-detener-las-descargas-de-agua-contaminada-al-rio/"
+        },
+        {
+          "name": "Anglo American — descripción de sus operaciones en Chile",
+          "url": "https://chile.angloamerican.com/es-es/acerca-de-nosotros/nuestras-operaciones-en-chile"
+        },
+        {
+          "name": "SMA — primeras medidas urgentes y antecedentes de la contingencia (2 dic.)",
+          "url": "https://portal.sma.gob.cl/index.php/sma-dicta-medidas-urgentes-a-anglo-american-por-contingencia-en-los-bronces-y-cita-a-declarar-a-representantes-de-la-empresa/"
+        },
+        {
+          "name": "CIPER — investigación sobre informes de fiscalización y clarificador (16 dic.)",
+          "url": "https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/"
+        },
+        {
+          "name": "SMA — formulación de tres cargos (17 dic.)",
+          "url": "https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/"
+        },
+        {
+          "name": "Segundo Tribunal Ambiental — autorización de paralización (19 dic.)",
+          "url": "https://tribunalambiental.cl/por-10-dias-corridos-tribunal-autorizo-paralizacion-de-faenas-de-los-bronces/"
+        },
+        {
+          "name": "Anglo American — declaración sobre falla mecánica y deshielos (19 dic.)",
+          "url": "https://chile.angloamerican.com/es-es/medios/noticias/pr-2026/2026-12-19a"
+        },
+        {
+          "name": "Reuters — anuncio de cese de descargas y contexto (21 dic.)",
+          "url": "https://www.reuters.com/business/environment/anglo-american-halts-discharges-los-bronces-mine-into-chiles-san-francisco-2026-12-21/"
+        },
+        {
+          "name": "La Tercera — reporte del anuncio de cese de descargas (21 dic.)",
+          "url": "https://www.latercera.com/pulso/noticia/accion-de-anglo-american-cae-mas-de-4-en-londres-ante-paralizacion-de-los-bronces/"
+        },
+        {
+          "name": "SMA — monitoreo y plan preventivo complementario",
+          "url": "https://portal.sma.gob.cl/index.php/sma-dicta-nuevas-medidas-urgentes-a-anglo-american-por-contingencia-en-los-bronces-y-avanza-con-expediente-de-investigacion/"
+        }
+      ]
     }
   ],
   "videos": [
@@ -466,6 +533,27 @@
       "source": "Ministerio de Salud — comunicado oficial sobre alerta sanitaria (19 de diciembre)",
       "source_url": "https://www.minsal.cl/comunicado-de-prensa-como-ministerio-de-salud-hemos-decidido-decretar-alerta-sanitaria-en-la-region-metropolitana/",
       "thumbnail": "https://img.youtube.com/vi/nUEoZ8ryQmQ/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+      "title": "Los Bronces: qué falló en el sistema de aguas y por qué persiste la emergencia",
+      "category": "Chile",
+      "summary": "El deshielo sobrecargó las instalaciones de la minera, donde fallaron bombas y equipos de tratamiento. Anglo American informó el cese de las descargas al estero San Francisco, pero debe estabilizar el sistema y enfrentar un proceso sancionatorio.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-21T20:27:44.233228+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#LosBronces",
+        "#RíoMapocho",
+        "#MedioAmbiente",
+        "#Minería",
+        "#AngloAmerican"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e-video",
+      "release_tag": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+      "youtube_url": ""
     }
   ]
 }
