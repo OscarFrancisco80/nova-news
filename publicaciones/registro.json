@@ -146,13 +146,14 @@
     "video_id": "LYrjJOzHzJk"
   },
   "cast-0840103dce2d470d840adfc4190a6f54": {
-    "estado": "revision_manual",
+    "estado": "pendiente",
     "fecha": "2026-12-21T15:29:59.789126+00:00",
     "news_id": "cast-0840103dce2d470d840adfc4190a6f54",
-    "nota": "Resultado incierto después de iniciar la carga: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})",
+    "nota": "Revisión manual 2026-12-21: credencial OAuth renovada; Studio y API confirmaron 11 videos, sin Los Bronces. Reintento del mismo expediente autorizado por Oscar.",
     "nota_id": "cast-0840103dce2d470d840adfc4190a6f54-nota",
     "release_tag": "cast-0840103dce2d470d840adfc4190a6f54",
     "request_id": "e611d4e8b80d52d017ae585077b6d9ca",
-    "video_id_nova": "cast-0840103dce2d470d840adfc4190a6f54-video"
+    "video_id_nova": "cast-0840103dce2d470d840adfc4190a6f54-video",
+    "revision_manual_anterior": "Resultado incierto después de iniciar la carga: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"
   }
 }
