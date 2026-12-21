@@ -1,6 +1,8 @@
 name: Publicar en YouTube
 
 on:
+  release:
+    types: [published]
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -21,6 +23,7 @@ concurrency:
 
 jobs:
   publicar:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'cast-')
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
