@@ -159,5 +159,20 @@
     "titulo": "SMA paraliza Los Bronces por 10 días y Gobierno declara alerta sanitaria en la RM",
     "video_id": "nUEoZ8ryQmQ",
     "video_id_nova": "cast-0840103dce2d470d840adfc4190a6f54-video"
+  },
+  "cast-f76f6498e7bc47279a6f4094ce7d4a4e": {
+    "embebible_confirmado": true,
+    "enlace": "https://www.youtube.com/watch?v=EwLgDYUScR8",
+    "estado": "publicado",
+    "fecha": "2026-12-21T20:28:56.843134+00:00",
+    "news_id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+    "nota": "",
+    "nota_id": "cast-f76f6498e7bc47279a6f4094ce7d4a4e-nota",
+    "privacidad_confirmada": "public",
+    "release_tag": "cast-f76f6498e7bc47279a6f4094ce7d4a4e",
+    "request_id": "7766a57544b32cdf512a4bf803357cce",
+    "titulo": "Los Bronces: qué falló en el sistema de aguas y por qué persiste la emergencia",
+    "video_id": "EwLgDYUScR8",
+    "video_id_nova": "cast-f76f6498e7bc47279a6f4094ce7d4a4e-video"
   }
 }
