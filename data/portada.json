@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T08:42:26.300181+00:00",
+  "actualizado": "2026-12-21T19:36:40.816009+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -241,12 +241,12 @@
       "category": "Chile",
       "summary": "Una nueva descarga de solución con metales al río San Francisco motivó la suspensión temporal de la faena de Anglo American. Salud anunció un refuerzo de la vigilancia de agua, suelos y alimentos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-21T15:26:03.365391+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-21T19:36:20.767014+00:00",
       "hashtags": [
         "#NovaNews"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-0840103dce2d470d840adfc4190a6f54-nota",
       "body": "Este sábado 19 de diciembre, la Superintendencia del Medio Ambiente (SMA) ordenó detener por diez días las actividades productivas de la mina Los Bronces, en Lo Barnechea, tras obtener la autorización del Segundo Tribunal Ambiental. La autoridad había solicitado una suspensión de 30 días. La medida permite continuar los trabajos destinados a controlar la emergencia, monitorear el entorno y garantizar la seguridad minera, según informó Diario Financiero, en concordancia con Reuters y El País.\n\nLa decisión siguió a un nuevo vertimiento hacia el río San Francisco, afluente del Mapocho. Según el reporte preliminar de Senapred, difundido por Diario Financiero y 24 Horas, una falla en la planta de neutralización provocó la descarga de una solución utilizada en la actividad minera, con metales disueltos y un caudal estimado de 340 litros por segundo. En ese reporte aún no se había determinado el volumen total vertido ni la extensión del incidente. La compañía reconoció durante la tarde que todavía no lograba contener la emergencia, según Diario Financiero.\n\nEl Ministerio de Salud decidió decretar una alerta sanitaria en la Región Metropolitana para ampliar los recursos de vigilancia, fiscalización y muestreo de aguas, suelos y alimentos. En su comunicado explicó que la nueva descarga aumenta la incertidumbre, pero que la alerta no implica, por sí misma, que el consumo de agua potable o alimentos represente actualmente un riesgo elevado.\n\nLa contingencia se remonta al 25 de noviembre. El 17 de diciembre la SMA notificó tres cargos a Anglo American Sur por presuntos incumplimientos ambientales, entre ellos daño en la calidad de las aguas y un reporte tardío e incompleto. La empresa informó que acató de inmediato la paralización, aunque sostuvo que detener la extracción no resuelve directamente el incidente en el sector de la planta de cátodos. Sigue pendiente establecer la magnitud total del nuevo vertimiento y verificar su control definitivo.",
       "guion": "Diez días sin producción de cobre. La Superintendencia del Medio Ambiente ordenó paralizar Los Bronces tras una nueva descarga de residuos mineros.\nSegún Senapred, una falla operacional provocó el vertimiento de una solución con metales al río San Francisco, afluente del Mapocho.\nCon autorización judicial, la medida permite mantener las labores de emergencia y seguridad. Anglo American informó que acató la orden.\nEl Ministerio de Salud decretó alerta sanitaria en la Región Metropolitana para reforzar los controles de agua, suelos y alimentos. Aclaró que esto no significa que el riesgo sanitario sea actualmente elevado.",
@@ -279,7 +279,12 @@
           "name": "El País — autorización judicial y alerta sanitaria",
           "url": "https://elpais.com/chile/2026-12-19/paralizadas-por-10-dias-las-faenas-de-la-mina-los-bronces-de-anglo-american-por-un-nuevo-derrame-en-el-rio-mapocho.html"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=nUEoZ8ryQmQ",
+      "youtube_video_id": "nUEoZ8ryQmQ",
+      "video_id": "cast-0840103dce2d470d840adfc4190a6f54-video",
+      "release_tag": "cast-0840103dce2d470d840adfc4190a6f54",
+      "thumbnail": "https://img.youtube.com/vi/nUEoZ8ryQmQ/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -446,15 +451,23 @@
       "category": "Chile",
       "summary": "Una nueva descarga de solución con metales al río San Francisco motivó la suspensión temporal de la faena de Anglo American. Salud anunció un refuerzo de la vigilancia de agua, suelos y alimentos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-21T15:26:03.365391+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-21T19:36:20.767014+00:00",
       "hashtags": [
         "#NovaNews"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-0840103dce2d470d840adfc4190a6f54-video",
       "release_tag": "cast-0840103dce2d470d840adfc4190a6f54",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=nUEoZ8ryQmQ",
+      "nota_id": "cast-0840103dce2d470d840adfc4190a6f54-nota",
+      "youtube_video_id": "nUEoZ8ryQmQ",
+      "narracion": "Diez días sin producción de cobre. La Superintendencia del Medio Ambiente ordenó paralizar Los Bronces tras una nueva descarga de residuos mineros. Según Senapred, una falla operacional provocó el vertimiento de una solución con metales al río San Francisco, afluente del Mapocho. Con autorización judicial, la medida permite mantener las labores de emergencia y seguridad. Anglo American informó que acató la orden. El Ministerio de Salud decretó alerta sanitaria en la Región Metropolitana para reforzar los controles de agua, suelos y alimentos. Aclaró que esto no significa que el riesgo sanitario sea actualmente elevado.",
+      "body": "Este sábado 19 de diciembre, la Superintendencia del Medio Ambiente (SMA) ordenó detener por diez días las actividades productivas de la mina Los Bronces, en Lo Barnechea, tras obtener la autorización del Segundo Tribunal Ambiental. La autoridad había solicitado una suspensión de 30 días. La medida permite continuar los trabajos destinados a controlar la emergencia, monitorear el entorno y garantizar la seguridad minera, según informó Diario Financiero, en concordancia con Reuters y El País.\n\nLa decisión siguió a un nuevo vertimiento hacia el río San Francisco, afluente del Mapocho. Según el reporte preliminar de Senapred, difundido por Diario Financiero y 24 Horas, una falla en la planta de neutralización provocó la descarga de una solución utilizada en la actividad minera, con metales disueltos y un caudal estimado de 340 litros por segundo. En ese reporte aún no se había determinado el volumen total vertido ni la extensión del incidente. La compañía reconoció durante la tarde que todavía no lograba contener la emergencia, según Diario Financiero.\n\nEl Ministerio de Salud decidió decretar una alerta sanitaria en la Región Metropolitana para ampliar los recursos de vigilancia, fiscalización y muestreo de aguas, suelos y alimentos. En su comunicado explicó que la nueva descarga aumenta la incertidumbre, pero que la alerta no implica, por sí misma, que el consumo de agua potable o alimentos represente actualmente un riesgo elevado.\n\nLa contingencia se remonta al 25 de noviembre. El 17 de diciembre la SMA notificó tres cargos a Anglo American Sur por presuntos incumplimientos ambientales, entre ellos daño en la calidad de las aguas y un reporte tardío e incompleto. La empresa informó que acató de inmediato la paralización, aunque sostuvo que detener la extracción no resuelve directamente el incidente en el sector de la planta de cátodos. Sigue pendiente establecer la magnitud total del nuevo vertimiento y verificar su control definitivo.",
+      "article_url": "",
+      "source": "Ministerio de Salud — comunicado oficial sobre alerta sanitaria (19 de diciembre)",
+      "source_url": "https://www.minsal.cl/comunicado-de-prensa-como-ministerio-de-salud-hemos-decidido-decretar-alerta-sanitaria-en-la-region-metropolitana/",
+      "thumbnail": "https://img.youtube.com/vi/nUEoZ8ryQmQ/maxresdefault.jpg"
     }
   ]
 }
