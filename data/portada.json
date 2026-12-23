@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T20:29:09.974341+00:00",
+  "actualizado": "2026-12-23T16:07:01.426646+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -364,8 +364,8 @@
       "category": "Medioambiente y clima",
       "summary": "Associated Press, BBC News Mundo y The Wall Street Journal llevaron la emergencia ambiental de Los Bronces a sus audiencias internacionales. Los reportes abordaron los derrames hacia el estero San Francisco y el río Mapocho, la presencia de metales y la paralización temporal de la faena. Organismos chilenos y Naciones Unidas mantienen el monitoreo mientras se investiga el alcance de los impactos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-23T16:04:00.077373+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-23T16:06:34.633751+00:00",
       "hashtags": [
         "#NovaNews",
         "#RíoMapocho",
@@ -375,7 +375,7 @@
         "#Chile",
         "#PrensaInternacional"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-75691766758b4466a55cfc69f412f139-nota",
       "body": "La emergencia ambiental vinculada a la mina Los Bronces, de Anglo American, comenzó a captar atención fuera de Chile tras una serie de descargas de soluciones mineras hacia el estero San Francisco, afluente del río Mapocho.\n\nAssociated Press publicó una explicación sobre los derrames y sus posibles consecuencias para el agua, la agricultura y los ecosistemas. BBC News Mundo abordó la presencia de manganeso, cobre y otros metales, además de las dimensiones ambientales y políticas de la crisis. The Wall Street Journal informó sobre la suspensión por diez días de las operaciones normales de la mina.\n\nLa cobertura internacional coincide con antecedentes oficiales sobre la emergencia. En su informe de situación del 22 de diciembre, Naciones Unidas en Chile indicó que seis de ocho plantas de tratamiento dependientes del Mapocho permanecían cerradas de manera preventiva y que diecinueve bocatomas de riego habían sido clausuradas. El organismo precisó que el abastecimiento urbano se mantenía mediante fuentes alternativas y que la magnitud total de la contaminación y del daño ambiental seguía bajo investigación.\n\nEn el Congreso, autoridades de Salud y Medio Ambiente detallaron las medidas de monitoreo, las restricciones preventivas y las investigaciones en curso. La Agencia Chilena para la Inocuidad y Calidad Alimentaria, en una minuta técnica del 22 de diciembre, advirtió que el manganeso continuaba siendo un parámetro crítico en muestras de agua de riego, mientras aclaró que su evaluación no reemplaza los análisis pendientes de suelos y vegetales.\n\nAsí, la noticia dejó de ser únicamente un episodio local: la prensa extranjera sigue de cerca una emergencia cuyo impacto ambiental, agrícola y sanitario todavía debe establecerse con evidencia y monitoreo independiente.",
       "guion": "El río Mapocho y la emergencia ambiental de Los Bronces llegaron a los titulares internacionales. Associated Press informó sobre los derrames que afectaron al estero San Francisco y al Mapocho.\nBBC News Mundo investigó la presencia de manganeso y otros metales, mientras The Wall Street Journal reportó la suspensión de diez días de la operación minera.\nLa cobertura también puso atención en las consecuencias para el riego, el agua y la respuesta de las autoridades chilenas.\nUn informe de Naciones Unidas del 22 de diciembre confirmó que seis plantas de tratamiento dependientes del Mapocho seguían cerradas preventivamente y que diecinueve bocatomas de riego permanecían clausuradas.\nLa dimensión total del daño sigue bajo investigación. Una crisis local que ahora se observa desde el mundo.",
@@ -416,7 +416,12 @@
           "name": "Reuters — Anglo American CEO testifies in Chile over Los Bronces spills",
           "url": "https://www.reuters.com/world/anglo-american-ceo-testifies-chile-over-los-bronces-spills-2026-12-23/"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=yQfnaaQ7eyE",
+      "youtube_video_id": "yQfnaaQ7eyE",
+      "video_id": "cast-75691766758b4466a55cfc69f412f139-video",
+      "release_tag": "cast-75691766758b4466a55cfc69f412f139",
+      "thumbnail": "https://img.youtube.com/vi/yQfnaaQ7eyE/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -634,8 +639,8 @@
       "category": "Medioambiente y clima",
       "summary": "Associated Press, BBC News Mundo y The Wall Street Journal llevaron la emergencia ambiental de Los Bronces a sus audiencias internacionales. Los reportes abordaron los derrames hacia el estero San Francisco y el río Mapocho, la presencia de metales y la paralización temporal de la faena. Organismos chilenos y Naciones Unidas mantienen el monitoreo mientras se investiga el alcance de los impactos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-23T16:04:00.077373+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-23T16:06:34.633751+00:00",
       "hashtags": [
         "#NovaNews",
         "#RíoMapocho",
@@ -645,10 +650,18 @@
         "#Chile",
         "#PrensaInternacional"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-75691766758b4466a55cfc69f412f139-video",
       "release_tag": "cast-75691766758b4466a55cfc69f412f139",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=yQfnaaQ7eyE",
+      "nota_id": "cast-75691766758b4466a55cfc69f412f139-nota",
+      "youtube_video_id": "yQfnaaQ7eyE",
+      "narracion": "El río Mapocho y la emergencia ambiental de Los Bronces llegaron a los titulares internacionales. Associated Press informó sobre los derrames que afectaron al estero San Francisco y al Mapocho. BBC News Mundo investigó la presencia de manganeso y otros metales, mientras The Wall Street Journal reportó la suspensión de diez días de la operación minera. La cobertura también puso atención en las consecuencias para el riego, el agua y la respuesta de las autoridades chilenas. Un informe de Naciones Unidas del 22 de diciembre confirmó que seis plantas de tratamiento dependientes del Mapocho seguían cerradas preventivamente y que diecinueve bocatomas de riego permanecían clausuradas. La dimensión total del daño sigue bajo investigación. Una crisis local que ahora se observa desde el mundo.",
+      "body": "La emergencia ambiental vinculada a la mina Los Bronces, de Anglo American, comenzó a captar atención fuera de Chile tras una serie de descargas de soluciones mineras hacia el estero San Francisco, afluente del río Mapocho.\n\nAssociated Press publicó una explicación sobre los derrames y sus posibles consecuencias para el agua, la agricultura y los ecosistemas. BBC News Mundo abordó la presencia de manganeso, cobre y otros metales, además de las dimensiones ambientales y políticas de la crisis. The Wall Street Journal informó sobre la suspensión por diez días de las operaciones normales de la mina.\n\nLa cobertura internacional coincide con antecedentes oficiales sobre la emergencia. En su informe de situación del 22 de diciembre, Naciones Unidas en Chile indicó que seis de ocho plantas de tratamiento dependientes del Mapocho permanecían cerradas de manera preventiva y que diecinueve bocatomas de riego habían sido clausuradas. El organismo precisó que el abastecimiento urbano se mantenía mediante fuentes alternativas y que la magnitud total de la contaminación y del daño ambiental seguía bajo investigación.\n\nEn el Congreso, autoridades de Salud y Medio Ambiente detallaron las medidas de monitoreo, las restricciones preventivas y las investigaciones en curso. La Agencia Chilena para la Inocuidad y Calidad Alimentaria, en una minuta técnica del 22 de diciembre, advirtió que el manganeso continuaba siendo un parámetro crítico en muestras de agua de riego, mientras aclaró que su evaluación no reemplaza los análisis pendientes de suelos y vegetales.\n\nAsí, la noticia dejó de ser únicamente un episodio local: la prensa extranjera sigue de cerca una emergencia cuyo impacto ambiental, agrícola y sanitario todavía debe establecerse con evidencia y monitoreo independiente.",
+      "article_url": "",
+      "source": "The Clinic — “Crisis por derrame tóxico en el río Mapocho”: así informó la prensa extranjera",
+      "source_url": "https://www.theclinic.cl/2026/12/23/crisis-por-derrame-toxico-en-el-rio-mapocho-asi-informo-la-prensa-extranjera-la-crisis-por-derrame-de-manganeso/",
+      "thumbnail": "https://img.youtube.com/vi/yQfnaaQ7eyE/maxresdefault.jpg"
     }
   ]
 }
