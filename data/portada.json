@@ -422,6 +422,52 @@
       "video_id": "cast-75691766758b4466a55cfc69f412f139-video",
       "release_tag": "cast-75691766758b4466a55cfc69f412f139",
       "thumbnail": "https://img.youtube.com/vi/yQfnaaQ7eyE/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-da302b6ac26f458c8c7b2ca9c6cdc779",
+      "title": "Brereton anota el gol que derriba al líder de la Championship",
+      "category": "Deportes",
+      "summary": "El delantero chileno marcó de cabeza en la victoria 1-0 de Sheffield United sobre Middlesbrough, durante la tradicional jornada del Boxing Day.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-26T18:55:44.947976+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#BenBrereton",
+        "#SheffieldUnited",
+        "#Championship",
+        "#Futbol"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-da302b6ac26f458c8c7b2ca9c6cdc779-nota",
+      "body": "Ben Brereton Díaz fue protagonista del triunfo de Sheffield United este sábado 26 de diciembre. En Bramall Lane, el seleccionado chileno convirtió el único tanto frente a Middlesbrough, equipo que llegó al encuentro como líder de la Championship, la segunda categoría del fútbol inglés.\n\nLa acción decisiva se produjo a los 18 minutos. Según Sky Sports y Emol, Jordan Ayew envió un centro desde la derecha que Brereton conectó de cabeza. El marcador permaneció sin cambios hasta el final del encuentro.\n\nADN y Emol informaron que el atacante alcanzó su quinta anotación de la temporada. Sheffield United enfrentará a Derby County el 29 de diciembre, de acuerdo con el calendario del club.\n\nEl detalle de la clasificación no se incluye porque los medios consultados presentan una discrepancia en el puntaje de Sheffield United.",
+      "guion": "Ben Brereton Díaz fue decisivo en Inglaterra. El delantero chileno marcó el único gol del partido y Sheffield United venció por uno a cero al líder Middlesbrough.\nLa jugada comenzó por la derecha. Jordan Ayew envió el centro y Brereton apareció para cabecear y abrir el marcador a los dieciocho minutos.\nEl resultado se mantuvo hasta el final, pese a que la visita buscó el empate. Con este tanto, el seleccionado chileno suma cinco goles en la temporada de la Championship.\nEl próximo desafío de Sheffield United será frente a Derby County, este veintinueve de diciembre.",
+      "narracion": "Ben Brereton Díaz fue decisivo en Inglaterra. El delantero chileno marcó el único gol del partido y Sheffield United venció por uno a cero al líder Middlesbrough. La jugada comenzó por la derecha. Jordan Ayew envió el centro y Brereton apareció para cabecear y abrir el marcador a los dieciocho minutos. El resultado se mantuvo hasta el final, pese a que la visita buscó el empate. Con este tanto, el seleccionado chileno suma cinco goles en la temporada de la Championship. El próximo desafío de Sheffield United será frente a Derby County, este veintinueve de diciembre.",
+      "narracion_release_tag": "cast-da302b6ac26f458c8c7b2ca9c6cdc779",
+      "source": "Sheffield United FC — alineación oficial",
+      "source_url": "https://www.sufc.co.uk/news/2026/december/26/blades-v-boro/",
+      "sources": [
+        {
+          "name": "Sheffield United FC — alineación oficial",
+          "url": "https://www.sufc.co.uk/news/2026/december/26/blades-v-boro/"
+        },
+        {
+          "name": "Sky Sports — crónica del partido",
+          "url": "https://www.skysports.com/football/news/13627217/sheff-utd-1-0-middlesbrough-ben-brereton-diaz-heads-blades-to-victory"
+        },
+        {
+          "name": "ADN Radio — resultado y próximo partido",
+          "url": "https://www.adnradio.cl/2026/12/26/brereton-brilla-en-inglaterra-anota-un-golazo-en-pleno-boxing-day-y-amarga-al-lider-de-la-championship/"
+        },
+        {
+          "name": "Emol — crónica y registro de goles",
+          "url": "https://www.emol.com/noticias/Deportes/2026/12/26/1221015/ben-brereton-gol-sheffield-united.html"
+        },
+        {
+          "name": "Sheffield United FC — calendario oficial",
+          "url": "https://www.sufc.co.uk/"
+        }
+      ]
     }
   ],
   "videos": [
@@ -662,6 +708,26 @@
       "source": "The Clinic — “Crisis por derrame tóxico en el río Mapocho”: así informó la prensa extranjera",
       "source_url": "https://www.theclinic.cl/2026/12/23/crisis-por-derrame-toxico-en-el-rio-mapocho-asi-informo-la-prensa-extranjera-la-crisis-por-derrame-de-manganeso/",
       "thumbnail": "https://img.youtube.com/vi/yQfnaaQ7eyE/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-da302b6ac26f458c8c7b2ca9c6cdc779",
+      "title": "Brereton anota el gol que derriba al líder de la Championship",
+      "category": "Deportes",
+      "summary": "El delantero chileno marcó de cabeza en la victoria 1-0 de Sheffield United sobre Middlesbrough, durante la tradicional jornada del Boxing Day.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-26T18:55:44.947976+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#BenBrereton",
+        "#SheffieldUnited",
+        "#Championship",
+        "#Futbol"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-da302b6ac26f458c8c7b2ca9c6cdc779-video",
+      "release_tag": "cast-da302b6ac26f458c8c7b2ca9c6cdc779",
+      "youtube_url": ""
     }
   ]
 }
