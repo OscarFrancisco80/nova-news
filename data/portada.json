@@ -516,6 +516,51 @@
       "video_id": "cast-2b8977a942014122bd4462f016927606-video",
       "release_tag": "cast-2b8977a942014122bd4462f016927606",
       "thumbnail": "https://img.youtube.com/vi/PW0s9oHv9wo/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-359dfe5b2c6847708db09e05c02e0318",
+      "title": "Ataque de Estados Unidos a Cuba eleva la tensión en el Caribe",
+      "category": "Mundo",
+      "summary": "Donald Trump anunció una operación militar contra Cuba y la justificó por una supuesta amenaza. Miguel Díaz-Canel rechazó esa versión y reportó daños y una persona herida.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-28T15:44:00.324757+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Cuba",
+        "#EstadosUnidos",
+        "#DonaldTrump",
+        "#DiazCanel",
+        "#Caribe",
+        "#Geopolitica",
+        "#AmericaLatina"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-359dfe5b2c6847708db09e05c02e0318-nota",
+      "body": "El presidente de Estados Unidos, **Donald Trump**, anunció el 28 de diciembre de 2026 una operación militar contra Cuba. Según BioBioChile y Associated Press, el mandatario estadounidense la justificó por una supuesta amenaza militar proveniente de la isla.\n\nEl presidente cubano, **Miguel Díaz-Canel**, rechazó esa justificación y reportó daños en infraestructura y una persona herida, según Reuters. El mandatario llamó a mantener la calma y señaló que su Gobierno busca evitar una escalada, sin renunciar a la defensa del país.\n\nLas versiones de Washington y La Habana difieren respecto de la supuesta amenaza que motivó la intervención. Las afirmaciones estadounidenses sobre esa capacidad ofensiva requieren corroboración independiente; Cuba niega que haya desarrollado armamento destinado a atacar territorio estadounidense.\n\nEl episodio ocurre en un escenario de deterioro de las relaciones bilaterales, marcado por décadas de sanciones económicas y recientes tensiones políticas. Associated Press describe la confrontación como la más directa entre ambos países en más de seis décadas.\n\nLa situación plantea interrogantes sobre las consecuencias para la población cubana, la respuesta de la comunidad internacional y las posibilidades de una salida diplomática. La evolución de la crisis permanece abierta.",
+      "guion": "Estados Unidos anunció un ataque militar contra Cuba. La operación abre un nuevo capítulo de tensión en el Caribe.\nEl presidente Donald Trump defendió la medida y afirmó que buscaba neutralizar una supuesta amenaza militar de la isla.\nEl mandatario cubano, Miguel Díaz-Canel, rechazó esa justificación y reportó daños en infraestructura y una persona herida.\nWashington sostiene que existía una amenaza. La Habana lo niega. Esas acusaciones aún requieren verificación independiente.\nLas relaciones entre ambos países arrastran décadas de sanciones y confrontación política. Ahora, Cuba dice que busca evitar una escalada.\nLa atención internacional se concentra en la respuesta diplomática, la protección de la población y el riesgo de nuevas hostilidades.",
+      "narracion": "Estados Unidos anunció un ataque militar contra Cuba. La operación abre un nuevo capítulo de tensión en el Caribe. El presidente Donald Trump defendió la medida y afirmó que buscaba neutralizar una supuesta amenaza militar de la isla. El mandatario cubano, Miguel Díaz-Canel, rechazó esa justificación y reportó daños en infraestructura y una persona herida. Washington sostiene que existía una amenaza. La Habana lo niega. Esas acusaciones aún requieren verificación independiente. Las relaciones entre ambos países arrastran décadas de sanciones y confrontación política. Ahora, Cuba dice que busca evitar una escalada. La atención internacional se concentra en la respuesta diplomática, la protección de la población y el riesgo de nuevas hostilidades.",
+      "narracion_release_tag": "cast-359dfe5b2c6847708db09e05c02e0318",
+      "source": "BioBioChile",
+      "source_url": "https://www.biobiochile.cl/noticias/internacional/eeuu/2026/12/28/eeuu-ha-lanzado-un-ataque-contra-cuba.shtml",
+      "sources": [
+        {
+          "name": "BioBioChile",
+          "url": "https://www.biobiochile.cl/noticias/internacional/eeuu/2026/12/28/eeuu-ha-lanzado-un-ataque-contra-cuba.shtml"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/"
+        },
+        {
+          "name": "Associated Press (Local 10)",
+          "url": "https://www.local10.com/espanol/2026/12/28/trump-dice-que-eeuu-lanzo-ataques-contra-el-programa-de-drones-y-misiles-de-cuba/"
+        },
+        {
+          "name": "BioBioChile — respuesta cubana",
+          "url": "https://www.biobiochile.cl/noticias/internacional/america-latina/2026/12/28/cuba-califica-de-injustificado-el-ataque-de-eeuu-y-advierte-que-pueden-responder-con-fuerza.shtml"
+        }
+      ]
     }
   ],
   "videos": [
@@ -812,6 +857,29 @@
       "source": "Reuters",
       "source_url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/",
       "thumbnail": "https://img.youtube.com/vi/PW0s9oHv9wo/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-359dfe5b2c6847708db09e05c02e0318",
+      "title": "Ataque de Estados Unidos a Cuba eleva la tensión en el Caribe",
+      "category": "Mundo",
+      "summary": "Donald Trump anunció una operación militar contra Cuba y la justificó por una supuesta amenaza. Miguel Díaz-Canel rechazó esa versión y reportó daños y una persona herida.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-28T15:44:00.324757+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Cuba",
+        "#EstadosUnidos",
+        "#DonaldTrump",
+        "#DiazCanel",
+        "#Caribe",
+        "#Geopolitica",
+        "#AmericaLatina"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-359dfe5b2c6847708db09e05c02e0318-video",
+      "release_tag": "cast-359dfe5b2c6847708db09e05c02e0318",
+      "youtube_url": ""
     }
   ]
 }
