@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T18:57:40.043503+00:00",
+  "actualizado": "2026-12-28T15:12:17.554858+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -480,8 +480,8 @@
       "category": "Mundo",
       "summary": "El presidente cubano rechazó la justificación de Washington y afirmó que su gobierno buscará evitar una escalada, aunque se reserva el derecho a defenderse.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-28T15:10:04.158177+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-28T15:11:55.825970+00:00",
       "hashtags": [
         "#NovaNews",
         "#Cuba",
@@ -489,7 +489,7 @@
         "#LaHabana",
         "#Internacional"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-2b8977a942014122bd4462f016927606-nota",
       "body": "El presidente de Cuba, **Miguel Díaz-Canel**, condenó este **28 de diciembre** una acción militar de Estados Unidos en La Habana. En declaraciones difundidas en su cuenta de X y recogidas por Reuters, BBC News Mundo y La Tercera, informó que una persona resultó herida y que hubo daños en infraestructura.\n\nEl mandatario calificó la operación de *«totalmente injustificada»*, mientras que el presidente estadounidense, **Donald Trump**, la defendió invocando razones de seguridad. La administración cubana negó que su país disponga de capacidades ofensivas destinadas a atacar territorio estadounidense, según Reuters.\n\nDíaz-Canel afirmó que su gobierno intentará evitar una escalada militar, llamó a la población a mantener la calma y reivindicó el derecho de Cuba a defenderse. El episodio ocurre en un contexto de tensión acumulada entre ambos gobiernos y de sanciones económicas estadounidenses contra la isla.\n\nEl alcance definitivo de los daños y las consecuencias diplomáticas permanecen por esclarecerse. Las cifras informadas corresponden a la versión del mandatario cubano y no pudieron corroborarse de manera independiente con las fuentes consultadas.",
       "guion": "Cuba y Estados Unidos enfrentan una nueva escalada de tensión. Miguel Díaz-Canel condenó una acción militar estadounidense en La Habana y la calificó de limitada e injustificada.\nSegún el mandatario cubano, una persona resultó herida y hubo daños en infraestructura. Donald Trump defendió la operación argumentando razones de seguridad.\nLa Habana rechaza esa justificación y afirma que no busca atacar territorio estadounidense. Díaz-Canel llamó a mantener la calma, pero sostuvo que Cuba se reserva el derecho a defenderse.\nEl alcance de los daños y las consecuencias diplomáticas de esta crisis siguen por esclarecerse.",
@@ -510,7 +510,12 @@
           "name": "La Tercera",
           "url": "https://www.latercera.com/mundo/noticia/presidente-de-cuba-dice-que-el-ataque-estadounidense-fue-totalmente-injustificado/"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=PW0s9oHv9wo",
+      "youtube_video_id": "PW0s9oHv9wo",
+      "video_id": "cast-2b8977a942014122bd4462f016927606-video",
+      "release_tag": "cast-2b8977a942014122bd4462f016927606",
+      "thumbnail": "https://img.youtube.com/vi/PW0s9oHv9wo/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -786,8 +791,8 @@
       "category": "Mundo",
       "summary": "El presidente cubano rechazó la justificación de Washington y afirmó que su gobierno buscará evitar una escalada, aunque se reserva el derecho a defenderse.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-28T15:10:04.158177+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-28T15:11:55.825970+00:00",
       "hashtags": [
         "#NovaNews",
         "#Cuba",
@@ -795,10 +800,18 @@
         "#LaHabana",
         "#Internacional"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-2b8977a942014122bd4462f016927606-video",
       "release_tag": "cast-2b8977a942014122bd4462f016927606",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=PW0s9oHv9wo",
+      "nota_id": "cast-2b8977a942014122bd4462f016927606-nota",
+      "youtube_video_id": "PW0s9oHv9wo",
+      "narracion": "Cuba y Estados Unidos enfrentan una nueva escalada de tensión. Miguel Díaz-Canel condenó una acción militar estadounidense en La Habana y la calificó de limitada e injustificada. Según el mandatario cubano, una persona resultó herida y hubo daños en infraestructura. Donald Trump defendió la operación argumentando razones de seguridad. La Habana rechaza esa justificación y afirma que no busca atacar territorio estadounidense. Díaz-Canel llamó a mantener la calma, pero sostuvo que Cuba se reserva el derecho a defenderse. El alcance de los daños y las consecuencias diplomáticas de esta crisis siguen por esclarecerse.",
+      "body": "El presidente de Cuba, **Miguel Díaz-Canel**, condenó este **28 de diciembre** una acción militar de Estados Unidos en La Habana. En declaraciones difundidas en su cuenta de X y recogidas por Reuters, BBC News Mundo y La Tercera, informó que una persona resultó herida y que hubo daños en infraestructura.\n\nEl mandatario calificó la operación de *«totalmente injustificada»*, mientras que el presidente estadounidense, **Donald Trump**, la defendió invocando razones de seguridad. La administración cubana negó que su país disponga de capacidades ofensivas destinadas a atacar territorio estadounidense, según Reuters.\n\nDíaz-Canel afirmó que su gobierno intentará evitar una escalada militar, llamó a la población a mantener la calma y reivindicó el derecho de Cuba a defenderse. El episodio ocurre en un contexto de tensión acumulada entre ambos gobiernos y de sanciones económicas estadounidenses contra la isla.\n\nEl alcance definitivo de los daños y las consecuencias diplomáticas permanecen por esclarecerse. Las cifras informadas corresponden a la versión del mandatario cubano y no pudieron corroborarse de manera independiente con las fuentes consultadas.",
+      "article_url": "",
+      "source": "Reuters",
+      "source_url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/",
+      "thumbnail": "https://img.youtube.com/vi/PW0s9oHv9wo/maxresdefault.jpg"
     }
   ]
 }
