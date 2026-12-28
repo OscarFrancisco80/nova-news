@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T19:23:03.381513-03:00",
+  "actualizado": "2026-12-27T23:52:59.830459-03:00",
   "fuente": "YouTube Analytics API v2",
   "metodo": "Desglose por video y canal autenticado",
   "canal": "NovaNewsCL",
@@ -8,7 +8,7 @@
   "inicio": "2026-12-20",
   "fin": "2026-12-26",
   "videos_consultados": 14,
-  "visualizaciones": 1485,
+  "visualizaciones": 1486,
   "detalle": [
     {
       "video_id": "EwLgDYUScR8",
@@ -20,7 +20,7 @@
     },
     {
       "video_id": "yQfnaaQ7eyE",
-      "visualizaciones": 152
+      "visualizaciones": 153
     },
     {
       "video_id": "LSDyQUdhEqs",
