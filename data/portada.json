@@ -473,6 +473,44 @@
       "video_id": "cast-da302b6ac26f458c8c7b2ca9c6cdc779-video",
       "release_tag": "cast-da302b6ac26f458c8c7b2ca9c6cdc779",
       "thumbnail": "https://img.youtube.com/vi/WkDLECVdtG4/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-2b8977a942014122bd4462f016927606",
+      "title": "Díaz-Canel condena ataque de EE.UU. en La Habana y reporta un herido",
+      "category": "Mundo",
+      "summary": "El presidente cubano rechazó la justificación de Washington y afirmó que su gobierno buscará evitar una escalada, aunque se reserva el derecho a defenderse.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-28T15:10:04.158177+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Cuba",
+        "#EstadosUnidos",
+        "#LaHabana",
+        "#Internacional"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-2b8977a942014122bd4462f016927606-nota",
+      "body": "El presidente de Cuba, **Miguel Díaz-Canel**, condenó este **28 de diciembre** una acción militar de Estados Unidos en La Habana. En declaraciones difundidas en su cuenta de X y recogidas por Reuters, BBC News Mundo y La Tercera, informó que una persona resultó herida y que hubo daños en infraestructura.\n\nEl mandatario calificó la operación de *«totalmente injustificada»*, mientras que el presidente estadounidense, **Donald Trump**, la defendió invocando razones de seguridad. La administración cubana negó que su país disponga de capacidades ofensivas destinadas a atacar territorio estadounidense, según Reuters.\n\nDíaz-Canel afirmó que su gobierno intentará evitar una escalada militar, llamó a la población a mantener la calma y reivindicó el derecho de Cuba a defenderse. El episodio ocurre en un contexto de tensión acumulada entre ambos gobiernos y de sanciones económicas estadounidenses contra la isla.\n\nEl alcance definitivo de los daños y las consecuencias diplomáticas permanecen por esclarecerse. Las cifras informadas corresponden a la versión del mandatario cubano y no pudieron corroborarse de manera independiente con las fuentes consultadas.",
+      "guion": "Cuba y Estados Unidos enfrentan una nueva escalada de tensión. Miguel Díaz-Canel condenó una acción militar estadounidense en La Habana y la calificó de limitada e injustificada.\nSegún el mandatario cubano, una persona resultó herida y hubo daños en infraestructura. Donald Trump defendió la operación argumentando razones de seguridad.\nLa Habana rechaza esa justificación y afirma que no busca atacar territorio estadounidense. Díaz-Canel llamó a mantener la calma, pero sostuvo que Cuba se reserva el derecho a defenderse.\nEl alcance de los daños y las consecuencias diplomáticas de esta crisis siguen por esclarecerse.",
+      "narracion": "Cuba y Estados Unidos enfrentan una nueva escalada de tensión. Miguel Díaz-Canel condenó una acción militar estadounidense en La Habana y la calificó de limitada e injustificada. Según el mandatario cubano, una persona resultó herida y hubo daños en infraestructura. Donald Trump defendió la operación argumentando razones de seguridad. La Habana rechaza esa justificación y afirma que no busca atacar territorio estadounidense. Díaz-Canel llamó a mantener la calma, pero sostuvo que Cuba se reserva el derecho a defenderse. El alcance de los daños y las consecuencias diplomáticas de esta crisis siguen por esclarecerse.",
+      "narracion_release_tag": "cast-2b8977a942014122bd4462f016927606",
+      "source": "Reuters",
+      "source_url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/cubas-diaz-canel-rejects-us-justification-strike-says-military-ready-respond-2026-12-28/"
+        },
+        {
+          "name": "BBC News Mundo (republicado por Teletica)",
+          "url": "https://www.teletica.com/bbc-news-mundo/diaz-canel-dice-que-ataque-de-ee-uu-a-cuba-fue-golpe-limitado-que-dejo-un-herido_423835"
+        },
+        {
+          "name": "La Tercera",
+          "url": "https://www.latercera.com/mundo/noticia/presidente-de-cuba-dice-que-el-ataque-estadounidense-fue-totalmente-injustificado/"
+        }
+      ]
     }
   ],
   "videos": [
@@ -741,6 +779,26 @@
       "source": "Sheffield United FC — alineación oficial",
       "source_url": "https://www.sufc.co.uk/news/2026/december/26/blades-v-boro/",
       "thumbnail": "https://img.youtube.com/vi/WkDLECVdtG4/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-2b8977a942014122bd4462f016927606",
+      "title": "Díaz-Canel condena ataque de EE.UU. en La Habana y reporta un herido",
+      "category": "Mundo",
+      "summary": "El presidente cubano rechazó la justificación de Washington y afirmó que su gobierno buscará evitar una escalada, aunque se reserva el derecho a defenderse.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-28T15:10:04.158177+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Cuba",
+        "#EstadosUnidos",
+        "#LaHabana",
+        "#Internacional"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-2b8977a942014122bd4462f016927606-video",
+      "release_tag": "cast-2b8977a942014122bd4462f016927606",
+      "youtube_url": ""
     }
   ]
 }
