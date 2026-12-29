@@ -566,6 +566,50 @@
       "video_id": "cast-359dfe5b2c6847708db09e05c02e0318-video",
       "release_tag": "cast-359dfe5b2c6847708db09e05c02e0318",
       "thumbnail": "https://img.youtube.com/vi/ii28lokAh-Y/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-68919c5074a24c3eb9a3ce8499aa3a3b",
+      "title": "Muere Henry Purcell, pionero del esquí y el turismo de montaña en Chile",
+      "category": "Cultura y sociedad",
+      "summary": "El empresario falleció a los 92 años. Desde 1961 lideró la renovación de Portillo, centro invernal que cinco años después acogió un Mundial de Esquí Alpino.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-29T18:24:25.600821+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#HenryPurcell",
+        "#Portillo",
+        "#Esquí",
+        "#Turismo",
+        "#Chile",
+        "#CordilleraDeLosAndes"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-68919c5074a24c3eb9a3ce8499aa3a3b-nota",
+      "body": "El empresario estadounidense **Henry Purcell** falleció a los 92 años, según informaron La Tercera y Austerra Society este martes 29 de diciembre. Este último medio atribuyó la noticia a una comunicación de su hijo Miguel.\n\nPurcell llegó a Chile en **1961**, a los 26 años, para asumir la dirección del hotel de Portillo, que había pertenecido al Estado. De acuerdo con la historia institucional del centro invernal, encabezó la recuperación del recinto y la renovación de sus pistas, un trabajo que ayudó a situarlo entre los destinos de nieve conocidos internacionalmente.\n\nUn momento decisivo fue el **Mundial de Esquí Alpino de 1966**, realizado en Portillo. La competencia dio visibilidad internacional a la cordillera chilena como escenario deportivo, según Austerra Society.\n\nEn 2002 traspasó la gerencia a su hijo Miguel Purcell. En septiembre de 2025, la Federación de Empresas de Turismo le concedió su reconocimiento inaugural «Forjador del Turismo Chileno», según Ski Portillo. Su trayectoria forma parte de la historia del turismo de montaña en el país.",
+      "guion": "A los noventa y dos años falleció Henry Purcell, uno de los pioneros del turismo de nieve en Chile.\nLlegó desde Estados Unidos en mil novecientos sesenta y uno, con veintiséis años, para dirigir el hotel de Portillo.\nImpulsó la renovación de sus instalaciones y pistas. Cinco años después, Portillo albergó el Mundial de Esquí Alpino, un hito para el deporte sudamericano.\nEn dos mil dos, entregó la gerencia a su hijo Miguel. En dos mil veinticinco, Fedetur reconoció su trayectoria como forjador del turismo chileno.",
+      "narracion": "A los noventa y dos años falleció Henry Purcell, uno de los pioneros del turismo de nieve en Chile. Llegó desde Estados Unidos en mil novecientos sesenta y uno, con veintiséis años, para dirigir el hotel de Portillo. Impulsó la renovación de sus instalaciones y pistas. Cinco años después, Portillo albergó el Mundial de Esquí Alpino, un hito para el deporte sudamericano. En dos mil dos, entregó la gerencia a su hijo Miguel. En dos mil veinticinco, Fedetur reconoció su trayectoria como forjador del turismo chileno.",
+      "narracion_release_tag": "cast-68919c5074a24c3eb9a3ce8499aa3a3b",
+      "source": "La Tercera · Pulso",
+      "source_url": "https://copesa-la-tercera-prod.web.arc-cdn.net/pulso/noticia/a-la-edad-de-92-anos-muere-empresario-henry-purcell-fundador-del-hotel-portillo-y-pionero-del-negocio-del-sky/",
+      "sources": [
+        {
+          "name": "La Tercera · Pulso",
+          "url": "https://copesa-la-tercera-prod.web.arc-cdn.net/pulso/noticia/a-la-edad-de-92-anos-muere-empresario-henry-purcell-fundador-del-hotel-portillo-y-pionero-del-negocio-del-sky/"
+        },
+        {
+          "name": "Austerra Society",
+          "url": "https://austerra.org/articulos/muere-henry-purcell-92-anos/"
+        },
+        {
+          "name": "Ski Portillo · reconocimiento Fedetur 2025",
+          "url": "https://skiportillo.com/premios-fedetur-2025/"
+        },
+        {
+          "name": "Ski Portillo · Historia",
+          "url": "https://skiportillo.com/explora/sobre-nosotros/"
+        }
+      ]
     }
   ],
   "videos": [
@@ -893,6 +937,28 @@
       "source": "BioBioChile",
       "source_url": "https://www.biobiochile.cl/noticias/internacional/eeuu/2026/12/28/eeuu-ha-lanzado-un-ataque-contra-cuba.shtml",
       "thumbnail": "https://img.youtube.com/vi/ii28lokAh-Y/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-68919c5074a24c3eb9a3ce8499aa3a3b",
+      "title": "Muere Henry Purcell, pionero del esquí y el turismo de montaña en Chile",
+      "category": "Cultura y sociedad",
+      "summary": "El empresario falleció a los 92 años. Desde 1961 lideró la renovación de Portillo, centro invernal que cinco años después acogió un Mundial de Esquí Alpino.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-29T18:24:25.600821+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#HenryPurcell",
+        "#Portillo",
+        "#Esquí",
+        "#Turismo",
+        "#Chile",
+        "#CordilleraDeLosAndes"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-68919c5074a24c3eb9a3ce8499aa3a3b-video",
+      "release_tag": "cast-68919c5074a24c3eb9a3ce8499aa3a3b",
+      "youtube_url": ""
     }
   ]
 }
