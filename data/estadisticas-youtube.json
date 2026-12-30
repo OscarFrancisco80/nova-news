@@ -1,98 +1,108 @@
 {
-  "actualizado": "2026-12-30T02:45:34+00:00",
+  "actualizado": "2026-12-30T10:54:10+00:00",
   "fuente": "YouTube Data API v3 · videos.list",
-  "videos_catalogo": 18,
-  "videos_consultados": 18,
+  "videos_catalogo": 20,
+  "videos_consultados": 20,
   "videos": {
     "fqMMb91n8QA": {
       "viewCount": 25,
       "titulo": "Armada emite aviso de marejadas anormales desde Arica hasta el Golfo de Arauco",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "IpIpYeD1o-I": {
       "viewCount": 621,
       "titulo": "Delcy Rodríguez anuncia indulto a más de 1.000 personas en Venezuela",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "LSDyQUdhEqs": {
       "viewCount": 1223,
       "titulo": "Marcelo Díaz publica video contra Colo Colo",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "0PpFNkOURU8": {
       "viewCount": 430,
       "titulo": "Oficialismo prepara cónclave en Cerro Castillo",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "LiE3KXmua1o": {
       "viewCount": 21,
       "titulo": "El Grinch llegó al Senado: Diputados critican a Vlado Mirosevic",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "yRYw4aaUknI": {
       "viewCount": 151,
       "titulo": "Kast reaviva presión por cambio de gabinete",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "LYrjJOzHzJk": {
       "viewCount": 30,
       "titulo": "Mirosevic convoca sesión para el 24 de diciembre por reforma migratoria",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "siZF1Dc_qIA": {
       "viewCount": 614,
       "titulo": "Presidente Kast apoya futuro Metro de Antofagasta",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "7sY4vD-5XUQ": {
       "viewCount": 561,
       "titulo": "La renuncia de Tomás Rau: diferencias con Quiroz",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "NCL20dpFUyE": {
       "viewCount": 97,
       "titulo": "Mirosevic ironiza con republicanos por sesión del 24",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "NwNHTW0JIJk": {
       "viewCount": 81,
       "titulo": "El plan Schalper: propuesta laboral del gobierno",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "EwLgDYUScR8": {
-      "viewCount": 676,
+      "viewCount": 677,
       "titulo": "Los Bronces: qué falló en el sistema de aguas y por qué persiste la emergencia",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "nUEoZ8ryQmQ": {
       "viewCount": 642,
       "titulo": "SMA paraliza Los Bronces por 10 días y Gobierno declara alerta sanitaria en la RM",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "yQfnaaQ7eyE": {
-      "viewCount": 171,
+      "viewCount": 174,
       "titulo": "Crisis del Mapocho: así informó la prensa internacional sobre los derrames de Los Bronces",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "WkDLECVdtG4": {
-      "viewCount": 49,
+      "viewCount": 59,
       "titulo": "Brereton anota el gol que derriba al líder de la Championship",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "ii28lokAh-Y": {
-      "viewCount": 1198,
+      "viewCount": 1201,
       "titulo": "Ataque de Estados Unidos a Cuba eleva la tensión en el Caribe",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "PW0s9oHv9wo": {
-      "viewCount": 1459,
+      "viewCount": 1463,
       "titulo": "Díaz-Canel condena ataque de EE.UU. en La Habana y reporta un herido",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
     },
     "vrh8DhIP3rQ": {
-      "viewCount": 34,
+      "viewCount": 43,
       "titulo": "Muere Henry Purcell, pionero del esquí y el turismo de montaña en Chile",
-      "actualizado": "2026-12-30T02:45:34+00:00"
+      "actualizado": "2026-12-30T10:54:10+00:00"
+    },
+    "OQRtRPEGPH4": {
+      "viewCount": 88,
+      "titulo": "SpaceX solicita permiso para conectar la Luna con 605 satélites",
+      "actualizado": "2026-12-30T10:54:10+00:00"
+    },
+    "aciQkNxO5Fg": {
+      "viewCount": 36,
+      "titulo": "Año Nuevo 2027 en la Torre Entel: horarios del espectáculo y regreso en Metro",
+      "actualizado": "2026-12-30T10:54:10+00:00"
     }
   }
 }
