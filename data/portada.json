@@ -615,6 +615,45 @@
       "video_id": "cast-68919c5074a24c3eb9a3ce8499aa3a3b-video",
       "release_tag": "cast-68919c5074a24c3eb9a3ce8499aa3a3b",
       "thumbnail": "https://img.youtube.com/vi/vrh8DhIP3rQ/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-b4d729cabf2b4aac81ac87f116c23cfa",
+      "title": "Año Nuevo 2027 en la Torre Entel: horarios del espectáculo y regreso en Metro",
+      "category": "Actualidad",
+      "summary": "La fiesta gratuita del 31 de diciembre en Santiago combinará drones, música y pirotecnia. Metro extenderá su servicio en estaciones seleccionadas de las líneas 1 y 3.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-30T03:47:07.743698+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#AñoNuevo2027",
+        "#TorreEntel",
+        "#Santiago",
+        "#MetroDeSantiago",
+        "#Chile"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-b4d729cabf2b4aac81ac87f116c23cfa-nota",
+      "body": "La celebración de Año Nuevo en la Torre Entel tendrá lugar este **jueves 31 de diciembre** en el centro de Santiago. Según la organización, el espectáculo contempla mil drones luminosos y pirotecnia de menor impacto sonoro. La entrada será gratuita.\n\nLa programación anunciada por Entel incluye un primer espectáculo de drones a las **22:00**, una segunda presentación a las 23:53 y el show principal a medianoche. También actuarán Ráfaga, Zúmbale Primo, Amigo de Artistas y el DJ Pablito Pesadilla.\n\nPara facilitar el regreso de los asistentes, Metro de Santiago extenderá el servicio en parte de las líneas 1 y 3 hasta la **01:00 del 1 de enero**, según informó BioBioChile. Durante la operación especial se habilitarán cinco estaciones para ingreso: Los Héroes, Universidad de Chile, Santa Lucía y Universidad Católica en Línea 1, y Parque Almagro en Línea 3. Habrá 17 estaciones de salida.\n\nEl centro de Santiago tendrá cierres viales durante la jornada. La organización informó restricciones en sectores de la Alameda y calles cercanas; BioBioChile detalló que algunas medidas comenzarán durante la mañana. Quienes asistan deberán consultar los desvíos y accesos vigentes antes de trasladarse.",
+      "guion": "Santiago recibirá el dos mil veintisiete con mil drones, música en vivo y pirotecnia en la Torre Entel.\nEste jueves treinta y uno de diciembre, el primer espectáculo de drones comenzará a las diez de la noche.\nA las once cincuenta y tres será la cuenta regresiva, y a medianoche, el espectáculo principal. La entrada es gratuita.\nPara volver a casa, Metro extenderá parte de las líneas uno y tres hasta la una de la madrugada.\nHabrá cortes de tránsito en el centro. Revisa las estaciones habilitadas antes de salir.",
+      "narracion": "Santiago recibirá el dos mil veintisiete con mil drones, música en vivo y pirotecnia en la Torre Entel. Este jueves treinta y uno de diciembre, el primer espectáculo de drones comenzará a las diez de la noche. A las once cincuenta y tres será la cuenta regresiva, y a medianoche, el espectáculo principal. La entrada es gratuita. Para volver a casa, Metro extenderá parte de las líneas uno y tres hasta la una de la madrugada. Habrá cortes de tránsito en el centro. Revisa las estaciones habilitadas antes de salir.",
+      "narracion_release_tag": "cast-b4d729cabf2b4aac81ac87f116c23cfa",
+      "source": "Entel — Programación, desvíos y medidas",
+      "source_url": "https://informacioncorporativa.entel.cl/comunicados-de-prensa/conoce-la-programacion-desvios-y-medidas-de-seguridad-para-la-celebracion-en-la-torre-entel",
+      "sources": [
+        {
+          "name": "Entel — Programación, desvíos y medidas",
+          "url": "https://informacioncorporativa.entel.cl/comunicados-de-prensa/conoce-la-programacion-desvios-y-medidas-de-seguridad-para-la-celebracion-en-la-torre-entel"
+        },
+        {
+          "name": "Entel — Año Nuevo Torre Entel 2027",
+          "url": "https://informacioncorporativa.entel.cl/celebracion-torre-entel"
+        },
+        {
+          "name": "BioBioChile — Cortes y desvíos de tránsito",
+          "url": "https://www.biobiochile.cl/noticias/servicios/toma-nota/2026/12/29/por-show-de-ano-nuevo-en-la-torre-entel-revisa-los-cortes-y-desvios-de-transito-para-el-jueves-31.shtml"
+        }
+      ]
     }
   ],
   "videos": [
@@ -972,6 +1011,27 @@
       "source": "La Tercera · Pulso",
       "source_url": "https://copesa-la-tercera-prod.web.arc-cdn.net/pulso/noticia/a-la-edad-de-92-anos-muere-empresario-henry-purcell-fundador-del-hotel-portillo-y-pionero-del-negocio-del-sky/",
       "thumbnail": "https://img.youtube.com/vi/vrh8DhIP3rQ/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-b4d729cabf2b4aac81ac87f116c23cfa",
+      "title": "Año Nuevo 2027 en la Torre Entel: horarios del espectáculo y regreso en Metro",
+      "category": "Actualidad",
+      "summary": "La fiesta gratuita del 31 de diciembre en Santiago combinará drones, música y pirotecnia. Metro extenderá su servicio en estaciones seleccionadas de las líneas 1 y 3.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-30T03:47:07.743698+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#AñoNuevo2027",
+        "#TorreEntel",
+        "#Santiago",
+        "#MetroDeSantiago",
+        "#Chile"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-b4d729cabf2b4aac81ac87f116c23cfa-video",
+      "release_tag": "cast-b4d729cabf2b4aac81ac87f116c23cfa",
+      "youtube_url": ""
     }
   ]
 }
