@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T04:37:49.611342+00:00",
+  "actualizado": "2026-12-30T17:30:09.630025+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -706,8 +706,8 @@
       "category": "Medioambiente y clima",
       "summary": "La minera destinará recursos a las personas y actividades productivas afectadas por las descargas de Los Bronces. El Gobierno considera la medida un primer paso, mientras se evalúa la magnitud de los daños.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-30T17:28:19.987353+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-30T17:29:48.846399+00:00",
       "hashtags": [
         "#NovaNews",
         "#RíoMapocho",
@@ -717,7 +717,7 @@
         "#Minería",
         "#Chile"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-d26f1f4b26b948529662da788eda31bd-nota",
       "body": "**Anglo American** anunció este miércoles **30 de diciembre** un fondo de **US$100 millones** para atender las necesidades urgentes de quienes sufrieron perjuicios directos por las descargas de la mina de cobre Los Bronces a la cuenca del río Mapocho, en la Región Metropolitana.\n\nLa compañía informó que los recursos estarán destinados a particulares, agricultores y empresas afectados por la emergencia. El financiamiento también contribuirá a reunir especialistas ambientales independientes de Chile y del extranjero, encargados de dimensionar los efectos sobre el río y las comunidades y elaborar un plan de recuperación.\n\nEl anuncio se produce tras las gestiones del Gobierno con la minera. Según informó Cooperativa, el ministro de Minería, **Daniel Mas**, sostuvo que la compensación de los perjuicios es un deber y calificó la medida como *«el comienzo de lo mínimo»*.\n\nEl 28 de diciembre, la compañía había informado que mantendría suspendidas las operaciones mineras mientras se implementaran las medidas correctivas requeridas por las autoridades para estabilizar el sistema de gestión de aguas de Los Bronces. El nuevo fondo constituye una etapa inicial de apoyo económico, no una estimación definitiva del costo de los daños.\n\nPor ahora, Anglo American y las autoridades trabajan en la definición del mecanismo para entregar la ayuda. La empresa precisó que el aporte no supone admitir responsabilidad legal y que eventuales recursos adicionales dependerán de los resultados de las evaluaciones. El alcance de la recuperación ambiental y las condiciones concretas de acceso al fondo siguen pendientes de definición.",
       "guion": "Anglo American anunció un fondo de cien millones de dólares tras la contaminación del río Mapocho por descargas de la mina Los Bronces.\nLa ayuda busca llegar a agricultores, empresas y particulares afectados directamente por la emergencia.\nTambién financiará la participación de expertos independientes para evaluar los daños y diseñar un plan de recuperación ambiental.\nEl Gobierno chileno señaló que este es solo un primer paso, tras exigir soluciones a la minera.\nAún falta definir cómo se distribuirán los recursos. La empresa aclaró que el fondo no implica reconocer responsabilidad legal.",
@@ -746,7 +746,12 @@
           "name": "Anglo American Chile — actualización del 28 de diciembre",
           "url": "https://chile.angloamerican.com/es-es/medios/noticias/pr-2026/2026-12-28"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=48aTzNDXOGY",
+      "youtube_video_id": "48aTzNDXOGY",
+      "video_id": "cast-d26f1f4b26b948529662da788eda31bd-video",
+      "release_tag": "cast-d26f1f4b26b948529662da788eda31bd",
+      "thumbnail": "https://img.youtube.com/vi/48aTzNDXOGY/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -1169,8 +1174,8 @@
       "category": "Medioambiente y clima",
       "summary": "La minera destinará recursos a las personas y actividades productivas afectadas por las descargas de Los Bronces. El Gobierno considera la medida un primer paso, mientras se evalúa la magnitud de los daños.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-30T17:28:19.987353+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-30T17:29:48.846399+00:00",
       "hashtags": [
         "#NovaNews",
         "#RíoMapocho",
@@ -1180,10 +1185,18 @@
         "#Minería",
         "#Chile"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-d26f1f4b26b948529662da788eda31bd-video",
       "release_tag": "cast-d26f1f4b26b948529662da788eda31bd",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=48aTzNDXOGY",
+      "nota_id": "cast-d26f1f4b26b948529662da788eda31bd-nota",
+      "youtube_video_id": "48aTzNDXOGY",
+      "narracion": "Anglo American anunció un fondo de cien millones de dólares tras la contaminación del río Mapocho por descargas de la mina Los Bronces. La ayuda busca llegar a agricultores, empresas y particulares afectados directamente por la emergencia. También financiará la participación de expertos independientes para evaluar los daños y diseñar un plan de recuperación ambiental. El Gobierno chileno señaló que este es solo un primer paso, tras exigir soluciones a la minera. Aún falta definir cómo se distribuirán los recursos. La empresa aclaró que el fondo no implica reconocer responsabilidad legal.",
+      "body": "**Anglo American** anunció este miércoles **30 de diciembre** un fondo de **US$100 millones** para atender las necesidades urgentes de quienes sufrieron perjuicios directos por las descargas de la mina de cobre Los Bronces a la cuenca del río Mapocho, en la Región Metropolitana.\n\nLa compañía informó que los recursos estarán destinados a particulares, agricultores y empresas afectados por la emergencia. El financiamiento también contribuirá a reunir especialistas ambientales independientes de Chile y del extranjero, encargados de dimensionar los efectos sobre el río y las comunidades y elaborar un plan de recuperación.\n\nEl anuncio se produce tras las gestiones del Gobierno con la minera. Según informó Cooperativa, el ministro de Minería, **Daniel Mas**, sostuvo que la compensación de los perjuicios es un deber y calificó la medida como *«el comienzo de lo mínimo»*.\n\nEl 28 de diciembre, la compañía había informado que mantendría suspendidas las operaciones mineras mientras se implementaran las medidas correctivas requeridas por las autoridades para estabilizar el sistema de gestión de aguas de Los Bronces. El nuevo fondo constituye una etapa inicial de apoyo económico, no una estimación definitiva del costo de los daños.\n\nPor ahora, Anglo American y las autoridades trabajan en la definición del mecanismo para entregar la ayuda. La empresa precisó que el aporte no supone admitir responsabilidad legal y que eventuales recursos adicionales dependerán de los resultados de las evaluaciones. El alcance de la recuperación ambiental y las condiciones concretas de acceso al fondo siguen pendientes de definición.",
+      "article_url": "",
+      "source": "La Nación",
+      "source_url": "https://www.lanacion.cl/anglo-american-anuncia-fondo-de-ayuda-de-us100-millones-para-afectados-por-la-crisis-ambiental/",
+      "thumbnail": "https://img.youtube.com/vi/48aTzNDXOGY/maxresdefault.jpg"
     }
   ]
 }
