@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T03:48:48.145446+00:00",
+  "actualizado": "2026-12-30T04:37:49.611342+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -666,8 +666,8 @@
       "category": "Tecnología y ciencia",
       "summary": "Lunarlink busca proporcionar conectividad en la superficie lunar y durante los viajes entre la Tierra y la Luna. El proyecto está sujeto a autorización en Estados Unidos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-30T04:36:14.904982+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-30T04:37:28.281737+00:00",
       "hashtags": [
         "#NovaNews",
         "#SpaceX",
@@ -676,7 +676,7 @@
         "#ExploraciónEspacial",
         "#Tecnología"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-ddcab195ea594f6d9a5a81c649c266ee-nota",
       "body": "**SpaceX solicitó autorización para desplegar Lunarlink**, una red de comunicaciones que acercaría la conexión de alta velocidad a futuras misiones lunares. La compañía presentó su petición ante la Comisión Federal de Comunicaciones de Estados Unidos (FCC) el 28 de diciembre, según informaron Diario Financiero y La Tercera.\n\nLa propuesta reúne **605 satélites**: 288 operarían alrededor de la Luna para conectar su superficie y 317 permitirían mantener las comunicaciones de las naves durante el trayecto entre ambos cuerpos celestes. La compañía busca complementar su servicio Starlink con infraestructura destinada a la exploración espacial.\n\nEl proyecto se desarrolla mientras distintas potencias preparan nuevas misiones tripuladas. La NASA proyecta regresar a la superficie lunar en 2028 mediante su programa Artemis. Una red de comunicaciones podría facilitar el envío de información y la coordinación de futuras operaciones.\n\nLunarlink sigue siendo una propuesta. Según Reuters, en la información publicada por Diario Financiero, la solicitud no precisa el calendario de despliegue ni el costo o financiamiento de la red. Su implementación depende de la resolución del regulador estadounidense.",
       "guion": "SpaceX quiere llevar internet a la Luna. La compañía solicitó permiso en Estados Unidos para desplegar seiscientos cinco satélites.\nLa red se llama Lunarlink y busca complementar Starlink, conectando futuras misiones espaciales.\nDoscientos ochenta y ocho satélites orbitarían la Luna para dar cobertura a su superficie.\nOtros trescientos diecisiete operarían entre la Tierra y la Luna, manteniendo comunicadas las naves durante el viaje.\nEl proyecto podría apoyar la exploración lunar. Pero todavía falta la aprobación del regulador: no hay fecha de lanzamiento ni costos confirmados.",
@@ -693,7 +693,12 @@
           "name": "La Tercera",
           "url": "https://www.latercera.com/pulso/noticia/spacex-pide-permiso-para-iluminar-la-luna-con-internet-quiere-desplegar-605-satelites/"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=OQRtRPEGPH4",
+      "youtube_video_id": "OQRtRPEGPH4",
+      "video_id": "cast-ddcab195ea594f6d9a5a81c649c266ee-video",
+      "release_tag": "cast-ddcab195ea594f6d9a5a81c649c266ee",
+      "thumbnail": "https://img.youtube.com/vi/OQRtRPEGPH4/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -1087,8 +1092,8 @@
       "category": "Tecnología y ciencia",
       "summary": "Lunarlink busca proporcionar conectividad en la superficie lunar y durante los viajes entre la Tierra y la Luna. El proyecto está sujeto a autorización en Estados Unidos.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-30T04:36:14.904982+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-30T04:37:28.281737+00:00",
       "hashtags": [
         "#NovaNews",
         "#SpaceX",
@@ -1097,10 +1102,18 @@
         "#ExploraciónEspacial",
         "#Tecnología"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-ddcab195ea594f6d9a5a81c649c266ee-video",
       "release_tag": "cast-ddcab195ea594f6d9a5a81c649c266ee",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=OQRtRPEGPH4",
+      "nota_id": "cast-ddcab195ea594f6d9a5a81c649c266ee-nota",
+      "youtube_video_id": "OQRtRPEGPH4",
+      "narracion": "SpaceX quiere llevar internet a la Luna. La compañía solicitó permiso en Estados Unidos para desplegar seiscientos cinco satélites. La red se llama Lunarlink y busca complementar Starlink, conectando futuras misiones espaciales. Doscientos ochenta y ocho satélites orbitarían la Luna para dar cobertura a su superficie. Otros trescientos diecisiete operarían entre la Tierra y la Luna, manteniendo comunicadas las naves durante el viaje. El proyecto podría apoyar la exploración lunar. Pero todavía falta la aprobación del regulador: no hay fecha de lanzamiento ni costos confirmados.",
+      "body": "**SpaceX solicitó autorización para desplegar Lunarlink**, una red de comunicaciones que acercaría la conexión de alta velocidad a futuras misiones lunares. La compañía presentó su petición ante la Comisión Federal de Comunicaciones de Estados Unidos (FCC) el 28 de diciembre, según informaron Diario Financiero y La Tercera.\n\nLa propuesta reúne **605 satélites**: 288 operarían alrededor de la Luna para conectar su superficie y 317 permitirían mantener las comunicaciones de las naves durante el trayecto entre ambos cuerpos celestes. La compañía busca complementar su servicio Starlink con infraestructura destinada a la exploración espacial.\n\nEl proyecto se desarrolla mientras distintas potencias preparan nuevas misiones tripuladas. La NASA proyecta regresar a la superficie lunar en 2028 mediante su programa Artemis. Una red de comunicaciones podría facilitar el envío de información y la coordinación de futuras operaciones.\n\nLunarlink sigue siendo una propuesta. Según Reuters, en la información publicada por Diario Financiero, la solicitud no precisa el calendario de despliegue ni el costo o financiamiento de la red. Su implementación depende de la resolución del regulador estadounidense.",
+      "article_url": "",
+      "source": "Diario Financiero",
+      "source_url": "http://www.df.cl/internacional/multinacionales/viaje-a-la-luna-spacex-pide-autorizacion-en-eeuu-para-desplegar-lunarlink",
+      "thumbnail": "https://img.youtube.com/vi/OQRtRPEGPH4/maxresdefault.jpg"
     }
   ]
 }
