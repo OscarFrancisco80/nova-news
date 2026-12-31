@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T00:55:14.755533+00:00",
+  "actualizado": "2026-12-31T13:02:26.489489+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -808,8 +808,8 @@
       "category": "Economía",
       "summary": "La medida comenzará el 1 de enero de 2027 y contempla elevar la tasa a 30% en 2028. El metal llegó a subir cerca de 9% en Londres y los concentrados quedaron fuera del nuevo gravamen.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-31T13:00:45.942381+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-31T13:02:05.372849+00:00",
       "hashtags": [
         "#NovaNews",
         "#Cobre",
@@ -818,7 +818,7 @@
         "#Economía",
         "#EstadosUnidos"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-151fa5d782ce4b4da5cba67ab454f239-nota",
       "body": "El presidente estadounidense, **Donald Trump**, firmó el 30 de diciembre una proclamación que establece un arancel de **15% a las importaciones de cobre refinado** desde el 1 de enero de 2027. La disposición contempla duplicar la tasa a 30% a partir del 1 de enero de 2028.\n\nEl anuncio alteró las perspectivas del mercado internacional. De acuerdo con Diario Financiero y Reuters, la cotización del cobre en la Bolsa de Metales de Londres llegó a subir cerca de 9% durante la jornada de este jueves, antes de moderar parte del avance. No se trata de una variación de cierre.\n\nLa medida amplía la política arancelaria iniciada en 2025, cuando Washington gravó determinados productos de cobre, pero mantuvo fuera al metal refinado. La Casa Blanca sostiene que busca fortalecer su capacidad interna de procesamiento y reducir la dependencia de proveedores extranjeros. Las nuevas tarifas abarcan los cátodos y determinadas formas de aleaciones, pero no los minerales, concentrados ni la chatarra de cobre.\n\nPara Chile, el alcance del gravamen es relevante: según Reuters, el país suministra **46% del cobre refinado que importa Estados Unidos**. Aunque la exclusión de los concentrados limita la exposición de una parte de la minería nacional, los exportadores de cátodos enfrentarán nuevas condiciones comerciales.\n\nLa proclamación autoriza negociaciones con socios comerciales que podrían modificar o suspender los gravámenes. El impacto final sobre las exportaciones chilenas dependerá de esas conversaciones, la demanda y la evolución de los precios internacionales.",
       "guion": "Estados Unidos aplicará desde el primero de enero un arancel del quince por ciento a las importaciones de cobre refinado.\nLa tasa subirá al treinta por ciento en dos mil veintiocho. Tras el anuncio, el metal llegó a ganar cerca de un nueve por ciento en Londres.\nSegún Reuters, Chile aporta el cuarenta y seis por ciento de las importaciones estadounidenses de cobre refinado.\nEl nuevo impuesto incluye los cátodos, pero deja fuera los concentrados. Washington busca ampliar su capacidad de refinación.\nLa medida abre un escenario de mayor incertidumbre para los exportadores chilenos, mientras la proclamación permite negociar ajustes arancelarios.",
@@ -843,7 +843,12 @@
           "name": "Reuters · Alcance de los nuevos aranceles",
           "url": "https://www.investing.com/news/stock-market-news/factboxwhat-do-trumps-new-copper-tariffs-cover-and-who-supplies-the-us-5108501"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=EVkDbBf9n6M",
+      "youtube_video_id": "EVkDbBf9n6M",
+      "video_id": "cast-151fa5d782ce4b4da5cba67ab454f239-video",
+      "release_tag": "cast-151fa5d782ce4b4da5cba67ab454f239",
+      "thumbnail": "https://img.youtube.com/vi/EVkDbBf9n6M/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -1326,8 +1331,8 @@
       "category": "Economía",
       "summary": "La medida comenzará el 1 de enero de 2027 y contempla elevar la tasa a 30% en 2028. El metal llegó a subir cerca de 9% en Londres y los concentrados quedaron fuera del nuevo gravamen.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-31T13:00:45.942381+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-31T13:02:05.372849+00:00",
       "hashtags": [
         "#NovaNews",
         "#Cobre",
@@ -1336,10 +1341,18 @@
         "#Economía",
         "#EstadosUnidos"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-151fa5d782ce4b4da5cba67ab454f239-video",
       "release_tag": "cast-151fa5d782ce4b4da5cba67ab454f239",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=EVkDbBf9n6M",
+      "nota_id": "cast-151fa5d782ce4b4da5cba67ab454f239-nota",
+      "youtube_video_id": "EVkDbBf9n6M",
+      "narracion": "Estados Unidos aplicará desde el primero de enero un arancel del quince por ciento a las importaciones de cobre refinado. La tasa subirá al treinta por ciento en dos mil veintiocho. Tras el anuncio, el metal llegó a ganar cerca de un nueve por ciento en Londres. Según Reuters, Chile aporta el cuarenta y seis por ciento de las importaciones estadounidenses de cobre refinado. El nuevo impuesto incluye los cátodos, pero deja fuera los concentrados. Washington busca ampliar su capacidad de refinación. La medida abre un escenario de mayor incertidumbre para los exportadores chilenos, mientras la proclamación permite negociar ajustes arancelarios.",
+      "body": "El presidente estadounidense, **Donald Trump**, firmó el 30 de diciembre una proclamación que establece un arancel de **15% a las importaciones de cobre refinado** desde el 1 de enero de 2027. La disposición contempla duplicar la tasa a 30% a partir del 1 de enero de 2028.\n\nEl anuncio alteró las perspectivas del mercado internacional. De acuerdo con Diario Financiero y Reuters, la cotización del cobre en la Bolsa de Metales de Londres llegó a subir cerca de 9% durante la jornada de este jueves, antes de moderar parte del avance. No se trata de una variación de cierre.\n\nLa medida amplía la política arancelaria iniciada en 2025, cuando Washington gravó determinados productos de cobre, pero mantuvo fuera al metal refinado. La Casa Blanca sostiene que busca fortalecer su capacidad interna de procesamiento y reducir la dependencia de proveedores extranjeros. Las nuevas tarifas abarcan los cátodos y determinadas formas de aleaciones, pero no los minerales, concentrados ni la chatarra de cobre.\n\nPara Chile, el alcance del gravamen es relevante: según Reuters, el país suministra **46% del cobre refinado que importa Estados Unidos**. Aunque la exclusión de los concentrados limita la exposición de una parte de la minería nacional, los exportadores de cátodos enfrentarán nuevas condiciones comerciales.\n\nLa proclamación autoriza negociaciones con socios comerciales que podrían modificar o suspender los gravámenes. El impacto final sobre las exportaciones chilenas dependerá de esas conversaciones, la demanda y la evolución de los precios internacionales.",
+      "article_url": "",
+      "source": "Diario Financiero (Bloomberg y Reuters)",
+      "source_url": "https://www.df.cl/internacional/economia/trump-sacude-los-mercados-de-metales-con-un-arancel-del-15-al-cobre",
+      "thumbnail": "https://img.youtube.com/vi/EVkDbBf9n6M/maxresdefault.jpg"
     }
   ]
 }
