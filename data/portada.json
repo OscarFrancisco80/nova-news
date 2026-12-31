@@ -752,6 +752,50 @@
       "video_id": "cast-d26f1f4b26b948529662da788eda31bd-video",
       "release_tag": "cast-d26f1f4b26b948529662da788eda31bd",
       "thumbnail": "https://img.youtube.com/vi/48aTzNDXOGY/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-48a87efba76e48988ed2f87dc5022918",
+      "title": "SNA exige reparación integral tras anuncio de fondo de US$100 millones de Anglo American",
+      "category": "Chile",
+      "summary": "El gremio agrícola pidió plazos claros, un catastro de los perjuicios y medidas que aborden los efectos de la emergencia ambiental del Mapocho. El fondo anunciado por la minera es una primera etapa de ayuda.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-31T00:53:24.701264+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Mapocho",
+        "#AngloAmerican",
+        "#LosBronces",
+        "#Agricultura",
+        "#MedioAmbiente",
+        "#Chile"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-48a87efba76e48988ed2f87dc5022918-nota",
+      "body": "La **Sociedad Nacional de Agricultura (SNA)** afirmó este miércoles 30 de diciembre que el fondo de **US$100 millones** anunciado por Anglo American para los afectados por la emergencia del río Mapocho es una medida inicial. En una declaración difundida por La Tercera, el gremio sostuvo que *«en ningún caso reemplaza la reparación integral de los daños»*.\n\nLa organización, cuyo secretario general es **Juan Pablo Matte**, pidió que la minera precise los plazos y las condiciones para acceder a los recursos. Entre los perjuicios que, a juicio de la SNA, deben abordarse están las pérdidas por la interrupción del riego, las dificultades para vender hortalizas, los costos en la cadena de abastecimiento y el deterioro de la confianza de los consumidores.\n\nLa minera anunció el financiamiento tras las descargas de su operación Los Bronces hacia la cuenca del Mapocho. Según su comunicado, los recursos están destinados a las necesidades inmediatas de agricultores, empresas y personas directamente afectadas, mientras se evalúa el impacto ambiental, social y económico. Anglo American aclaró que el aporte no constituye un reconocimiento de responsabilidad jurídica y que analiza con el Gobierno la forma de distribuirlo.\n\nLa SNA solicitó al Ministerio de Agricultura completar el catastro de afectados y determinar los perjuicios y las compensaciones correspondientes. También informó que ha constituido un comité de expertos para estudiar las consecuencias de la contaminación en aguas, suelos y cultivos, cuyos resultados serán públicos. Días antes, el gremio ya había planteado la necesidad de considerar los efectos en futuras temporadas productivas y monitorear la calidad del agua.\n\nEl Ministerio de Minería señaló que el mecanismo de ayuda no detendrá las investigaciones, fiscalizaciones ni los procesos sancionatorios en curso. Aún queda por precisar cómo se distribuirá el fondo y cuál será la magnitud total de los daños que deberán ser evaluados.",
+      "guion": "La Sociedad Nacional de Agricultura advirtió que los cien millones de dólares anunciados por Anglo American no bastan para reparar los daños de la crisis del Mapocho.\nEl fondo busca ayudar a agricultores, empresas y personas afectadas por las descargas de Los Bronces.\nEl gremio pide conocer los plazos y requisitos de entrega, y cuantificar las pérdidas por falta de riego y dificultades para comercializar productos.\nAdemás, convocó a expertos para evaluar el agua, los suelos y los cultivos.\nMientras se define la ayuda, el Gobierno confirmó que las investigaciones y los procesos sancionatorios siguen su curso.",
+      "narracion": "La Sociedad Nacional de Agricultura advirtió que los cien millones de dólares anunciados por Anglo American no bastan para reparar los daños de la crisis del Mapocho. El fondo busca ayudar a agricultores, empresas y personas afectadas por las descargas de Los Bronces. El gremio pide conocer los plazos y requisitos de entrega, y cuantificar las pérdidas por falta de riego y dificultades para comercializar productos. Además, convocó a expertos para evaluar el agua, los suelos y los cultivos. Mientras se define la ayuda, el Gobierno confirmó que las investigaciones y los procesos sancionatorios siguen su curso.",
+      "narracion_release_tag": "cast-48a87efba76e48988ed2f87dc5022918",
+      "source": "La Tercera · Pulso (30 de diciembre de 2026)",
+      "source_url": "https://www.latercera.com/pulso/noticia/sna-responde-a-compensacion-de-anglo-american-en-ningun-caso-reemplaza-la-reparacion-integral-de-los-danos/",
+      "sources": [
+        {
+          "name": "La Tercera · Pulso (30 de diciembre de 2026)",
+          "url": "https://www.latercera.com/pulso/noticia/sna-responde-a-compensacion-de-anglo-american-en-ningun-caso-reemplaza-la-reparacion-integral-de-los-danos/"
+        },
+        {
+          "name": "Anglo American · Comunicado oficial (30 de diciembre de 2026)",
+          "url": "https://www.angloamerican.com/media/press-releases/2026/30-12-2026"
+        },
+        {
+          "name": "Ministerio de Minería · Comunicado oficial (30 de diciembre de 2026)",
+          "url": "https://www.minmineria.gob.cl/?noticia=tras-exigencias-del-gobierno-anglo-american-dispone-fondo-de-us100-millones-para-afectados-por-emergencia-de-los-bronces"
+        },
+        {
+          "name": "Emol · Antecedentes y declaraciones de la SNA (27 de diciembre de 2026)",
+          "url": "https://www.emol.com/noticias/Nacional/2026/12/27/1221078/sna-agricultura-compensaciones-anglo-bronces.html"
+        }
+      ]
     }
   ],
   "videos": [
@@ -1197,6 +1241,28 @@
       "source": "La Nación",
       "source_url": "https://www.lanacion.cl/anglo-american-anuncia-fondo-de-ayuda-de-us100-millones-para-afectados-por-la-crisis-ambiental/",
       "thumbnail": "https://img.youtube.com/vi/48aTzNDXOGY/maxresdefault.jpg"
+    },
+    {
+      "news_id": "cast-48a87efba76e48988ed2f87dc5022918",
+      "title": "SNA exige reparación integral tras anuncio de fondo de US$100 millones de Anglo American",
+      "category": "Chile",
+      "summary": "El gremio agrícola pidió plazos claros, un catastro de los perjuicios y medidas que aborden los efectos de la emergencia ambiental del Mapocho. El fondo anunciado por la minera es una primera etapa de ayuda.",
+      "approval_status": "aprobado",
+      "status": "revision",
+      "updated": "2026-12-31T00:53:24.701264+00:00",
+      "hashtags": [
+        "#NovaNews",
+        "#Mapocho",
+        "#AngloAmerican",
+        "#LosBronces",
+        "#Agricultura",
+        "#MedioAmbiente",
+        "#Chile"
+      ],
+      "publication_status": "en_proceso",
+      "id": "cast-48a87efba76e48988ed2f87dc5022918-video",
+      "release_tag": "cast-48a87efba76e48988ed2f87dc5022918",
+      "youtube_url": ""
     }
   ]
 }
