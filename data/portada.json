@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T13:02:26.489489+00:00",
+  "actualizado": "2026-12-31T18:31:23.960252+00:00",
   "notas": [
     {
       "id": "manual-1797119391030",
@@ -856,8 +856,8 @@
       "category": "Política",
       "summary": "El diplomático descartó arrepentirse de sus palabras en Florida. El Gobierno las atribuyó a una opinión personal, mientras desde el Congreso solicitaron esclarecer las instrucciones que recibió.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-31T18:29:41.010265+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-31T18:31:05.162515+00:00",
       "hashtags": [
         "#NovaNews",
         "#Chile",
@@ -867,7 +867,7 @@
         "#PolíticaExterior",
         "#EscudoDeLasAméricas"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-448aa399640444c98092c422d4ef0a67-nota",
       "body": "El embajador de Chile en Estados Unidos, **Andrés Ergas**, afirmó este jueves 31 de diciembre, a su llegada al aeropuerto de Santiago, que no se arrepiente de los elogios que dedicó al presidente estadounidense **Donald Trump**. Consultado por Meganoticias sobre la ausencia de Chile en una declaración conjunta relativa a Cuba, respondió: *«Yo no soy vocero de nadie»*, y remitió a la posición ya expresada por el Gobierno.\n\nEl episodio se produjo el martes 29 de diciembre durante una cena del Escudo de las Américas en Mar-a-Lago, Florida. Ergas asistió en representación del presidente **José Antonio Kast**, quien permaneció en Chile por la emergencia ambiental del río Mapocho. En su intervención, el diplomático deseó longevidad a Trump y manifestó su esperanza de que su legado trascendiera su mandato.\n\nLos elogios generaron cuestionamientos políticos en Chile, especialmente tras la acción militar estadounidense contra Cuba. El ministro vocero de Gobierno, **Gonzalo Arenas**, sostuvo el miércoles que las palabras de Ergas correspondían a una opinión personal. Además, explicó que Chile no suscribió el documento conjunto del encuentro y reafirmó la posición gubernamental a favor de la solución pacífica de conflictos, según BioBioChile.\n\nLa controversia también llegó al Congreso. El diputado **Gonzalo Winter** (Frente Amplio) ofició a Cancillería para solicitar la transcripción de la intervención y los antecedentes sobre quién la redactó y autorizó. El Gobierno sostuvo que Ergas permanecerá en el cargo mientras cuente con la confianza presidencial. Queda pendiente conocer la respuesta de Cancillería al requerimiento parlamentario.",
       "guion": "El embajador de Chile en Estados Unidos, Andrés Ergas, regresó a Santiago y aseguró que no se arrepiente de sus elogios a Donald Trump.\nLa polémica comenzó el martes, en una cena del Escudo de las Américas en Florida, donde representó al presidente José Antonio Kast.\nErgas le deseó larga vida a Trump y expresó su esperanza de que su legado trascendiera su mandato.\nEl Gobierno sostuvo que fueron declaraciones personales. Chile no firmó la declaración conjunta sobre Cuba.\nLa controversia llegó al Congreso: el diputado Gonzalo Winter solicitó a Cancillería aclarar quién autorizó la intervención del embajador.",
@@ -892,7 +892,12 @@
           "name": "BioBioChile — oficio parlamentario",
           "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/30/quien-autorizo-los-elogios-a-trump-winter-exige-conocer-las-instrucciones-de-la-moneda-a-embajador.shtml"
         }
-      ]
+      ],
+      "youtube_url": "https://www.youtube.com/watch?v=7zmatNlVTzo",
+      "youtube_video_id": "7zmatNlVTzo",
+      "video_id": "cast-448aa399640444c98092c422d4ef0a67-video",
+      "release_tag": "cast-448aa399640444c98092c422d4ef0a67",
+      "thumbnail": "https://img.youtube.com/vi/7zmatNlVTzo/maxresdefault.jpg"
     }
   ],
   "videos": [
@@ -1404,8 +1409,8 @@
       "category": "Política",
       "summary": "El diplomático descartó arrepentirse de sus palabras en Florida. El Gobierno las atribuyó a una opinión personal, mientras desde el Congreso solicitaron esclarecer las instrucciones que recibió.",
       "approval_status": "aprobado",
-      "status": "revision",
-      "updated": "2026-12-31T18:29:41.010265+00:00",
+      "status": "aprobado",
+      "updated": "2026-12-31T18:31:05.162515+00:00",
       "hashtags": [
         "#NovaNews",
         "#Chile",
@@ -1415,10 +1420,18 @@
         "#PolíticaExterior",
         "#EscudoDeLasAméricas"
       ],
-      "publication_status": "en_proceso",
+      "publication_status": "publicado",
       "id": "cast-448aa399640444c98092c422d4ef0a67-video",
       "release_tag": "cast-448aa399640444c98092c422d4ef0a67",
-      "youtube_url": ""
+      "youtube_url": "https://www.youtube.com/watch?v=7zmatNlVTzo",
+      "nota_id": "cast-448aa399640444c98092c422d4ef0a67-nota",
+      "youtube_video_id": "7zmatNlVTzo",
+      "narracion": "El embajador de Chile en Estados Unidos, Andrés Ergas, regresó a Santiago y aseguró que no se arrepiente de sus elogios a Donald Trump. La polémica comenzó el martes, en una cena del Escudo de las Américas en Florida, donde representó al presidente José Antonio Kast. Ergas le deseó larga vida a Trump y expresó su esperanza de que su legado trascendiera su mandato. El Gobierno sostuvo que fueron declaraciones personales. Chile no firmó la declaración conjunta sobre Cuba. La controversia llegó al Congreso: el diputado Gonzalo Winter solicitó a Cancillería aclarar quién autorizó la intervención del embajador.",
+      "body": "El embajador de Chile en Estados Unidos, **Andrés Ergas**, afirmó este jueves 31 de diciembre, a su llegada al aeropuerto de Santiago, que no se arrepiente de los elogios que dedicó al presidente estadounidense **Donald Trump**. Consultado por Meganoticias sobre la ausencia de Chile en una declaración conjunta relativa a Cuba, respondió: *«Yo no soy vocero de nadie»*, y remitió a la posición ya expresada por el Gobierno.\n\nEl episodio se produjo el martes 29 de diciembre durante una cena del Escudo de las Américas en Mar-a-Lago, Florida. Ergas asistió en representación del presidente **José Antonio Kast**, quien permaneció en Chile por la emergencia ambiental del río Mapocho. En su intervención, el diplomático deseó longevidad a Trump y manifestó su esperanza de que su legado trascendiera su mandato.\n\nLos elogios generaron cuestionamientos políticos en Chile, especialmente tras la acción militar estadounidense contra Cuba. El ministro vocero de Gobierno, **Gonzalo Arenas**, sostuvo el miércoles que las palabras de Ergas correspondían a una opinión personal. Además, explicó que Chile no suscribió el documento conjunto del encuentro y reafirmó la posición gubernamental a favor de la solución pacífica de conflictos, según BioBioChile.\n\nLa controversia también llegó al Congreso. El diputado **Gonzalo Winter** (Frente Amplio) ofició a Cancillería para solicitar la transcripción de la intervención y los antecedentes sobre quién la redactó y autorizó. El Gobierno sostuvo que Ergas permanecerá en el cargo mientras cuente con la confianza presidencial. Queda pendiente conocer la respuesta de Cancillería al requerimiento parlamentario.",
+      "article_url": "",
+      "source": "T13 — respuesta del embajador, 31 de diciembre",
+      "source_url": "https://www.t13.cl/noticia/politica/respuesta-del-embajador-ergas-tras-criticas-elogios-trump-31-12-2026",
+      "thumbnail": "https://img.youtube.com/vi/7zmatNlVTzo/maxresdefault.jpg"
     }
   ]
 }
